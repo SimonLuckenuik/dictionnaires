@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - Browse the search results from the open word, with the name of the words before and after (UI-11)
