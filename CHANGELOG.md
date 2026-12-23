@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 ### Added
 
 - Dari, as a trial version that has not been reviewed yet (DICT-12). It is not in the exam editions
