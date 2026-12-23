@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Match } from '../core/search.ts';
 import { useExam } from '../exam.ts';
 import { useText } from '../i18n/index.ts';
@@ -24,6 +25,17 @@ export function WordNavigation({ cameFrom, results, position, onBrowse, onClear 
   const t = useText();
   const exam = useExam();
   const browsing = !cameFrom && position >= 0 && results.length > 1;
+  const bar = useRef<HTMLElement>(null);
+  const browsed = useRef(false);
+  const browse = (match: Match) => {
+    browsed.current = true;
+    onBrowse(match);
+  };
+  // At either end the button just used disappears: focus goes to the other one instead of being lost.
+  useEffect(() => {
+    if (browsed.current && document.activeElement === document.body) bar.current?.querySelector('button')?.focus();
+    browsed.current = false;
+  }, [position]);
   if (!cameFrom && !browsing && !exam) return null;
   const [before, after] = t('history.return', { word: '\n' }).split('\n');
   return (
@@ -39,12 +51,12 @@ export function WordNavigation({ cameFrom, results, position, onBrowse, onClear 
         </button>
       )}
       {browsing && (
-        <nav aria-label={t('results.browse')} className="flex max-w-full min-w-0 grow flex-wrap items-center justify-between gap-2">
-          <Neighbour match={results[position - 1]} label={t('results.previous')} edge={t('results.first')} onBrowse={onBrowse} />
+        <nav ref={bar} aria-label={t('results.browse')} className="flex max-w-full min-w-0 grow flex-wrap items-center justify-between gap-2">
+          <Neighbour match={results[position - 1]} label={t('results.previous')} onBrowse={browse} />
           <p role="status" className="order-first basis-full text-center text-muted @md:order-none @md:basis-auto">
             {t('results.position', { n: position + 1, total: results.length })}
           </p>
-          <Neighbour match={results[position + 1]} label={t('results.next')} edge={t('results.last')} onBrowse={onBrowse} forward />
+          <Neighbour match={results[position + 1]} label={t('results.next')} onBrowse={browse} forward />
         </nav>
       )}
       {exam && (
@@ -56,24 +68,16 @@ export function WordNavigation({ cameFrom, results, position, onBrowse, onClear 
   );
 }
 
-function Neighbour({ match, label, edge, onBrowse, forward }: { match?: Match; label: string; edge: string; onBrowse: (m: Match) => void; forward?: boolean }) {
-  // Stays in place and focusable at both ends of the list, so that keyboard users are not thrown out.
+function Neighbour({ match, label, onBrowse, forward }: { match?: Match; label: string; onBrowse: (m: Match) => void; forward?: boolean }) {
+  // Nothing to go to: no button, but its place is kept so that the other one does not move.
+  if (!match) return <span />;
   return (
-    <button
-      type="button"
-      aria-disabled={!match}
-      className="action max-w-[45%] gap-1 aria-disabled:cursor-default aria-disabled:border-line aria-disabled:text-muted"
-      onClick={() => match && onBrowse(match)}
-    >
+    <button type="button" className="action max-w-[45%] gap-1" onClick={() => onBrowse(match)}>
       {!forward && <Arrow d="M15 5 8 12l7 7" />}
-      {match ? (
-        <span className="min-w-0 wrap-anywhere">
-          <span className="sr-only">{label} </span>
-          <Word lang={match.lang}>{match.word}</Word>
-        </span>
-      ) : (
-        <span className="sr-only">{edge}</span>
-      )}
+      <span className="min-w-0 wrap-anywhere">
+        <span className="sr-only">{label} </span>
+        <Word lang={match.lang}>{match.word}</Word>
+      </span>
       {forward && <Arrow d="m9 5 7 7-7 7" />}
     </button>
   );

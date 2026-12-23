@@ -42,22 +42,24 @@ test('browses the results, naming the neighbours, without adding steps to the wa
   await expect(title).toHaveText(words[0]!);
 
   const bar = page.getByRole('navigation', { name: 'Parcourir les mots trouvés' });
-  const [before, after] = [bar.getByRole('button').first(), bar.getByRole('button').last()];
+  const before = bar.getByRole('button', { name: /^Résultat précédent/ });
+  const after = bar.getByRole('button', { name: /^Résultat suivant/ });
   await expect(bar).toContainText(`Résultat 1 sur ${words.length}`);
-  await expect(before).toHaveAttribute('aria-disabled', 'true');
+  await expect(before).toHaveCount(0);
   await expect(after).toHaveAccessibleName(`Résultat suivant : ${words[1]}`);
 
-  // With the keyboard, focus stays on the button.
+  // With the keyboard, focus stays on the button, and moves to the other one at the end.
   await after.focus();
   for (let i = 1; i < words.length; i++) {
     await page.keyboard.press('Enter');
     await expect(title).toHaveText(words[i]!);
     await expect(bar).toContainText(`Résultat ${i + 1} sur ${words.length}`);
   }
-  await expect(after).toBeFocused();
-  await expect(after).toHaveAttribute('aria-disabled', 'true');
-  await before.click();
+  await expect(after).toHaveCount(0);
+  await expect(before).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(title).toHaveText(words.at(-2)!);
+  await expect(after).toBeVisible();
 
   await page.goBack();
   await expect(title).toHaveText('chien');

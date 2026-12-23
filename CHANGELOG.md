@@ -7,6 +7,10 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Changed
+
+- No previous or next button at the ends of the results (UI-11)
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

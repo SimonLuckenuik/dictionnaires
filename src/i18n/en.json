@@ -85,8 +85,6 @@
   "results.position": "Result {n} of {total}",
   "results.previous": "Previous result:",
   "results.next": "Next result:",
-  "results.first": "Start of the results",
-  "results.last": "End of the results",
   "results.show": "Show the list",
   "settings": "Settings",
   "mode": "Mode",

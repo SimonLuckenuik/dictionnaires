@@ -117,7 +117,7 @@ Inspired by WordReference, which some schools use. Its forums are left out: they
 - [x] **UI-12** Adapts to phones, tablets and computers. Narrow screens use the full width and fold the list once a word is open. Verified from 320 to 1280 px, with text at 100% and 200%.
 - [x] **UI-10** Language menus show each name in the interface language, in French and in the language itself: *Spanish (espagnol, Español)*.
 - [x] **UI-9** After following a translation, a button names the way back (*Retour à « maison »*). The browser's own Back and Forward also work.
-- [x] **UI-11** Browse the search results from the open word: position in the list and the name of each neighbour. This adds no steps to the way back.
+- [x] **UI-11** Browse the search results from the open word: position in the list and the name of each neighbour. There is no button when there is no neighbour. This adds no steps to the way back.
 
 ## Accessibility (A11Y)
 
