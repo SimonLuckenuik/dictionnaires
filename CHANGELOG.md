@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 
 - Dictionary between French, English, Spanish and Arabic, with meanings kept separate (DICT-1 to DICT-6)
