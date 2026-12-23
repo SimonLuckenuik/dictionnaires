@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Dictionnaire</title>
+  <path fill="#0a5768" d="M0 0h512v512H0z"/>
+  <path fill="#fff" d="M246 172C208 140 156 130 90 136V334c24-2 46-2 66 0L132 402l84-52c12 4 22 9 30 16Z"/>
+  <path fill="#ffd65c" d="M266 172C304 140 356 130 422 136V334c-24-2-46-2-66 0l24 68-84-52c-12 4-22 9-30 16Z"/>
+  <path fill="none" stroke="#0a5768" stroke-width="24" stroke-linecap="round" d="M132 204h70M132 266h40M380 204h-70M380 266h-40"/>
+</svg>

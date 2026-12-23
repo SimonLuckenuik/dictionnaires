@@ -1,0 +1,30 @@
+# Checks every change. Nothing is published.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: month
+        run: echo "value=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+      # The source is 720 MB: download it at most once a month.
+      - uses: actions/cache@v6
+        with:
+          path: data-cache
+          key: source-${{ steps.month.outputs.value }}
+      - run: npm run data
+      - run: npm run build
+      - run: npm test
+      - run: npm run lighthouse

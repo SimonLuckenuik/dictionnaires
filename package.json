@@ -1,0 +1,46 @@
+{
+  "name": "dictionnaires",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "double-metaphone": "^2.0.1",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.3.1",
+    "talisman": "^1.1.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "culori": "^4.0.2",
+    "fflate": "^0.8.4",
+    "lighthouse": "^13.9.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^3.2.7"
+  },
+  "scripts": {
+    "dev": "vite",
+    "data": "node tools/download.ts && node tools/extract.ts && node tools/build.ts && node tools/validate.ts",
+    "build": "tsc && vite build && node tools/package.ts",
+    "test": "vitest run && playwright test",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "quality": "node tools/quality-report.ts",
+    "icons": "node tools/icons.ts",
+    "preview": "vite preview --outDir dist/pwa --port 4173 --strictPort",
+    "zip": "node tools/zip.ts",
+    "lighthouse": "node tools/lighthouse.ts"
+  },
+  "engines": {
+    "node": ">=23.6"
+  }
+}

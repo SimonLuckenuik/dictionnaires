@@ -1,0 +1,52 @@
+# Started by hand: Actions > Release > Run workflow.
+# Raises the version, dates the changelog, tests, then publishes the downloads on GitHub Releases.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: patch = corrections, minor = new features or words, major = big change
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: month
+        run: echo "value=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: data-cache
+          key: source-${{ steps.month.outputs.value }}
+      - id: version
+        env:
+          KIND: ${{ inputs.kind }}
+        run: echo "value=$(node --no-warnings tools/release.ts "$KIND")" >> "$GITHUB_OUTPUT"
+      - run: npm run data
+      - run: npm run build
+      - run: npm test
+      - run: npm run lighthouse
+      - run: npm run zip
+      # Nothing is committed or published unless every step above succeeded.
+      - env:
+          VERSION: ${{ steps.version.outputs.value }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json CHANGELOG.md
+          git commit -m "Release $VERSION"
+          git tag "v$VERSION"
+          git push origin HEAD "v$VERSION"
+          gh release create "v$VERSION" dist/release/* --title "Version $VERSION" --notes-file release-notes.md
