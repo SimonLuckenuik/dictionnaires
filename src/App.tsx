@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
 import { Logo } from './components/Logo.tsx';
 import { OfflineStatus } from './components/OfflineStatus.tsx';
-import { SearchPanel, matchId } from './components/SearchPanel.tsx';
+import { goToSearch, SearchPanel, matchId } from './components/SearchPanel.tsx';
 import { SelectField } from './components/SelectField.tsx';
 import { SettingsPanel } from './components/SettingsPanel.tsx';
 import { WordNavigation } from './components/WordNavigation.tsx';
@@ -95,7 +95,7 @@ export function App() {
     // Only real changes: an exam mode may be hiding the student's own choice of languages.
     if (place.first !== first || place.second !== second) setPrefs({ first: place.first, second: place.second });
     setOpen(place.word && place.lang ? { word: place.word, lang: place.lang } : undefined);
-    if (!place.word) document.getElementById('search')?.focus();
+    if (!place.word) goToSearch();
   };
   const trail = useTrail({ first, second, query: '' }, show);
   useEffect(() => {

@@ -7,6 +7,10 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Fixed
+
+- Clicking a result low on the page sometimes did nothing when a word was already open
+
 ## [0.4.1] - 2026-12-23
 
 ### Changed

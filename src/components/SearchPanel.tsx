@@ -15,6 +15,21 @@ interface Props {
   onExpand: () => void;
 }
 
+/**
+ * React Aria moves focus to the search box when a result is pressed. By default the browser then scrolls to
+ * the box, the result slides away from under the pointer and the press is lost: so never scroll on focus.
+ */
+function focusInPlace(input: HTMLInputElement | null) {
+  if (input) input.focus = () => HTMLElement.prototype.focus.call(input, { preventScroll: true });
+}
+
+/** Takes the user to the search box. */
+export function goToSearch() {
+  const input = document.getElementById('search');
+  input?.focus();
+  input?.scrollIntoView({ block: 'nearest' });
+}
+
 export const matchId = (m: { lang: string; word: string }) => `${m.lang}:${m.word}`;
 
 export function SearchPanel({ query, onQuery, matches, onChoose, selected, collapsed, onExpand }: Props) {
@@ -36,7 +51,7 @@ export function SearchPanel({ query, onQuery, matches, onChoose, selected, colla
           {t(exam === 'french' ? 'search.hint.french' : 'search.hint')}
         </Text>
         <div className="flex gap-2">
-          <Input id="search" dir="auto" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="control h-14 w-full min-w-0 border-2 text-2xl [&::-webkit-search-cancel-button]:hidden" />
+          <Input ref={focusInPlace} id="search" dir="auto" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="control h-14 w-full min-w-0 border-2 text-2xl [&::-webkit-search-cancel-button]:hidden" />
           {query && <Button className="action h-14">{t('search.clear')}</Button>}
         </div>
       </SearchField>
@@ -50,7 +65,7 @@ export function SearchPanel({ query, onQuery, matches, onChoose, selected, colla
             className="min-h-11 cursor-pointer font-semibold text-accent underline @3xl:hidden"
             onClick={() => {
               onExpand();
-              document.getElementById('search')?.focus();
+              goToSearch();
             }}
           >
             {t('results.show')}
