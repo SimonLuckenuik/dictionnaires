@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { licences } from './licences.ts';
 import { filesOf, type PackIndex } from '../src/core/pack.ts';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 
@@ -14,6 +15,7 @@ for (const d of ['pwa', 'folder', 'single', 'exam']) {
 
 interface Page { edition: string; exam?: string; head: string; scripts: string }
 const page = ({ edition, exam, head, scripts }: Page) => `<!doctype html>
+<!-- Code: GPL-3.0-or-later. Dictionaries: CC BY-SA 4.0, from the French Wiktionary. Source: https://github.com/SimonLuckenuik/dictionnaires -->
 <html lang="fr" data-edition="${edition}"${exam ? ` data-exam="${exam}"` : ''}>
 <head>
 <meta charset="utf-8">
@@ -73,6 +75,8 @@ writeFileSync('dist/single/dictionnaire-simple.html', page({ edition: 'single', 
 const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">`;
 for (const [exam, name] of [['bilingual', 'bilingue'], ['french', 'francais']])
   writeFileSync(`dist/exam/dictionnaire-examen-${name}.html`, page({ edition: 'single', exam, head: `${csp}\n${style}`, scripts: `${packs(`packs/exam-${exam}`)}\n${inline(js)}` }));
+
+for (const d of ['pwa', 'folder', 'exam']) writeFileSync(`dist/${d}/LICENCES.txt`, licences());
 
 for (const f of ['folder/dictionnaire.html', 'single/dictionnaire-simple.html', 'exam/dictionnaire-examen-bilingue.html', 'exam/dictionnaire-examen-francais.html', 'pwa/app.js'])
   console.log(f.padEnd(44), `${(statSync(`dist/${f}`).size / 1e6).toFixed(2)} MB`);

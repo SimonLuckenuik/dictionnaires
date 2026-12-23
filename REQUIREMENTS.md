@@ -43,6 +43,7 @@ IDs are permanent: never renumber or reuse them. New items take the next free nu
 - [ ] **DICT-12** Support Dari.
   - *Status:* available as an unreviewed trial: Persian data without the main Iranian-only words, plus 471 entries written by AI. Needs review by a Dari speaker, then inclusion in the exam edition.
 - [x] **DICT-17** Languages not yet reviewed by a speaker show a notice, and are left out of the exam editions. (proposed)
+- [x] **DICT-18** Free licences: GPL 3.0 or later for the code, CC BY-SA 4.0 for the dictionaries. Licence texts are included in the ZIP downloads.
 - [x] **DICT-13** How to add a language is documented.
 
 ## Ministry exams (EXAM)
@@ -144,5 +145,5 @@ Inspired by WordReference, which some schools use. Its forums are left out: they
 - Is there a newer version of Info-Sanction 21-22-11? The guide for 2026-2027 should be checked.
 - Who can review Dari words?
 - Who reviews the content filter and a sample of the translations?
-- What are the app's name, web address and code licence? Choose the address before launch: installed apps and downloaded packs are tied to it.
+- What are the app's final name and web address? Choose the address before launch: installed apps and downloaded packs are tied to it.
 - Which word-frequency sources can be used for English, Spanish and Arabic? Lexique (CC BY-SA 4.0, licence to confirm) is the candidate for French.

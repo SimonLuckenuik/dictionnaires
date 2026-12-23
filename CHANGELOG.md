@@ -11,6 +11,7 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 - Dari, as a trial version that has not been reviewed yet (DICT-12). It is not in the exam editions
 - Language menus also show each name in French and in its own language (UI-10)
+- Free licences: GPL 3.0 for the code, CC BY-SA 4.0 for the dictionaries (DICT-18)
 - Name, version and offline progress at the bottom of the page
 - The installed app updates itself without a message, and never during a search (DIST-2)
 - Website published automatically: https://dictionnaires.simonluckenuik.workers.dev

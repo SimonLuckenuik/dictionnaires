@@ -159,6 +159,10 @@ Repository: https://github.com/SimonLuckenuik/dictionnaires (public). Downloads 
 Cloudflare (Workers project `dictionnaires`, `wrangler.jsonc`) publishes https://dictionnaires.simonluckenuik.workers.dev after every push to `main`. Its build command is `npm run build:site`, which does not build the app but fetches the website of the latest release. Its deploy command is `npx wrangler deploy`. So **the website changes only when a release is made**.
 Use no host-specific features, so that moving to Netlify or GitHub Pages only changes the deploy step.
 
+## Licences
+
+Code: GPL-3.0-or-later (`LICENSE`). Dictionaries: CC BY-SA 4.0, required by Wiktionary and compatible with GPL 3.0, which matters because some editions put both in one file. New libraries and data sources must be compatible with these: non-commercial licences (NC) are not. `tools/licences.ts` writes `LICENCES.txt` for the downloads.
+
 ## Releases
 
 Versions follow [Semantic Versioning](https://semver.org). Release only when the user asks.
