@@ -42,8 +42,6 @@
   "error.missing.file": "Le dossier « data » est introuvable ou incomplet. Copie tout le dossier, pas seulement le fichier HTML. Si c’est un fichier ZIP, extrais-le d’abord.",
   "error.mismatch": "Les fichiers du dictionnaire ne vont pas ensemble. Installe la nouvelle version au complet.",
   "error.retry": "Réessayer",
-  "update.ready": "Une nouvelle version est prête.",
-  "update.apply": "Mettre à jour",
   "about": "Source : {source} ({date}). Licence : {licence}.",
   "lang.fr": "français",
   "lang.en": "anglais",
@@ -73,7 +71,7 @@
   "exam.bilingual.help": "Traduction de mots et d’expressions seulement.",
   "exam.french": "Édition examen : français seulement, sans traduction.",
   "exam.french.help": "Définitions en français.",
-  "exam.version": "Version {version}.",
+  "exam.version": "Version {version}",
   "search.hint.french": "Écris un mot en français. Les fautes sont permises!",
   "entry.empty.french": "Choisis un mot pour voir sa définition.",
   "size.smaller": "Texte plus petit",
@@ -84,5 +82,7 @@
   "history": "Mots consultés",
   "history.back": "Précédent",
   "history.forward": "Suivant",
-  "history.clear": "Tout effacer"
+  "history.clear": "Tout effacer",
+  "lang.prs": "dari",
+  "unreviewed": "Version d’essai : ce dictionnaire n’a pas encore été vérifié par une personne qui parle cette langue. Il peut contenir des erreurs."
 }

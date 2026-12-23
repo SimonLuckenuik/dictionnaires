@@ -6,7 +6,7 @@ export function OfflineStatus({ state }: { state: OfflineState | undefined }) {
   const t = useText();
   const label = state && t(`offline.${state.status}`);
   return (
-    <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+    <div className="flex flex-wrap items-center justify-center gap-3">
       <p role="status">{label}</p>
       {state?.status === 'working' && (
         <>

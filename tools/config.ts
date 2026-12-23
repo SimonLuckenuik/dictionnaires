@@ -9,7 +9,13 @@ export const EXTRACT = `${CACHE}/extract.jsonl`;
 export const OUT = 'packs';
 
 /** Languages linked to French, with the source codes to read. See docs/adding-a-language.md. */
-export const LANGS: Record<string, string[]> = { en: ['en'], es: ['es'], ar: ['ar'] };
+export const LANGS: Record<string, string[]> = { en: ['en'], es: ['es'], ar: ['ar'], prs: ['prs', 'fa'] };
+
+/**
+ * Languages that no speaker has checked yet. The app says so, and they are left out of the exam editions,
+ * where students must be able to rely on every word.
+ */
+export const UNREVIEWED = ['prs'];
 
 /** Source labels that remove a meaning from the packs (DICT-9). */
 export const BLOCKED_TAGS = ['vulgar', 'sexuality', 'offensive', 'slur', 'pornography'];

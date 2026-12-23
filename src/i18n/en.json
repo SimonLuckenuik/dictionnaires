@@ -42,8 +42,6 @@
   "error.missing.file": "The “data” folder is missing or incomplete. Copy the whole folder, not just the HTML file. If it is a ZIP file, extract it first.",
   "error.mismatch": "The dictionary files do not match. Install the complete new version.",
   "error.retry": "Try again",
-  "update.ready": "A new version is ready.",
-  "update.apply": "Update",
   "about": "Source: {source} ({date}). Licence: {licence}.",
   "lang.fr": "French",
   "lang.en": "English",
@@ -73,7 +71,7 @@
   "exam.bilingual.help": "Translates words and expressions only.",
   "exam.french": "Exam edition: French only, no translation.",
   "exam.french.help": "Definitions in French.",
-  "exam.version": "Version {version}.",
+  "exam.version": "Version {version}",
   "search.hint.french": "Type a French word. Spelling mistakes are OK!",
   "entry.empty.french": "Choose a word to see its definition.",
   "size.smaller": "Smaller text",
@@ -84,5 +82,7 @@
   "history": "Words viewed",
   "history.back": "Back",
   "history.forward": "Forward",
-  "history.clear": "Clear all"
+  "history.clear": "Clear all",
+  "lang.prs": "Dari",
+  "unreviewed": "Trial version: nobody who speaks this language has checked this dictionary yet. It may contain mistakes."
 }

@@ -7,12 +7,15 @@ import fr from './fr.json';
 export type Key = keyof typeof fr;
 const TEXTS: Record<string, Record<Key, string>> = { fr, en, es, ar };
 
-/** Interface languages: own name and the locale given to React Aria. */
-export const UI_LANGS: Record<string, { name: string; locale: string }> = {
-  fr: { name: 'Français', locale: 'fr-CA' },
-  en: { name: 'English', locale: 'en-US' },
-  es: { name: 'Español', locale: 'es-ES' },
-  ar: { name: 'العربية', locale: 'ar-AE' },
+/** Name of each language in that language, so that its speakers recognize it. */
+const OWN_NAMES: Record<string, string> = { fr: 'Français', en: 'English', es: 'Español', ar: 'العربية', prs: 'دری' };
+
+/** Interface languages and the locale given to React Aria. */
+export const UI_LANGS: Record<string, { locale: string }> = {
+  fr: { locale: 'fr-CA' },
+  en: { locale: 'en-US' },
+  es: { locale: 'es-ES' },
+  ar: { locale: 'ar-AE' },
 };
 
 export type Translate = (key: Key, vars?: Record<string, string | number>) => string;
@@ -25,6 +28,20 @@ export function translator(lang: string): Translate {
 /** Text for keys built from dictionary data, or '' when there is none. */
 export function optional(t: Translate, key: string): string {
   return key in fr ? t(key as Key) : '';
+}
+
+/**
+ * Name of a language for menus: in the interface language, then in French and in the language itself,
+ * without repeats. In English, Spanish is "Spanish (espagnol, Español)". Anyone can find their way back.
+ */
+export function languageName(t: Translate, lang: string): string {
+  const key = `lang.${lang}`;
+  const names = [optional(t, key) || OWN_NAMES[lang] || lang, optional(translator('fr'), key), OWN_NAMES[lang] ?? ''];
+  const seen = new Set<string>();
+  const [first, ...others] = names.filter((n) => n && !seen.has(n.toLowerCase()) && seen.add(n.toLowerCase()));
+  // Isolation marks keep the parentheses in place when directions are mixed.
+  const isolate = (n: string) => `\u2068${n}\u2069`;
+  return others.length ? `${isolate(first!)} (${others.map(isolate).join(', ')})` : first!;
 }
 
 export const TextContext = createContext<Translate>(translator('fr'));

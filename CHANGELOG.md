@@ -7,6 +7,14 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Added
+
+- Dari, as a trial version that has not been reviewed yet (DICT-12). It is not in the exam editions
+- Language menus also show each name in French and in its own language (UI-10)
+- Name, version and offline progress at the bottom of the page
+- The installed app updates itself without a message, and never during a search (DIST-2)
+- Website published automatically: https://dictionnaires.simonluckenuik.workers.dev
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

@@ -8,7 +8,7 @@ export interface PackIndex {
   build: string;
   sourceDate: string;
   /** `parts` is the number of definition files, named by partName. Only the pivot pack has them. */
-  packs: { lang: string; words: number; bytes: number; parts: number }[];
+  packs: { lang: string; words: number; bytes: number; parts: number; unreviewed?: true }[];
 }
 
 /**

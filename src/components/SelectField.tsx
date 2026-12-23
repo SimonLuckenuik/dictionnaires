@@ -3,7 +3,7 @@ import { useId } from 'react';
 interface Props {
   label: string;
   value: string;
-  options: [value: string, text: string, lang?: string][];
+  options: [value: string, text: string][];
   onChange: (value: string) => void;
   hideLabel?: boolean;
 }
@@ -17,8 +17,8 @@ export function SelectField({ label, value, options, onChange, hideLabel }: Prop
         {label}
       </label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="control max-w-full">
-        {options.map(([v, text, lang]) => (
-          <option key={v} value={v} lang={lang}>
+        {options.map(([v, text]) => (
+          <option key={v} value={v}>
             {text}
           </option>
         ))}

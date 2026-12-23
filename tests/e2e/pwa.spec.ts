@@ -3,7 +3,7 @@ import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { find, search, serve } from './helpers.ts';
 
 test.setTimeout(120_000);
-test('PWA works offline, then updates with its languages when the user accepts', async ({ page, context }, info) => {
+test('PWA works offline, then updates itself without interrupting', async ({ page, context }, info) => {
   const server = await serve('dist/pwa');
   try {
     await page.goto(server.url);
@@ -30,9 +30,23 @@ test('PWA works offline, then updates with its languages when the user accepts',
     server.setRoot(next);
     await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r!.update()));
     await search(page).fill('mais');
-    await expect(page.getByText('Une nouvelle version est prête.')).toBeVisible();
+    const waiting = () => page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => !!r!.waiting));
+    await expect.poll(waiting, { timeout: 60_000 }).toBe(true);
+
+    // Never while a student is searching, even if they look at another window for a moment.
+    const hide = (hidden: boolean) =>
+      page.evaluate((h) => {
+        Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, hidden);
+    await hide(true);
+    await hide(false);
+    expect(await waiting()).toBe(true);
     await expect(search(page)).toHaveValue('mais');
-    await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Mettre à jour' }).click()]);
+
+    // Silently at the next opening.
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => caches.keys()).catch(() => []), { timeout: 60_000 }).toEqual(['next']);
 
     await context.setOffline(true);
     await page.reload();

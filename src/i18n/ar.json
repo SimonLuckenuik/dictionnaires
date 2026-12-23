@@ -42,8 +42,6 @@
   "error.missing.file": "مجلد «data» مفقود أو غير مكتمل. انسخ المجلد كله وليس ملف HTML فقط. إذا كان ملف ZIP فاستخرجه أولاً.",
   "error.mismatch": "ملفات القاموس غير متوافقة. ثبّت الإصدار الجديد بالكامل.",
   "error.retry": "إعادة المحاولة",
-  "update.ready": "إصدار جديد جاهز.",
-  "update.apply": "تحديث",
   "about": "المصدر: {source} ({date}). الترخيص: {licence}.",
   "lang.fr": "الفرنسية",
   "lang.en": "الإنجليزية",
@@ -73,7 +71,7 @@
   "exam.bilingual.help": "يترجم الكلمات والتعبيرات فقط.",
   "exam.french": "إصدار الامتحان: الفرنسية فقط، بدون ترجمة.",
   "exam.french.help": "التعريفات بالفرنسية.",
-  "exam.version": "الإصدار {version}.",
+  "exam.version": "الإصدار {version}",
   "search.hint.french": "اكتب كلمة بالفرنسية. لا بأس بالأخطاء الإملائية!",
   "entry.empty.french": "اختر كلمة لترى تعريفها.",
   "size.smaller": "نص أصغر",
@@ -84,5 +82,7 @@
   "history": "الكلمات التي تم عرضها",
   "history.back": "السابق",
   "history.forward": "التالي",
-  "history.clear": "مسح الكل"
+  "history.clear": "مسح الكل",
+  "lang.prs": "الدرية",
+  "unreviewed": "إصدار تجريبي: لم يراجع هذا القاموس بعد شخص يتحدث هذه اللغة. قد يحتوي على أخطاء."
 }

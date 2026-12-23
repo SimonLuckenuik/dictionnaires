@@ -42,6 +42,7 @@ for (const dir of ['full', 'core', 'exam-bilingual', 'exam-french']) {
   // The bilingual exam edition only has words with a translation.
   if (dir !== 'exam-bilingual') for (const w of LOCAL_WORDS) if (!entries.includes(w)) problems.push(`${dir}: Quebec word "${w}" is missing`);
   if (dir === 'exam-bilingual' && details.some(([, senses]) => senses.some(([gloss]) => gloss))) problems.push(`${dir}: contains definitions`);
+  if (dir.startsWith('exam') && index.packs.some((p) => p.unreviewed)) problems.push(`${dir}: contains a language that has not been reviewed`);
   if (dir === 'exam-french' && files.length !== 1) problems.push(`${dir}: contains translations`);
   for (const q of measureQuality(dictionary)) {
     const score = q.hits / q.total;

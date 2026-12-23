@@ -85,7 +85,8 @@
     word-spacing: 0.16em;
   }
   /* Arabic letters are joined: spacing would break words apart. */
-  :lang(ar) {
+  :lang(ar),
+  :lang(prs) {
     letter-spacing: 0;
   }
   :focus-visible,

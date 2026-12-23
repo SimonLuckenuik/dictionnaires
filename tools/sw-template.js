@@ -1,4 +1,4 @@
-/* Offline support. Each version has its own cache; a new version is used only when the user accepts it. */
+/* Offline support. Each version has its own cache; a new version waits until the page says it can be used (see updates.ts). */
 const VERSION = '__VERSION__';
 const SHELL = __SHELL__;
 const PACK_VERSION = '__PACK_VERSION__';

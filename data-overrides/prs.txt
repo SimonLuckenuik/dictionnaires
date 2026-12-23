@@ -1,0 +1,476 @@
+# Dari (prs), added to the Persian data of the source.
+# Written by Claude (AI) from general knowledge on 2026-12-23. NOT YET REVIEWED by a Dari speaker.
+# One line per word: French | part of speech | Dari, separated by "/", most usual first.
+# "?" at the start: to be reviewed. "??": review first, the line has a word not found in English Wiktionary's Persian entries.
+# Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
+?école|noun|مکتب
+??école primaire|noun|مکتب ابتدایی
+?lycée|noun|لیسه
+?université|noun|پوهنتون
+??faculté|noun|پوهنځی
+??élève|noun|شاگرد/متعلم
+??étudiant|noun|محصل
+?professeur|noun|معلم/استاد
+?enseignant|noun|معلم
+?classe|noun|صنف
+??salle de classe|noun|صنف درسی
+?leçon|noun|درس
+?devoir|noun|کار خانگی/وظیفه
+?examen|noun|امتحان
+?question|noun|سوال/پرسش
+?réponse|noun|جواب/پاسخ
+?exercice|noun|تمرین
+?livre|noun|کتاب
+?cahier|noun|کتابچه
+?crayon|noun|پنسل
+??stylo|noun|قلم/قلم خودکار
+??gomme|noun|پنسل پاک
+?règle|noun|خط‌کش/قاعده
+?papier|noun|کاغذ
+?page|noun|صفحه
+??tableau|noun|تخته/تابلو
+??craie|noun|تباشیر
+?ciseaux|noun|قیچی
+??dictionnaire|noun|قاموس/فرهنگ لغت
+?mot|noun|کلمه/لغت
+?phrase|noun|جمله
+?lettre|noun|حرف/نامه
+?alphabet|noun|الفبا
+?langue|noun|زبان
+??grammaire|noun|گرامر/دستور زبان
+?histoire|noun|تاریخ/قصه
+??géographie|noun|جغرافیه
+?mathématiques|noun|ریاضی
+??science|noun|ساینس/علم
+?chimie|noun|کیمیا
+??physique|noun|فزیک
+?biologie|noun|بیولوژی
+?bibliothèque|noun|کتابخانه
+?ordinateur|noun|کمپیوتر
+??téléphone|noun|تلفون
+?téléphone portable|noun|موبایل
+?télévision|noun|تلویزیون
+?radio|noun|رادیو
+?chaise|noun|چوکی
+?table|noun|میز
+?porte|noun|دروازه
+?fenêtre|noun|کلکین
+?mur|noun|دیوار
+?toit|noun|بام
+?chambre|noun|اتاق
+?cuisine|noun|آشپزخانه
+?maison|noun|خانه
+??lit|noun|چپرکت/بستر
+?tapis|noun|قالین/فرش
+?couverture|noun|کمپل
+??oreiller|noun|بالشت
+?lampe|noun|چراغ
+?clé|noun|کلید
+?miroir|noun|آیینه
+?savon|noun|صابون
+??serviette|noun|جان‌پاک/دستمال
+?toilettes|noun|تشناب
+?salle de bain|noun|حمام/تشناب
+?voiture|noun|موتر
+?automobile|noun|موتر
+?camion|noun|لاری
+?autobus|noun|بس/سرویس
+?bus|noun|بس/سرویس
+??bicyclette|noun|بایسکل
+??vélo|noun|بایسکل
+??motocyclette|noun|موترسایکل
+??moto|noun|موترسایکل
+??train|noun|قطار/ریل
+?avion|noun|طیاره
+?aéroport|noun|میدان هوایی
+?bateau|noun|کشتی
+?rue|noun|سرک/کوچه
+?route|noun|سرک/راه
+?pont|noun|پل
+??conducteur|noun|دریور
+??chauffeur|noun|دریور
+??essence|noun|پطرول/تیل
+?ville|noun|شهر
+?village|noun|قریه/ده
+?province|noun|ولایت
+?pays|noun|کشور/مملکت
+??maire|noun|شاروال
+??mairie|noun|شاروالی
+??hôtel de ville|noun|شاروالی
+?premier ministre|noun|صدراعظم
+??président|noun|رئیس جمهور/رئیس
+?gouvernement|noun|حکومت/دولت
+?police|noun|پولیس
+?policier|noun|پولیس
+?tribunal|noun|محکمه
+?juge|noun|قاضی
+?avocat|noun|وکیل
+?loi|noun|قانون
+?armée|noun|اردو
+??soldat|noun|عسکر/سرباز
+?guerre|noun|جنگ
+?paix|noun|صلح
+?frontière|noun|سرحد/مرز
+?réfugié|noun|پناهنده/مهاجر
+?hôpital|noun|شفاخانه
+?médecin|noun|داکتر
+?docteur|noun|داکتر
+??infirmière|noun|نرس
+??infirmier|noun|نرس
+?dentiste|noun|داکتر دندان
+?pharmacie|noun|دواخانه
+?médicament|noun|دوا
+?maladie|noun|مریضی/بیماری
+?malade|adj|مریض/بیمار
+?fièvre|noun|تب
+?douleur|noun|درد
+?toux|noun|سرفه
+?sang|noun|خون
+?tête|noun|سر
+?visage|noun|روی/صورت
+?œil|noun|چشم
+?oreille|noun|گوش
+?nez|noun|بینی
+?bouche|noun|دهن
+?dent|noun|دندان
+?cheveu|noun|موی
+?main|noun|دست
+?doigt|noun|انگشت
+?bras|noun|بازو
+?jambe|noun|پای
+?pied|noun|پای
+?genou|noun|زانو
+?ventre|noun|شکم
+?dos|noun|پشت
+?cœur|noun|قلب/دل
+?famille|noun|فامیل/خانواده
+?père|noun|پدر
+?mère|noun|مادر
+??papa|noun|پدر جان/بابه
+??maman|noun|مادر جان
+??parent|noun|پدر یا مادر
+?frère|noun|برادر
+?sœur|noun|خواهر
+?fils|noun|بچه/پسر
+?fille|noun|دختر
+?garçon|noun|بچه/پسر
+?enfant|noun|طفل/کودک
+?bébé|noun|طفل/نوزاد
+?homme|noun|مرد
+?femme|noun|زن
+?mari|noun|شوهر
+?épouse|noun|خانم/زن
+?oncle|noun|کاکا/ماما
+?tante|noun|عمه/خاله
+??grand-père|noun|پدرکلان
+??grand-mère|noun|مادرکلان
+??cousin|noun|بچه کاکا/بچه ماما
+?ami|noun|دوست/رفیق
+?voisin|noun|همسایه
+?invité|noun|مهمان
+?personne|noun|شخص/نفر
+?nom|noun|نام/اسم
+?prénom|noun|نام
+??nom de famille|noun|تخلص
+?nourriture|noun|غذا/نان
+?repas|noun|غذا/نان
+?petit-déjeuner|noun|صبحانه/چای صبح
+??déjeuner|noun|نان چاشت
+??dîner|noun|نان شب
+??souper|noun|نان شب
+?pain|noun|نان
+?riz|noun|برنج
+?viande|noun|گوشت
+??poulet|noun|گوشت مرغ/مرغ
+?poisson|noun|ماهی
+?œuf|noun|تخم مرغ/تخم
+?lait|noun|شیر
+?yaourt|noun|ماست
+?fromage|noun|پنیر
+?beurre|noun|مسکه
+?huile|noun|روغن
+?sel|noun|نمک
+?sucre|noun|بوره/شکر
+??poivre|noun|مرچ سیاه
+?piment|noun|مرچ
+?eau|noun|آب
+?thé|noun|چای
+?café|noun|قهوه
+?soupe|noun|شوربا/سوپ
+??salade|noun|سلاته
+?pomme de terre|noun|کچالو
+??tomate|noun|بادنجان رومی
+??aubergine|noun|بادنجان سیاه
+?concombre|noun|بادرنگ
+?carotte|noun|زردک
+?oignon|noun|پیاز
+?ail|noun|سیر
+?maïs|noun|جواری
+??légume|noun|سبزی/ترکاری
+?fruit|noun|میوه
+?pomme|noun|سیب
+?banane|noun|کیله
+?orange|noun|مالته
+?raisin|noun|انگور
+?grenade|noun|انار
+?pastèque|noun|تربوز
+?melon|noun|خربوزه
+?abricot|noun|زردآلو
+?fraise|noun|توت زمینی
+?citron|noun|لیمو
+?bonbon|noun|شیرینی
+?gâteau|noun|کیک
+?glace|noun|یخ/شیریخ
+?assiette|noun|بشقاب
+?verre|noun|گیلاس/شیشه
+?tasse|noun|پیاله
+?cuillère|noun|قاشق
+?fourchette|noun|پنجه
+?couteau|noun|کارد
+?bouteille|noun|بوتل
+?vêtement|noun|لباس/کالا
+?chemise|noun|پیراهن
+?pantalon|noun|پتلون
+??robe|noun|پیراهن زنانه
+??manteau|noun|بالاپوش
+?veste|noun|کرتی
+?chaussure|noun|بوت
+?botte|noun|موزه/بوت
+?chaussette|noun|جوراب
+?chapeau|noun|کلاه
+?gant|noun|دستکش
+?sac|noun|بیگ/خریطه
+?poche|noun|جیب
+?lunettes|noun|عینک
+?montre|noun|ساعت
+?parapluie|noun|چتری
+?argent|noun|پول/نقره
+?prix|noun|قیمت/جایزه
+?magasin|noun|دکان/مغازه
+?boutique|noun|دکان
+?marché|noun|بازار
+?travail|noun|کار
+?bureau|noun|دفتر
+?usine|noun|فابریکه
+?ouvrier|noun|کارگر
+?agriculteur|noun|دهقان
+?paysan|noun|دهقان
+?ingénieur|noun|انجنیر
+?boulanger|noun|نانوا
+??vacances|noun|رخصتی
+??congé|noun|رخصتی
+?fête|noun|جشن/عید
+??anniversaire|noun|سالگره
+?mariage|noun|عروسی
+?jeu|noun|بازی
+?jouet|noun|بازیچه
+??ballon|noun|توپ/پوقانه
+?poupée|noun|گدی
+?cerf-volant|noun|گدی‌پران/کاغذپران
+?musique|noun|موسیقی
+?chanson|noun|آهنگ
+?image|noun|تصویر/عکس
+?photo|noun|عکس
+??dessin|noun|رسم/رسامی
+??film|noun|فلم
+??billet|noun|تکت
+??ticket|noun|تکت
+?animal|noun|حیوان
+?chien|noun|سگ
+?chat|noun|پشک
+?cheval|noun|اسپ
+?vache|noun|گاو
+?mouton|noun|گوسفند
+?chèvre|noun|بز
+?âne|noun|خر
+?coq|noun|خروس
+?poule|noun|مرغ
+?canard|noun|مرغابی
+?dinde|noun|فیل‌مرغ
+?oiseau|noun|پرنده
+?souris|noun|موش
+?lapin|noun|خرگوش
+?éléphant|noun|فیل
+?lion|noun|شیر
+?tigre|noun|ببر
+?loup|noun|گرگ
+?ours|noun|خرس
+?renard|noun|روباه
+?singe|noun|شادی
+?serpent|noun|مار
+?grenouille|noun|بقه
+??tortue|noun|سنگ‌پشت
+?abeille|noun|زنبور عسل
+?mouche|noun|مگس
+??papillon|noun|پروانه/شاپرک
+?fourmi|noun|مورچه
+?arbre|noun|درخت
+?fleur|noun|گل
+?feuille|noun|برگ/ورق
+?jardin|noun|باغ
+?montagne|noun|کوه
+?rivière|noun|دریا
+?fleuve|noun|دریا
+?mer|noun|بحر
+??océan|noun|اوقیانوس/بحر
+??lac|noun|جهیل
+?île|noun|جزیره
+?désert|noun|دشت
+?forêt|noun|جنگل
+?pierre|noun|سنگ
+?terre|noun|زمین/خاک
+?ciel|noun|آسمان
+?soleil|noun|آفتاب
+?lune|noun|مهتاب/ماه
+?étoile|noun|ستاره
+?pluie|noun|باران
+?neige|noun|برف
+?vent|noun|باد
+?nuage|noun|ابر
+?feu|noun|آتش
+?allumette|noun|گوگرد
+?jour|noun|روز
+?nuit|noun|شب
+?matin|noun|صبح
+?midi|noun|چاشت
+?soir|noun|شام
+?semaine|noun|هفته
+?mois|noun|ماه
+?année|noun|سال
+?heure|noun|ساعت
+?minute|noun|دقیقه
+?printemps|noun|بهار
+?été|noun|تابستان
+?automne|noun|خزان
+?hiver|noun|زمستان
+?lundi|noun|دوشنبه
+?mardi|noun|سه‌شنبه
+?mercredi|noun|چهارشنبه
+?jeudi|noun|پنج‌شنبه
+?vendredi|noun|جمعه
+?samedi|noun|شنبه
+?dimanche|noun|یک‌شنبه
+?aujourd’hui|adv|امروز
+?demain|adv|فردا
+?hier|adv|دیروز
+?maintenant|adv|حالا/اکنون
+?ici|adv|اینجا
+?là|adv|آنجا
+?toujours|adv|همیشه
+?jamais|adv|هیچ‌وقت/هرگز
+?beaucoup|adv|زیاد/بسیار
+?peu|adv|کم
+?bien|adv|خوب
+?grand|adj|کلان/بزرگ
+?petit|adj|خرد/کوچک
+?bon|adj|خوب
+?mauvais|adj|خراب/بد
+?beau|adj|زیبا/مقبول
+?joli|adj|مقبول
+?nouveau|adj|نو/جدید
+?vieux|adj|پیر/کهنه
+?jeune|adj|جوان
+?long|adj|دراز
+?court|adj|کوتاه
+?chaud|adj|گرم
+?froid|adj|سرد/خنک
+?facile|adj|آسان
+?difficile|adj|مشکل/سخت
+?rapide|adj|تیز/سریع
+?lent|adj|آهسته
+?fort|adj|قوی
+?faible|adj|ضعیف
+?propre|adj|پاک
+?sale|adj|چتل/کثیف
+?plein|adj|پر
+?vide|adj|خالی
+?riche|adj|ثروتمند/پولدار
+?pauvre|adj|غریب/فقیر
+?content|adj|خوش
+?heureux|adj|خوش/خوشحال
+?triste|adj|غمگین
+?fatigué|adj|مانده/خسته
+?rouge|adj|سرخ
+?bleu|adj|آبی
+?vert|adj|سبز
+?jaune|adj|زرد
+?noir|adj|سیاه
+?blanc|adj|سفید
+?brun|adj|نصواری
+?gris|adj|خاکستری
+?orange|adj|نارنجی
+?rose|adj|گلابی
+?violet|adj|بنفش
+?être|verb|بودن
+?avoir|verb|داشتن
+?faire|verb|کردن/ساختن
+?aller|verb|رفتن
+?venir|verb|آمدن
+?voir|verb|دیدن
+?regarder|verb|دیدن/سیل کردن
+?entendre|verb|شنیدن
+?écouter|verb|گوش دادن/گوش کردن
+?parler|verb|گپ زدن/حرف زدن
+?dire|verb|گفتن
+?demander|verb|پرسیدن/خواستن
+?répondre|verb|جواب دادن
+?lire|verb|خواندن
+?écrire|verb|نوشتن
+?compter|verb|شمردن/حساب کردن
+?apprendre|verb|یاد گرفتن/آموختن
+??enseigner|verb|درس دادن/تدریس کردن
+??étudier|verb|درس خواندن/مطالعه کردن
+?comprendre|verb|فهمیدن
+?savoir|verb|دانستن
+?connaître|verb|شناختن
+?penser|verb|فکر کردن
+?oublier|verb|فراموش کردن
+?vouloir|verb|خواستن
+?pouvoir|verb|توانستن
+?aimer|verb|دوست داشتن
+?donner|verb|دادن
+?prendre|verb|گرفتن
+?acheter|verb|خریدن
+?vendre|verb|فروختن
+??payer|verb|پول دادن/پرداختن
+?ouvrir|verb|باز کردن
+??fermer|verb|بسته کردن
+?commencer|verb|شروع کردن
+?finir|verb|خلاص کردن/تمام کردن
+??attendre|verb|انتظار کشیدن
+?chercher|verb|پالیدن/جستجو کردن
+?trouver|verb|یافتن/پیدا کردن
+?perdre|verb|گم کردن/باختن
+?aider|verb|کمک کردن
+?jouer|verb|بازی کردن
+?travailler|verb|کار کردن
+?manger|verb|خوردن
+?boire|verb|نوشیدن
+?cuisiner|verb|پختن/آشپزی کردن
+?dormir|verb|خوابیدن/خواب کردن
+?se lever|verb|برخاستن
+?asseoir|verb|نشاندن
+?marcher|verb|راه رفتن/قدم زدن
+?courir|verb|دویدن
+??sauter|verb|خیز زدن
+?tomber|verb|افتادن
+??nager|verb|آب‌بازی کردن/شنا کردن
+?laver|verb|شستن
+?nettoyer|verb|پاک کردن
+?couper|verb|بریدن/قطع کردن
+??casser|verb|شکستن/شکستاندن
+?dessiner|verb|رسم کردن
+?chanter|verb|خواندن/آواز خواندن
+?rire|verb|خندیدن
+?pleurer|verb|گریه کردن/گریستن
+??naître|verb|تولد شدن/به دنیا آمدن
+?mourir|verb|مردن
+?vivre|verb|زندگی کردن
+??habiter|verb|زندگی کردن/سکونت داشتن
+?bonjour|intj|سلام
+?bonsoir|intj|شب بخیر
+?au revoir|intj|خدا حافظ
+?merci|intj|تشکر
+?s’il vous plaît|phrase|لطفاً
+?oui|adv|بلی
+?non|adv|نخیر/نه

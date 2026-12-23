@@ -5,6 +5,7 @@ import { distance } from '../../src/core/distance.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { phonetic } from '../../src/core/phonetic.ts';
 import { searchAll } from '../../src/core/search.ts';
+import { languageName, translator } from '../../src/i18n/index.ts';
 import { encodePacks, type SourceEntry } from '../../tools/encode.ts';
 
 test('normalize ignores accents, ligatures, punctuation and Arabic marks', () => {
@@ -81,6 +82,16 @@ describe('dictionary', () => {
   test('labels corrections instead of replacing silently', () => {
     expect(searchAll([dictionary.index('fr')], 'chaval')[0]).toMatchObject({ word: 'cheval', kind: 'close' });
   });
+});
+
+test('menus name each language in the interface language, in French and in itself', () => {
+  const name = (ui: string, lang: string) => languageName(translator(ui), lang).replace(/[\u2068\u2069]/g, '');
+  expect(name('fr', 'fr')).toBe('français');
+  expect(name('fr', 'es')).toBe('espagnol (Español)');
+  expect(name('en', 'es')).toBe('Spanish (espagnol, Español)');
+  expect(name('en', 'fr')).toBe('French (français)');
+  expect(name('en', 'prs')).toBe('Dari (دری)');
+  expect(name('ar', 'en')).toBe('الإنجليزية (anglais, English)');
 });
 
 test('every interface language has the same texts', () => {

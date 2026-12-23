@@ -1,7 +1,7 @@
 # Adding a language
 
 Adding a dictionary language needs configuration, a data build and a human review. App code does not change.
-Dari (`prs`) is used as the example because it is planned (DICT-12).
+Dari (`prs`) is used as the example. It is available as a trial, and step 5 is still to be done (DICT-12).
 
 ## 1. Check the data
 
@@ -13,7 +13,7 @@ gunzip -c data-cache/frwiktionary.jsonl.gz | grep -F '"lang_code": "fr", "lang"'
 
 As a guide, about 5,000 common words are needed to be useful. With less, look for another source (step 3).
 
-**Dari:** in a sample of 45,508 translated French entries, only 6 had Dari (`prs`), but 3,197 had Persian (`fa`). Dari and Iranian Persian share most of their written vocabulary, but not all of it, so Persian data is a starting point that a Dari speaker must review.
+**Dari:** in the whole source, only 13 French entries have a Dari (`prs`) translation, but 5,431 have a Persian (`fa`) one. Dari and Iranian Persian share most of their written vocabulary, but not all of it, so Persian data is a starting point that a Dari speaker must review.
 
 ## 2. Configure it
 
@@ -24,18 +24,33 @@ As a guide, about 5,000 common words are needed to be useful. With less, look fo
    ```
 
 2. `src/i18n/*.json`: add its name, `"lang.prs"`, in **every** interface language.
-3. `src/i18n/index.ts`, `RTL`: add it if it is written right to left (`prs` is already there).
+3. `src/i18n/index.ts`: add its own name to `OWN_NAMES`, and add it to `RTL` if it is written right to left.
 4. `src/core/normalize.ts`: unify letters that people type in different ways. Persian and Arabic *yeh* and *kaf* are already unified.
 5. `src/core/phonetic.ts`: optional. Look for a library first; otherwise add a few rules for letters that sound the same. Without this, typo tolerance still works.
 6. `data-overrides/blocked.json`: add blocked words, written by someone who speaks the language.
 7. `tests/quality/*.json`: add at least 15 realistic misspellings.
 
+   Add the language to `UNREVIEWED` as well, until step 5 is done.
+
 ## 3. Fill the gaps
 
-If coverage is too low, add a source as a new step in `tools/`: check its licence, convert it to the extract format and link it to French meanings. Options for Dari:
+If coverage is too low:
 
-- English Wiktionary's Persian entries, which label some words as Dari ([Kaikki extract](https://kaikki.org/dictionary/Persian/)). They link to English, so they reach French indirectly.
-- A word list from a school board or community organization, with written permission.
+- **Write words by hand** in `data-overrides/<language>.txt`, one per line: `French|part of speech|word/word`. The build lists the lines it cannot match.
+- **Leave out unsuitable words** from the source, as `data-overrides/prs-iranian.json` does for words used in Iran but not in Afghanistan.
+- **Add a source** as a new step in `tools/`: check its licence, convert it to the extract format and link it to French meanings.
+
+What we found for Dari in December 2026:
+
+| Source | Result |
+|---|---|
+| French Wiktionary, Persian | Used, without 80 or so Iranian-only words |
+| Hand-written list | Used: 471 entries written by AI from general knowledge, **not reviewed** |
+| [English-Dari Kindle dictionary](https://github.com/waseelak/english-dari-kindle-dictionary) (MIT) | Not used: 100 words, and also awaiting review by speakers |
+| [English Wiktionary, Persian](https://kaikki.org/dictionary/Persian/) (CC BY-SA) | Not used yet. Links to English, so meanings would need matching |
+| Open Dari-French dictionary | None found |
+
+A word list from a school board or community organization, with written permission, would be the best addition.
 
 ## 4. Build and check
 

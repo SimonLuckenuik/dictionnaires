@@ -10,7 +10,7 @@ test('shows Quebec usage, source and licence', async ({ page }) => {
   await open(page, {});
   await find(page, 'dépanneur', 'dépanneur');
   await expect(page.locator('article').getByText('Québec', { exact: true }).first()).toBeAttached();
-  await expect(page.locator('footer')).toContainText(/Wiktionnaire.*CC BY-SA 4\.0.*Version \d+\.\d+\.\d+/);
+  await expect(page.locator('footer')).toContainText(/Dictionnaire · Version \d+\.\d+\.\d+.*Wiktionnaire.*CC BY-SA 4\.0/);
 });
 
 test('simple display shows only the essentials', async ({ page }) => {

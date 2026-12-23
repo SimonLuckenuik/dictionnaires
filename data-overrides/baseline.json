@@ -1,15 +1,17 @@
 {
-  "full/fr": 448469,
+  "full/fr": 448488,
   "full/en": 139190,
   "full/es": 61097,
-  "full/ar": 21904,
+  "full/ar": 21858,
+  "full/prs": 6155,
   "core/fr": 19515,
   "core/en": 25364,
   "core/es": 18796,
-  "core/ar": 10992,
-  "exam-bilingual/fr": 144154,
+  "core/ar": 10976,
+  "core/prs": 4471,
+  "exam-bilingual/fr": 144150,
   "exam-bilingual/en": 139190,
   "exam-bilingual/es": 61097,
-  "exam-bilingual/ar": 21904,
+  "exam-bilingual/ar": 21858,
   "exam-french/fr": 419048
 }

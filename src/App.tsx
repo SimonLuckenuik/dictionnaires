@@ -13,8 +13,8 @@ import type { PackIndex } from './core/pack.ts';
 import { searchAll } from './core/search.ts';
 import { edition, exam, loadDictionary, loadForms, loadIndex, PackError } from './data-source/loader.ts';
 import { prepareOffline, type OfflineState } from './data-source/offline.ts';
-import { watchUpdates } from './data-source/updates.ts';
-import { dirOf, optional, TextContext, translator, UI_LANGS } from './i18n/index.ts';
+import { keepUpdated } from './data-source/updates.ts';
+import { dirOf, languageName, TextContext, translator, UI_LANGS } from './i18n/index.ts';
 import { useTrail, type Place } from './history.ts';
 import { usePreferences } from './preferences.ts';
 
@@ -28,11 +28,11 @@ export function App() {
   const [error, setError] = useState<PackError['reason']>();
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');
-  const [update, setUpdate] = useState<{ apply: () => void }>();
   const [offline, setOffline] = useState<OfflineState>();
   const heading = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => watchUpdates((apply) => setUpdate({ apply })), []);
+  const idle = useRef(true);
+  useEffect(() => keepUpdated(() => idle.current), []);
   useEffect(() => {
     document.documentElement.lang = ui;
     document.documentElement.dir = dirOf(ui);
@@ -71,6 +71,9 @@ export function App() {
 
   // The open word, and its entries once they are read.
   const [open, setOpen] = useState<{ word: string; lang: string }>();
+  useEffect(() => {
+    idle.current = !query && !open;
+  }, [query, open]);
   const [shown, setShown] = useState<{ word: string; lang: string; entries: Entry[] }>();
   const show = (place: Place) => {
     setQuery(place.query);
@@ -112,7 +115,7 @@ export function App() {
     trail.reset(empty);
     show(empty);
   };
-  const langs = (index?.packs.map((p) => p.lang) ?? [...new Set([first, second])]).map((l): [string, string] => [l, optional(t, `lang.${l}`) || l]);
+  const langs = (index?.packs.map((p) => p.lang) ?? [...new Set([first, second])]).map((l): [string, string] => [l, languageName(t, l)]);
 
   return (
     <I18nProvider locale={UI_LANGS[ui]!.locale}>
@@ -133,36 +136,30 @@ export function App() {
                 label={t('ui.language')}
                 value={ui}
                 onChange={(v) => setPrefs({ ui: v })}
-                options={Object.entries(UI_LANGS).map(([l, { name }]) => [l, name, l])}
+                options={Object.keys(UI_LANGS).map((l) => [l, languageName(t, l)])}
               />
               <Settings prefs={prefs} onChange={setPrefs} />
             </div>
             </div>
           <DisplayBar prefs={prefs} onChange={setPrefs} />
-          <div className="py-3">
-            <OfflineStatus state={offline} />
-          </div>
           </header>
           {exam && (
-            <section aria-label={t(`exam.${exam}`)} className="mb-4 rounded-xl border-2 border-accent bg-surface p-3">
+            <section aria-label={t(`exam.${exam}`)} className="mt-4 rounded-xl border-2 border-accent bg-surface p-3">
               <strong>{t(`exam.${exam}`)}</strong> {t(`exam.${exam}.help`)} {index && t('exam.version', { version: `${__VERSION__}-${index.build}` })}
             </section>
           )}
-          {update && (
-            <div role="status" className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-3">
-              {t('update.ready')}
-              <button type="button" className="action" onClick={update.apply}>
-                {t('update.apply')}
-              </button>
-            </div>
-          )}
-          <main className="grid items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <main className="mt-5 grid items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div>
               {exam !== 'french' && <fieldset className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <legend className="sr-only">{t('pair.legend')}</legend>
                 <SelectField label={t('pair.first')} value={first} options={langs} onChange={(v) => setPair(v, v === second ? first : second)} />
                 <SelectField label={t('pair.second')} value={second} options={langs} onChange={(v) => setPair(v === first ? second : first, v)} />
               </fieldset>}
+              {index?.packs.some((p) => p.unreviewed && (p.lang === first || p.lang === second)) && (
+                <p role="note" className="mb-5 rounded-xl border-2 border-line bg-surface p-3">
+                  {t('unreviewed')}
+                </p>
+              )}
               {error ? (
                 <div role="alert" className="rounded-xl border-2 border-line bg-surface p-4">
                   <p className="mb-3">{t(error === 'mismatch' ? 'error.mismatch' : edition === 'pwa' ? 'error.missing.pwa' : 'error.missing.file')}</p>
@@ -191,11 +188,17 @@ export function App() {
             )}
             </div>
           </main>
-          {index && (
-            <footer className="mt-10 text-sm text-muted">
-              {t('about', { source: 'Wiktionnaire / Kaikki.org', date: index.sourceDate, licence: 'CC BY-SA 4.0' })} {t('exam.version', { version: `${__VERSION__}-${index.build}` })}
-            </footer>
-          )}
+          <footer className="mt-10 flex flex-col items-center gap-2 text-center text-sm text-muted">
+            <OfflineStatus state={offline} />
+            {index && (
+              <>
+                <p className="font-semibold">
+                  {t('app.title')} · {t('exam.version', { version: `${__VERSION__}-${index.build}` })}
+                </p>
+                <p>{t('about', { source: 'Wiktionnaire / Kaikki.org', date: index.sourceDate, licence: 'CC BY-SA 4.0' })}</p>
+              </>
+            )}
+          </footer>
         </div>
       </TextContext.Provider>
     </I18nProvider>

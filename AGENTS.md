@@ -121,6 +121,8 @@ Change ranking only with evidence from the search-quality test set. Every report
 - **Main source:** French Wiktionary, extracted by [Kaikki](https://kaikki.org/frwiktionary/rawdata.html) (CC BY-SA). Packs derived from it need attribution and the same licence.
 - **Size in 2026-12:** 423,000 French, 139,000 English, 61,000 Spanish and 22,000 Arabic words. About 83% of translations are tied to a meaning; the rest are shown as "meaning not specified".
 - **To fill gaps:** [FreeDict](https://freedict.org). Licences vary; check each dictionary before using it.
+- **Hand-written words:** `data-overrides/<language>.txt` adds translations to the source. Today only Dari has one.
+- **Languages in `UNREVIEWED`** (`tools/config.ts`) show a notice in the app and are left out of the exam editions. Remove a language from that list only when a fluent speaker has reviewed it.
 - **French is the pivot,** joined by meaning and not by spelling alone.
 - Do not commit raw source downloads; they are very large.
 - ODict was evaluated and rejected: its browser build needs multithreaded WebAssembly, which does not work from `file://`, and its converters only cover pairs with English.
@@ -154,7 +156,7 @@ TypeScript scripts in `tools/`, run by one command: download → extract → fil
 
 Repository: https://github.com/SimonLuckenuik/dictionnaires (public). Downloads go on GitHub Releases.
 
-Cloudflare (Workers project `dictionnaires`, `wrangler.jsonc`) publishes the website after every push to `main`. Its build command is `npm run build:site`, which does not build the app but fetches the website of the latest release. Its deploy command is `npx wrangler deploy`. So **the website changes only when a release is made**.
+Cloudflare (Workers project `dictionnaires`, `wrangler.jsonc`) publishes https://dictionnaires.simonluckenuik.workers.dev after every push to `main`. Its build command is `npm run build:site`, which does not build the app but fetches the website of the latest release. Its deploy command is `npx wrangler deploy`. So **the website changes only when a release is made**.
 Use no host-specific features, so that moving to Netlify or GitHub Pages only changes the deploy step.
 
 ## Releases

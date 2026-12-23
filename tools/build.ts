@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
-import { createReadStream, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { normalize } from '../src/core/normalize.ts';
 import { FORMAT, FORMS, partName, PIVOT, type PackIndex, type Sense } from '../src/core/pack.ts';
-import { BLOCKED_TAGS, CACHE, CORE_WORDS, EXTRACT, isLocal, LABELS, LANGS, OUT, SOURCE, type Form, type Lemma } from './config.ts';
+import { BLOCKED_TAGS, CACHE, CORE_WORDS, EXTRACT, isLocal, LABELS, LANGS, OUT, SOURCE, UNREVIEWED, type Form, type Lemma } from './config.ts';
 import { encodePacks, saveCache, type SourceEntry } from './encode.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
@@ -31,6 +31,11 @@ function matchSense(heading: string, glosses: Set<string>[]): number {
   });
   return best;
 }
+
+/** Words of one language to leave out, for example Iranian words that are not used in Dari. */
+const excluded: Record<string, Set<string>> = { prs: new Set((json('data-overrides/prs-iranian.json') as string[]).map(normalize)) };
+const LATIN = /[a-z]/i;
+const NON_LATIN = new Set(['ar', 'prs']);
 
 interface Item extends Lemma { senses: [string, string[]?][]; links: [string, number, string][] }
 const items: Item[] = [];
@@ -61,7 +66,7 @@ for await (const line of createInterface({ input: createReadStream(EXTRACT) })) 
   const raw: [string, number, string][] = [];
   for (const [lang, word, heading, number] of r.t) {
     if (blocked[lang]!.has(normalize(word)) || removed.has([r.w, lang, word].join('\t'))) { stats.blockedWords++; continue; }
-    if (!normalize(word) || word.length > 80) continue;
+    if (!normalize(word) || word.length > 80 || excluded[lang]?.has(normalize(word)) || (NON_LATIN.has(lang) && LATIN.test(word))) continue;
     let sense = -1;
     const n = Number(number);
     if (r.s.length === 1) sense = 0;
@@ -89,11 +94,43 @@ for await (const line of createInterface({ input: createReadStream(EXTRACT) })) 
   items.push({ ...r, senses: senses.filter((s) => s !== null), links: raw.map(([l, s, w]) => [l, s < 0 ? -1 : position[s]!, w]) });
 }
 
+addWordLists();
 items.sort((a, b) => (a.w < b.w ? -1 : a.w > b.w ? 1 : 0));
+
+/** Adds the hand-written words of data-overrides/<language>.txt: "French|part of speech|word/word". */
+function addWordLists() {
+  for (const lang of LANG_CODES) {
+    const file = `data-overrides/${lang}.txt`;
+    if (!existsSync(file)) continue;
+    const best = new Map<string, Item>();
+    for (const e of items) {
+      const id = `${e.w}|${e.p}`;
+      if (!best.has(id) || best.get(id)!.n < e.n) best.set(id, e);
+    }
+    const unmatched: string[] = [];
+    let added = 0;
+    for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+      if (!line.trim() || line.startsWith('#')) continue;
+      const [word, pos, list] = line.replace(/^\?+/, '').split('|') as [string, string, string];
+      const entry = best.get(`${word}|${pos}`);
+      if (!entry) { unmatched.push(`${word} (${pos})`); continue; }
+      const known = new Set(entry.links.filter(([l, at]) => l === lang && at >= 0).map(([, , w]) => normalize(w)));
+      // A single everyday word goes with the main meaning, the one most languages translate. Several
+      // words may belong to different meanings, so those are left as "not specified".
+      const uses = entry.senses.map((_, i) => entry.links.filter(([, at]) => at === i).length);
+      const sense = entry.senses.length === 1 ? 0 : list.includes('/') ? -1 : uses.indexOf(Math.max(...uses));
+      const extra = list.split('/').filter((w) => !known.has(normalize(w)));
+      entry.links.unshift(...extra.map((w): [string, number, string] => [lang, sense, w]));
+      added += extra.length;
+    }
+    console.log(`${file}: ${added} translations added`, unmatched.length ? `| no French entry for: ${unmatched.join(', ')}` : '');
+  }
+}
 
 const files = new Map<string, string>();
 type Exam = 'bilingual' | 'french';
 function makePacks(list: Item[], dir: string, exam?: Exam) {
+  const langs = exam === 'french' ? [] : LANG_CODES.filter((l) => !exam || !UNREVIEWED.includes(l));
   const entries = list.map((e): SourceEntry => ({
     word: e.w,
     pos: e.p,
@@ -106,7 +143,7 @@ function makePacks(list: Item[], dir: string, exam?: Exam) {
     keepForms: isLocal(e),
     links: exam === 'french' ? [] : e.links,
   }));
-  const { files: packs, parts, forms } = encodePacks(entries, exam === 'french' ? [] : LANG_CODES, { source: SOURCE.name, sourceDate, licence: SOURCE.licence });
+  const { files: packs, parts, forms } = encodePacks(entries, langs, { source: SOURCE.name, sourceDate, licence: SOURCE.licence });
   const build = createHash('sha256').update(JSON.stringify([packs, parts, forms])).digest('hex').slice(0, 10);
   const index: PackIndex = { format: FORMAT, build, sourceDate, packs: [] };
   for (const pack of packs) {
@@ -114,7 +151,7 @@ function makePacks(list: Item[], dir: string, exam?: Exam) {
     const text = `(self.__dict=self.__dict||[]).push(${JSON.stringify([pack.lang, pack])});\n`;
     files.set(`${dir}/${pack.lang}.js`, text);
     const words = pack.lang === PIVOT ? list.map((e) => e.w) : list.flatMap((e) => e.links.filter(([l]) => l === pack.lang).map(([, , w]) => w));
-    index.packs.push({ lang: pack.lang, words: new Set(words).size, bytes: text.length, parts: pack.lang === PIVOT ? parts.length : 0 });
+    index.packs.push({ lang: pack.lang, words: new Set(words).size, bytes: text.length, parts: pack.lang === PIVOT ? parts.length : 0, ...(UNREVIEWED.includes(pack.lang) && { unreviewed: true }) });
   }
   files.set(`${dir}/${FORMS}.js`, `(self.__dict=self.__dict||[]).push(${JSON.stringify([FORMS, forms])});\n`);
   let details = 0;
@@ -130,7 +167,7 @@ function makePacks(list: Item[], dir: string, exam?: Exam) {
 const threshold = items.map((e) => e.n).sort((a, b) => b - a)[Math.min(CORE_WORDS, items.length) - 1]!;
 makePacks(items, `${OUT}/full`);
 makePacks(items.filter((e) => e.n >= threshold || isLocal(e)), `${OUT}/core`);
-makePacks(items.filter((e) => e.links.length), `${OUT}/exam-bilingual`, 'bilingual');
+makePacks(items.filter((e) => e.links.some(([l]) => !UNREVIEWED.includes(l))), `${OUT}/exam-bilingual`, 'bilingual');
 // Proper nouns are encyclopedic content (EXAM-7).
 makePacks(items.filter((e) => e.p !== 'name'), `${OUT}/exam-french`, 'french');
 rmSync(OUT, { recursive: true, force: true });

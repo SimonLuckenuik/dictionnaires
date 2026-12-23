@@ -42,8 +42,6 @@
   "error.missing.file": "La carpeta «data» falta o está incompleta. Copia toda la carpeta, no solo el archivo HTML. Si es un archivo ZIP, extráelo primero.",
   "error.mismatch": "Los archivos del diccionario no coinciden. Instala la nueva versión completa.",
   "error.retry": "Reintentar",
-  "update.ready": "Hay una nueva versión lista.",
-  "update.apply": "Actualizar",
   "about": "Fuente: {source} ({date}). Licencia: {licence}.",
   "lang.fr": "francés",
   "lang.en": "inglés",
@@ -73,7 +71,7 @@
   "exam.bilingual.help": "Solo traduce palabras y expresiones.",
   "exam.french": "Edición para exámenes: solo francés, sin traducción.",
   "exam.french.help": "Definiciones en francés.",
-  "exam.version": "Versión {version}.",
+  "exam.version": "Versión {version}",
   "search.hint.french": "Escribe una palabra en francés. ¡No importa si hay errores!",
   "entry.empty.french": "Elige una palabra para ver su definición.",
   "size.smaller": "Texto más pequeño",
@@ -84,5 +82,7 @@
   "history": "Palabras consultadas",
   "history.back": "Anterior",
   "history.forward": "Siguiente",
-  "history.clear": "Borrar todo"
+  "history.clear": "Borrar todo",
+  "lang.prs": "dari",
+  "unreviewed": "Versión de prueba: ninguna persona que hable este idioma ha revisado todavía este diccionario. Puede contener errores."
 }

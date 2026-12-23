@@ -12,17 +12,17 @@ IDs are permanent: never renumber or reuse them. New items take the next free nu
 ## Distribution (DIST)
 
 - [x] **DIST-1** Hosted PWA that can be installed and works fully offline after the first visit and language download.
-- [x] **DIST-2** The PWA updates itself (app and dictionaries) when online, without interrupting a search.
+- [x] **DIST-2** The PWA updates itself (app and dictionaries) silently when online: no message, and never during a search.
 - [x] **DIST-3** Folder version: copy the folder, double-click the HTML file, and it works from `file://` without a server or network.
 - [x] **DIST-4** Single-file version: one HTML file with a reduced vocabulary embedded. (proposed)
 - [ ] **DIST-5** Folder and single-file versions show a notice when a newer version is available online. They cannot replace their own files. (proposed)
 - [x] **DIST-6** A clear message explains what to do when the `data` folder or a language pack is missing. (proposed)
 - [ ] **DIST-7** Works on Windows, macOS and ChromeOS. Check this only after testing on a real device for each.
   - *Status:* tested on Windows in Chrome and Edge. Mac and Chromebook not tested.
-- [ ] **DIST-8** The PWA is published automatically to a static host. Recommended: Cloudflare Pages. (host proposed)
+- [x] **DIST-8** The PWA is published automatically on Cloudflare, from the latest release.
 - [x] **DIST-9** The ZIP and single-file versions are published as downloads with each release. (proposed)
-- [x] **DIST-10** Version number shown in the app and raised at each release.
-- [x] **DIST-11** The PWA downloads the dictionaries in the background with a visible progress bar; it is usable meanwhile.
+- [x] **DIST-10** Name and version number shown at the bottom of the app, centered. The version is raised at each release.
+- [x] **DIST-11** The PWA downloads the dictionaries in the background, with a progress bar above the version number; it is usable meanwhile.
 
 ## Dictionaries (DICT)
 
@@ -33,15 +33,16 @@ IDs are permanent: never renumber or reuse them. New items take the next free nu
 - [x] **DICT-5** Pairs without direct data go through French by meaning and are labelled as indirect. Translations whose meaning is unknown are shown as such and never used for indirect results. (proposed)
 - [x] **DICT-6** Entries show definition, part of speech, gender and pronunciation when available. (proposed)
 - [x] **DICT-7** Users choose which language packs to download in the PWA. (proposed)
-- [ ] **DICT-8** Adding a language needs only configuration and a data build, not changes to app code. (proposed)
-  - *Status:* designed for, but not proven until a fifth language is added.
+- [x] **DICT-8** Adding a language needs only configuration, data and translated names, not changes to the interface code. (proposed)
 - [x] **DICT-9** Vulgar and sexual entries are filtered out when packs are built. (proposed)
 - [x] **DICT-10** Quebec usage is labelled when the source identifies it. (proposed)
 - [x] **DICT-11** Sources and licences are shown in the app. (proposed)
 - [x] **DICT-14** Quebec and Canadian words are always included, even when rare or untranslated (*dépanneur*, *tuque*, *cégep*). (proposed)
 - [x] **DICT-16** Keep as many words as possible: every French word in the source, except proper nouns without a translation. The single-file version has a reduced vocabulary.
 - [x] **DICT-15** The French-only exam edition includes common French words that have no translation in the source. (proposed)
-- [ ] **DICT-12** Support Dari. Little data exists under its own code; see [docs/adding-a-language.md](docs/adding-a-language.md).
+- [ ] **DICT-12** Support Dari.
+  - *Status:* available as an unreviewed trial: Persian data without the main Iranian-only words, plus 471 entries written by AI. Needs review by a Dari speaker, then inclusion in the exam edition.
+- [x] **DICT-17** Languages not yet reviewed by a speaker show a notice, and are left out of the exam editions. (proposed)
 - [x] **DICT-13** How to add a language is documented.
 
 ## Ministry exams (EXAM)
@@ -111,6 +112,7 @@ Inspired by WordReference, which some schools use. Its forums are left out: they
 - [x] **UI-6** Preferences are remembered on the device where the browser allows it. (proposed)
 - [x] **UI-7** Original logo, used for the favicon, installed app and page header.
 - [x] **UI-8** Text size and colours (auto, light, dark, contrast) are always visible on the main screen.
+- [x] **UI-10** Language menus show each name in the interface language, in French and in the language itself: *Spanish (espagnol, Español)*.
 - [x] **UI-9** Back and forward between words, with buttons in the app and the browser's own.
 
 ## Accessibility (A11Y)

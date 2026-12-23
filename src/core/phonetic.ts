@@ -31,7 +31,17 @@ const AR: Rule[] = [
   [/ه$/g, ''],
 ];
 
-const RULES: Record<string, Rule[]> = { es: ES, ar: AR };
+// Letters that Dari speakers pronounce the same.
+const PRS: Rule[] = [
+  [/ /g, ''],
+  [/ص|ث/g, 'س'],
+  [/ض|ظ|ذ/g, 'ز'],
+  [/ط/g, 'ت'],
+  [/ح/g, 'ه'],
+  [/ه$/g, 'ا'],
+];
+
+const RULES: Record<string, Rule[]> = { es: ES, ar: AR, prs: PRS };
 
 const LIBRARY: Record<string, (word: string) => string> = {
   fr: typeof french === 'function' ? french : (french as { default: (word: string) => string }).default,
