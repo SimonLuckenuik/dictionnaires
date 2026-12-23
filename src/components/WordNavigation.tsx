@@ -31,7 +31,7 @@ export function WordNavigation({ cameFrom, results, position, onBrowse, onClear 
       {cameFrom && (
         <button type="button" className="action max-w-full gap-2" onClick={() => history.back()}>
           <Arrow d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-2" />
-          <span className="min-w-0 break-words">
+          <span className="min-w-0 wrap-anywhere">
             {before}
             <Word lang={cameFrom.lang}>{cameFrom.word}</Word>
             {after}
@@ -39,7 +39,7 @@ export function WordNavigation({ cameFrom, results, position, onBrowse, onClear 
         </button>
       )}
       {browsing && (
-        <nav aria-label={t('results.browse')} className="flex grow flex-wrap items-center justify-between gap-2">
+        <nav aria-label={t('results.browse')} className="flex max-w-full min-w-0 grow flex-wrap items-center justify-between gap-2">
           <Neighbour match={results[position - 1]} label={t('results.previous')} edge={t('results.first')} onBrowse={onBrowse} />
           <p role="status" className="order-first basis-full text-center text-muted @md:order-none @md:basis-auto">
             {t('results.position', { n: position + 1, total: results.length })}
@@ -67,7 +67,7 @@ function Neighbour({ match, label, edge, onBrowse, forward }: { match?: Match; l
     >
       {!forward && <Arrow d="M15 5 8 12l7 7" />}
       {match ? (
-        <span className="min-w-0 break-words">
+        <span className="min-w-0 wrap-anywhere">
           <span className="sr-only">{label} </span>
           <Word lang={match.lang}>{match.word}</Word>
         </span>

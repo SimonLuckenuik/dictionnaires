@@ -74,7 +74,7 @@ export function SearchPanel({ query, onQuery, matches, onChoose, selected, colla
             }
           >
             <span className="min-w-0 text-lg font-semibold" dir={dirOf(m.lang)}>
-              <Word lang={m.lang} className="break-words">
+              <Word lang={m.lang} className="wrap-anywhere">
                 {m.word}
               </Word>
             </span>

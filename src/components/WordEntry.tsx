@@ -22,7 +22,7 @@ export function WordEntry({ word, from, to, entries, simple, onChoose, headingRe
   return (
     <article className="-mx-3 border-y border-line bg-surface p-4 @3xl:mx-0 @3xl:rounded-2xl @3xl:border-x @3xl:p-7">
       <header className="flex flex-wrap items-center gap-3">
-        <h2 ref={headingRef} tabIndex={-1} className="min-w-0 break-words text-[clamp(1.75rem,9vw,2.25rem)] leading-tight font-bold">
+        <h2 ref={headingRef} tabIndex={-1} className="min-w-0 wrap-anywhere text-[clamp(1.75rem,9vw,2.25rem)] leading-tight font-bold">
           <Word lang={from}>{word}</Word>
         </h2>
         <Speak word={word} lang={from} />
@@ -90,7 +90,7 @@ function MeaningItem({ m, from, to, onChoose }: { m: Meaning; from: string; to: 
           {m.translations.map((w) => (
             <li key={w} className="flex max-w-full flex-wrap items-center gap-1">
               <button type="button" onClick={() => onChoose(w, to)} className="min-h-11 max-w-full min-w-0 cursor-pointer rounded-md bg-mark wrap-anywhere px-3 text-[clamp(1.25rem,6.5vw,1.5rem)] font-bold text-on-mark hover:underline">
-                <Word lang={to} className="break-words">
+                <Word lang={to} className="wrap-anywhere">
                   {w}
                 </Word>
               </button>

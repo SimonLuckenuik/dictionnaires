@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { file, find, options, search } from './helpers.ts';
 
-const open = async (page: Page, width: number, size: number, path = 'single/dictionnaire-simple.html') => {
+const open = async (page: Page, width: number, size: number, path = 'single/dictionnaire-simple.html', font = 'default') => {
   await page.setViewportSize({ width, height: 800 });
-  await page.addInitScript((s) => localStorage.setItem('dictionary-preferences', JSON.stringify({ size: s })), size);
+  await page.addInitScript((p) => localStorage.setItem('dictionary-preferences', JSON.stringify(p)), { size, font });
   await page.goto(file(path));
 };
 
@@ -17,9 +17,9 @@ const outside = (page: Page) =>
   );
 
 for (const width of [320, 375, 768, 1280])
-  for (const size of [100, 200])
-    test(`everything fits at ${width} px with ${size}% text`, async ({ page }) => {
-      await open(page, width, size);
+  for (const [size, font] of [[100, 'default'], [200, 'default'], [200, 'wide']] as const)
+    test(`everything fits at ${width} px with ${size}% text, ${font} font`, async ({ page }) => {
+      await open(page, width, size, undefined, font);
       await search(page).fill('gouvernemen');
       await expect(options(page).first()).toBeVisible();
       expect(await outside(page)).toEqual([]);
