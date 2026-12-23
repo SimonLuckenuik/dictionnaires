@@ -7,6 +7,17 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Added
+
+- Browse the search results from the open word, with the name of the words before and after (UI-11)
+- Exam practice mode in the settings, with the same rules as the exam editions (EXAM-14)
+
+### Changed
+
+- Phones: full width, and the list folds once a word is open. Large text is also laid out better (UI-12)
+- All settings are behind one discreet icon, and the first colours follow the device (UI-8)
+- The Back and Forward buttons are replaced by a single one that says where it goes, such as *Retour à « maison »* (UI-9)
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

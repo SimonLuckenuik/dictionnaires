@@ -9,9 +9,6 @@ import { filesOf, FORMAT, FORMS, partName, PIVOT, type PackFile, type PackIndex 
 type Edition = 'pwa' | 'folder' | 'single' | 'dev';
 export const edition = (document.documentElement.dataset.edition ?? 'dev') as Edition;
 
-/** Ministry exam editions: 'bilingual' has no definitions, 'french' has no translations. Set at build time. */
-export const exam = document.documentElement.dataset.exam as 'bilingual' | 'french' | undefined;
-
 export class PackError extends Error {
   readonly reason: 'missing' | 'mismatch';
   constructor(reason: 'missing' | 'mismatch') {

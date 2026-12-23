@@ -62,6 +62,7 @@ The school decides what is allowed and controls the devices. The app must make a
 - [x] **EXAM-9** Same search and layout as the everyday version, because students must already use the tool in class.
 - [x] **EXAM-10** The exam edition's name and version are always visible, so a supervisor can verify it at a glance. (proposed)
 - [x] **EXAM-11** Read aloud is off in exam editions, because it may count as an adaptation measure. (proposed)
+- [x] **EXAM-14** Practice mode in the everyday version, with the rules of either exam edition. It is clearly marked as practice: real exams need the exam editions, because a student can leave this mode.
 - [ ] **EXAM-12** Second-language exam edition: translation plus articles in the language being evaluated (definitions, pronunciation, synonyms, conjugation). (proposed)
 - [ ] **EXAM-13** One-page sheet for school administrators: what each edition contains and which exams it suits. (proposed)
 
@@ -112,9 +113,11 @@ Inspired by WordReference, which some schools use. Its forums are left out: they
 - [x] **UI-5** Simplified display mode for primary school. (proposed)
 - [x] **UI-6** Preferences are remembered on the device where the browser allows it. (proposed)
 - [x] **UI-7** Original logo, used for the favicon, installed app and page header.
-- [x] **UI-8** Text size and colours (auto, light, dark, contrast) are always visible on the main screen.
+- [x] **UI-8** Display settings stay discreet: one icon opens the interface language, text size, colours (light, dark, contrast), font, spacing, simple display and mode. The first colours follow the device; the user's choice is then kept.
+- [x] **UI-12** Adapts to phones, tablets and computers. Narrow screens use the full width and fold the list once a word is open. Verified from 320 to 1280 px, with text at 100% and 200%.
 - [x] **UI-10** Language menus show each name in the interface language, in French and in the language itself: *Spanish (espagnol, Español)*.
-- [x] **UI-9** Back and forward between words, with buttons in the app and the browser's own.
+- [x] **UI-9** After following a translation, a button names the way back (*Retour à « maison »*). The browser's own Back and Forward also work.
+- [x] **UI-11** Browse the search results from the open word: position in the list and the name of each neighbour. This adds no steps to the way back.
 
 ## Accessibility (A11Y)
 

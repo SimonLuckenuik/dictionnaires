@@ -1,29 +1,37 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
-import { HistoryButtons } from './components/HistoryButtons.tsx';
-import { DisplayBar } from './components/DisplayBar.tsx';
 import { Logo } from './components/Logo.tsx';
 import { OfflineStatus } from './components/OfflineStatus.tsx';
 import { SearchPanel, matchId } from './components/SearchPanel.tsx';
 import { SelectField } from './components/SelectField.tsx';
-import { Settings } from './components/Settings.tsx';
+import { SettingsPanel } from './components/SettingsPanel.tsx';
+import { WordNavigation } from './components/WordNavigation.tsx';
 import { WordEntry } from './components/WordEntry.tsx';
 import type { Dictionary, Entry } from './core/dictionary.ts';
 import type { PackIndex } from './core/pack.ts';
-import { searchAll } from './core/search.ts';
-import { edition, exam, loadDictionary, loadForms, loadIndex, PackError } from './data-source/loader.ts';
+import { searchAll, type Match } from './core/search.ts';
+import { edition, loadDictionary, loadForms, loadIndex, PackError } from './data-source/loader.ts';
 import { prepareOffline, type OfflineState } from './data-source/offline.ts';
 import { keepUpdated } from './data-source/updates.ts';
 import { dirOf, languageName, TextContext, translator, UI_LANGS } from './i18n/index.ts';
+import { builtInExam, ExamContext } from './exam.ts';
 import { useTrail, type Place } from './history.ts';
-import { usePreferences } from './preferences.ts';
+import { usePreferences, type Preferences } from './preferences.ts';
+
+/** What the bilingual exam edition would show. */
+const withoutDefinitions = (e: Entry): Entry => ({ ...e, ipa: '', meanings: e.meanings.map((m) => ({ ...m, gloss: '', labels: [] })) });
 
 export function App() {
-  const [prefs, setPrefs] = usePreferences();
+  const [prefs, setPrefs, theme] = usePreferences();
   const { ui } = prefs;
-  const [first, second] = exam === 'french' ? ['fr', 'fr'] : [prefs.first, prefs.second];
-  const t = useMemo(() => translator(ui), [ui]);
+  const exam = builtInExam ?? (prefs.mode === 'normal' ? undefined : prefs.mode);
+  const practice = exam && !builtInExam;
   const [index, setIndex] = useState<PackIndex>();
+  // The exam rules exclude languages that nobody has reviewed.
+  const allowed = (lang: string) => !exam || !index?.packs.find((p) => p.lang === lang)?.unreviewed;
+  const [first, second] =
+    exam === 'french' ? ['fr', 'fr'] : allowed(prefs.first) && allowed(prefs.second) ? [prefs.first, prefs.second] : ['fr', 'en'];
+  const t = useMemo(() => translator(ui), [ui]);
   const [ready, setReady] = useState<{ dictionary: Dictionary; pair: string }>();
   const [error, setError] = useState<PackError['reason']>();
   const [attempt, setAttempt] = useState(0);
@@ -64,9 +72,14 @@ export function App() {
   }, [dictionary, forms]);
   const deferred = useDeferredValue(query);
   const matches = useMemo(
-    () => (dictionary ? searchAll([...new Set([first, second])].map((l) => dictionary.index(l)), deferred) : []),
+    () => {
+      if (!dictionary) return [];
+      const indexes = [...new Set([first, second])].map((l) => dictionary.index(l));
+      if (exam !== 'french') return searchAll(indexes, deferred);
+      return searchAll(indexes, deferred, 40).filter((m) => !dictionary.isProperNoun(m.word)).slice(0, 12);
+    },
     // `forms`: search again once inflected forms are known.
-    [dictionary, first, second, deferred, forms],
+    [dictionary, first, second, deferred, forms, exam],
   );
 
   // The open word, and its entries once they are read.
@@ -75,9 +88,12 @@ export function App() {
     idle.current = !query && !open;
   }, [query, open]);
   const [shown, setShown] = useState<{ word: string; lang: string; entries: Entry[] }>();
+  const keepFocus = useRef(false);
   const show = (place: Place) => {
+    keepFocus.current = false;
     setQuery(place.query);
-    setPrefs({ first: place.first, second: place.second });
+    // Only real changes: an exam mode may be hiding the student's own choice of languages.
+    if (place.first !== first || place.second !== second) setPrefs({ first: place.first, second: place.second });
     setOpen(place.word && place.lang ? { word: place.word, lang: place.lang } : undefined);
     if (!place.word) document.getElementById('search')?.focus();
   };
@@ -89,68 +105,84 @@ export function App() {
     dictionary.lookup(open.word, open.lang, open.lang === first ? second : first).then(
       (entries) => {
         if (!current) return;
-        setShown({ ...open, entries });
+        setShown({ ...open, entries: exam === 'bilingual' ? entries.map(withoutDefinitions) : entries });
       },
       (e: unknown) => current && setError(e instanceof PackError ? e.reason : 'missing'),
     );
     return () => { current = false; };
-  }, [open, dictionary, first, second]);
+  }, [open, dictionary, first, second, exam]);
 
   // Moves keyboard and screen-reader users to the entry, once it is on the page.
   useEffect(() => {
-    if (shown) heading.current?.focus();
+    if (shown && !keepFocus.current) heading.current?.focus();
   }, [shown]);
 
-  const choose = (word: string, lang: string) => {
-    trail.visit({ first, second, query, word, lang });
+  // On narrow screens the list folds once a word is open, to leave the room to the word.
+  const [listOpen, setListOpen] = useState(true);
+  const choose = (word: string, lang: string, linked = false) => {
+    setListOpen(false);
+    keepFocus.current = false;
+    trail.visit({ first, second, query, word, lang, linked });
     setOpen({ word, lang });
   };
+  const browse = ({ word, lang }: Match) => {
+    // Focus stays on the button, to go on browsing; the new position is announced.
+    keepFocus.current = true;
+    trail.replace({ first, second, query, word, lang });
+    setOpen({ word, lang });
+  };
+  const { current, previous } = trail;
+  const cameFrom = open && current?.linked && previous?.word && previous.lang ? { word: previous.word, lang: previous.lang } : undefined;
+  const position = open ? matches.findIndex((m) => m.word === open.word && m.lang === open.lang) : -1;
   const setPair = (a: string, b: string) => {
     trail.visit({ first: a, second: b, query });
     setPrefs({ first: a, second: b });
     setOpen(undefined);
+  };
+  const setMode = (mode: Preferences['mode']) => {
+    setPrefs({ mode });
+    clear();
   };
   const clear = () => {
     const empty = { first, second, query: '' };
     trail.reset(empty);
     show(empty);
   };
-  const langs = (index?.packs.map((p) => p.lang) ?? [...new Set([first, second])]).map((l): [string, string] => [l, languageName(t, l)]);
+  const langs = (index?.packs.map((p) => p.lang) ?? [...new Set([first, second])]).filter(allowed).map((l): [string, string] => [l, languageName(t, l)]);
 
   return (
     <I18nProvider locale={UI_LANGS[ui]!.locale}>
+      <ExamContext.Provider value={exam}>
       <TextContext.Provider value={t}>
         <a href="#search" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-surface focus:p-3">
           {t('skip')}
         </a>
-        <div className="mx-auto max-w-6xl px-4 pb-10">
+        {/* Sizes below count in rem of the page (container queries), so that large text gets the narrow layout too. */}
+        <div className="@container mx-auto max-w-6xl px-3 pb-8 sm:px-4">
           <header>
-            <div className="flex flex-wrap items-center justify-between gap-3 py-5">
-            <h1 className="flex items-center gap-3 text-3xl font-bold text-accent">
-              <Logo className="h-11 w-auto" />
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line py-3">
+            <h1 className="flex items-center gap-3 min-w-0 text-[clamp(1rem,6vw,1.875rem)] font-bold text-accent">
+              <Logo className="h-[1.4em] w-auto" />
               {t('app.title')}
             </h1>
-            <div className="flex flex-wrap items-center gap-2">
-              <SelectField
-                hideLabel
-                label={t('ui.language')}
-                value={ui}
-                onChange={(v) => setPrefs({ ui: v })}
-                options={Object.keys(UI_LANGS).map((l) => [l, languageName(t, l)])}
-              />
-              <Settings prefs={prefs} onChange={setPrefs} />
+            <div className="flex min-w-0 flex-wrap items-center gap-1">
+              <SettingsPanel prefs={prefs} theme={theme} onChange={setPrefs} onMode={setMode} />
             </div>
             </div>
-          <DisplayBar prefs={prefs} onChange={setPrefs} />
           </header>
           {exam && (
-            <section aria-label={t(`exam.${exam}`)} className="mt-4 rounded-xl border-2 border-accent bg-surface p-3">
-              <strong>{t(`exam.${exam}`)}</strong> {t(`exam.${exam}.help`)} {index && t('exam.version', { version: `${__VERSION__}-${index.build}` })}
+            <section aria-label={t(practice ? `practice.${exam}` : `exam.${exam}`)} className="mt-4 rounded-xl border-2 border-accent bg-surface p-3">
+              <strong>{t(practice ? `practice.${exam}` : `exam.${exam}`)}</strong> {t(practice ? 'practice.help' : `exam.${exam}.help`)} {!practice && index && t('exam.version', { version: `${__VERSION__}-${index.build}` })}
+              {practice && (
+                <button type="button" className="min-h-11 cursor-pointer font-semibold text-accent underline" onClick={() => setMode('normal')}>
+                  {t('practice.stop')}
+                </button>
+              )}
             </section>
           )}
-          <main className="mt-5 grid items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <main className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl:gap-6">
             <div>
-              {exam !== 'french' && <fieldset className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {exam !== 'french' && <fieldset className="mb-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
                 <legend className="sr-only">{t('pair.legend')}</legend>
                 <SelectField label={t('pair.first')} value={first} options={langs} onChange={(v) => setPair(v, v === second ? first : second)} />
                 <SelectField label={t('pair.second')} value={second} options={langs} onChange={(v) => setPair(v === first ? second : first, v)} />
@@ -175,16 +207,19 @@ export function App() {
                       <progress aria-label={t('loading')} className="h-3 w-32 accent-accent" />
                     </div>
                   )}
-                  <SearchPanel query={query} onQuery={setQuery} matches={matches} selected={open && matchId(open)} onChoose={(m) => choose(m.word, m.lang)} />
+                  <SearchPanel query={query} onQuery={(q) => {
+                      setQuery(q);
+                      setListOpen(true);
+                    }} collapsed={open !== undefined && !listOpen} onExpand={() => setListOpen(true)} matches={matches} selected={open && matchId(open)} onChoose={(m) => choose(m.word, m.lang)} />
                 </>
               )}
             </div>
             <div>
-            <HistoryButtons canGoBack={trail.canGoBack} canGoForward={trail.canGoForward} onClear={clear} />
+            <WordNavigation cameFrom={cameFrom} results={matches} position={position} onBrowse={browse} onClear={clear} />
             {shown && dictionary ? (
-              <WordEntry {...{ ...shown, from: shown.lang, to: shown.lang === first ? second : first, simple: prefs.simple, onChoose: choose, headingRef: heading }} />
+              <WordEntry {...{ ...shown, from: shown.lang, to: shown.lang === first ? second : first, simple: prefs.simple, onChoose: (word: string, lang: string) => choose(word, lang, true), headingRef: heading }} />
             ) : (
-              <p className="hidden rounded-2xl border border-dashed border-line p-10 text-center text-muted md:block">{t(exam === 'french' ? 'entry.empty.french' : 'entry.empty')}</p>
+              <p className="hidden rounded-2xl border border-dashed border-line p-10 text-center text-muted @3xl:block">{t(exam === 'french' ? 'entry.empty.french' : 'entry.empty')}</p>
             )}
             </div>
           </main>
@@ -201,6 +236,7 @@ export function App() {
           </footer>
         </div>
       </TextContext.Provider>
+      </ExamContext.Provider>
     </I18nProvider>
   );
 }

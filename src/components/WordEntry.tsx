@@ -1,6 +1,6 @@
 import type { Entry, Meaning } from '../core/dictionary.ts';
 import { PIVOT } from '../core/pack.ts';
-import { exam } from '../data-source/loader.ts';
+import { useExam } from '../exam.ts';
 import { optional, useText } from '../i18n/index.ts';
 import { Speak } from './Speak.tsx';
 import { Word } from './Word.tsx';
@@ -17,11 +17,12 @@ interface Props {
 
 export function WordEntry({ word, from, to, entries, simple, onChoose, headingRef }: Props) {
   const t = useText();
+  const exam = useExam();
   const translated = entries.some((e) => e.meanings.some((m) => m.translations.length));
   return (
-    <article className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
+    <article className="-mx-3 border-y border-line bg-surface p-4 @3xl:mx-0 @3xl:rounded-2xl @3xl:border-x @3xl:p-7">
       <header className="flex flex-wrap items-center gap-3">
-        <h2 ref={headingRef} tabIndex={-1} className="min-w-0 break-words text-4xl font-bold">
+        <h2 ref={headingRef} tabIndex={-1} className="min-w-0 break-words text-[clamp(1.75rem,9vw,2.25rem)] leading-tight font-bold">
           <Word lang={from}>{word}</Word>
         </h2>
         <Speak word={word} lang={from} />
@@ -37,6 +38,7 @@ export function WordEntry({ word, from, to, entries, simple, onChoose, headingRe
 
 function EntryPart({ entry, from, to, simple, onChoose }: { entry: Entry; from: string; to: string; simple: boolean; onChoose: Props['onChoose'] }) {
   const t = useText();
+  const exam = useExam();
   const limit = simple ? 2 : 6;
   const main = entry.meanings.filter((m) => exam === 'french' || m.translations.length);
   const others = exam ? [] : entry.meanings.filter((m) => !m.translations.length);
@@ -80,13 +82,14 @@ function EntryPart({ entry, from, to, simple, onChoose }: { entry: Entry; from: 
 
 function MeaningItem({ m, from, to, onChoose }: { m: Meaning; from: string; to: string; onChoose: Props['onChoose'] }) {
   const t = useText();
+  const exam = useExam();
   return (
     <li>
       {m.translations.length > 0 && (
         <ul className="mb-2 flex flex-wrap items-center gap-2">
           {m.translations.map((w) => (
-            <li key={w} className="flex items-center gap-1">
-              <button type="button" onClick={() => onChoose(w, to)} className="min-h-11 cursor-pointer rounded-md bg-mark px-3 text-2xl font-bold text-on-mark hover:underline">
+            <li key={w} className="flex max-w-full flex-wrap items-center gap-1">
+              <button type="button" onClick={() => onChoose(w, to)} className="min-h-11 max-w-full min-w-0 cursor-pointer rounded-md bg-mark wrap-anywhere px-3 text-[clamp(1.25rem,6.5vw,1.5rem)] font-bold text-on-mark hover:underline">
                 <Word lang={to} className="break-words">
                   {w}
                 </Word>

@@ -164,6 +164,13 @@ export class Dictionary {
     return from === PIVOT ? this.fromPivot(word, to) : this.toOther(word, from, to);
   }
 
+  /** Whether a French word is only a proper noun (EXAM-7). */
+  isProperNoun(word: string): boolean {
+    const start = lowerBound(this.words, word);
+    for (let e = start; this.words[e] === word; e++) if (this.pos(e) !== 'name') return false;
+    return this.words[start] === word;
+  }
+
   private pop(entry: number): number {
     return uncode(this.data.pop, entry);
   }

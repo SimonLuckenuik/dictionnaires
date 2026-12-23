@@ -7,6 +7,8 @@ export interface Place {
   query: string;
   word?: string;
   lang?: string;
+  /** Opened from a translation in the previous place, not from the search. */
+  linked?: boolean;
 }
 
 interface Mark {
@@ -15,13 +17,13 @@ interface Mark {
 }
 
 /**
- * Back and forward between words, with the browser's own buttons too. The browser only stores a number:
+ * Way back to the previous word, also with the browser's own buttons. The browser only stores a number:
  * the words stay in memory and disappear when the page is closed or reloaded (EXAM-5).
  */
 export function useTrail(start: Place, onReturn: (place: Place) => void) {
   const session = useRef('');
   const places = useRef<Place[]>([start]);
-  const [{ at, last }, setPosition] = useState({ at: 0, last: 0 });
+  const [at, setAt] = useState(0);
   const returnTo = useRef(onReturn);
   returnTo.current = onReturn;
 
@@ -29,7 +31,7 @@ export function useTrail(start: Place, onReturn: (place: Place) => void) {
     session.current = String(Math.random());
     places.current = [place];
     history.replaceState({ session: session.current, at: 0 } satisfies Mark, '');
-    setPosition({ at: 0, last: 0 });
+    setAt(0);
   }, []);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function useTrail(start: Place, onReturn: (place: Place) => void) {
         returnTo.current(empty);
         return;
       }
-      setPosition({ at: mark.at, last: places.current.length - 1 });
+      setAt(mark.at);
       returnTo.current(place);
     };
     addEventListener('popstate', onPop);
@@ -56,8 +58,13 @@ export function useTrail(start: Place, onReturn: (place: Place) => void) {
     const next = at + 1;
     places.current = [...places.current.slice(0, next), place];
     history.pushState({ session: session.current, at: next } satisfies Mark, '');
-    setPosition({ at: next, last: next });
+    setAt(next);
   };
 
-  return { visit, reset, canGoBack: at > 0, canGoForward: at < last };
+  /** Changes the current place without adding a step. */
+  const replace = (place: Place) => {
+    places.current[at] = place;
+  };
+
+  return { visit, replace, reset, current: places.current[at], previous: places.current[at - 1] };
 }

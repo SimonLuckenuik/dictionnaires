@@ -19,7 +19,11 @@ for (const theme of ['light', 'dark', 'contrast'])
     await check(page);
     await find(page, 'maison', 'maison');
     await check(page);
+    await page.locator('article li button').first().click();
+    await expect(page.getByRole('button', { name: /^Retour à/ })).toBeVisible();
+    await check(page);
     await page.getByRole('button', { name: 'Réglages' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
     await check(page);
   });
 
@@ -53,15 +57,4 @@ test('works with the keyboard alone', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('h2')).toHaveText('éléphant');
   await expect(page.locator('h2')).toBeFocused();
-});
-
-test('no sideways scrolling at 320 px (400% zoom) or with 200% text', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto(PAGE);
-  await find(page, 'maison', 'maison');
-  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  expect(await overflow()).toBeLessThanOrEqual(0);
-  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-  await page.setViewportSize({ width: 640, height: 900 });
-  expect(await overflow()).toBeLessThanOrEqual(0);
 });

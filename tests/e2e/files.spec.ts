@@ -29,7 +29,9 @@ test('explains what to do when the data folder is missing', async ({ page }, inf
 
 test('remembers preferences but not searches', async ({ page }) => {
   await page.goto(file('folder/dictionnaire.html'));
+  await page.getByRole('button', { name: 'Réglages' }).click();
   await page.getByLabel('Langue de l’interface').selectOption('en');
+  await page.keyboard.press('Escape');
   await find(page, 'cheval', 'cheval');
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
   expect(stored).not.toContain('cheval');

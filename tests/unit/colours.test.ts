@@ -8,7 +8,7 @@ function theme(selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
   return Object.fromEntries([...css.slice(start, css.indexOf('}', start)).matchAll(/--([\w-]+): (#\w{6})/g)].map((m) => [m[1], m[2]]));
 }
-const themes = { light: theme(':root'), dark: theme("[data-theme='dark']"), auto: theme("  [data-theme='system']"), contrast: theme("[data-theme='contrast']") };
+const themes = { light: theme(':root'), dark: theme("[data-theme='dark']"), contrast: theme("[data-theme='contrast']") };
 
 const same = (c: string) => c;
 const visions: Record<string, (c: string) => string | Color> = {

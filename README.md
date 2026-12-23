@@ -54,6 +54,8 @@ Le contenu interdit est absent des fichiers. Ces éditions bloquent les connexio
 
 **Elles ne sont pas approuvées par le ministère de l'Éducation.** L'école doit vérifier que l'outil est permis pour l'épreuve et appliquer les mesures de surveillance exigées.
 
+Pour s'exercer en classe, la version normale offre aussi un **mode entraînement** dans les réglages. Il suit les mêmes règles, mais il ne convient pas à une vraie épreuve, car on peut le quitter.
+
 ### Accessibilité et vie privée
 
 L'objectif est la norme WCAG 2.2, niveau AA. Des tests automatiques vérifient l'accessibilité, les contrastes (aussi pour le daltonisme) et l'utilisation au clavier. Les essais avec de vrais lecteurs d'écran restent à faire.
@@ -122,6 +124,8 @@ A recent browser is needed: Chrome or Edge 111, Safari 16.4, Firefox 128, or lat
 The files do not contain the forbidden content at all. These editions block connections and do not save searches. They were designed from the appendix to [Info-Sanction 21-22-11](docs/reference/info-sanction-21-22-11-outils-numeriques.md) (in French).
 
 **They are not approved by the Ministère de l'Éducation.** The school must check that the tool is allowed for the exam and apply the required supervision measures.
+
+For practice in class, the everyday version also has a **practice mode** in the settings. It follows the same rules, but is not suitable for a real exam because students can leave it.
 
 ### Accessibility and privacy
 

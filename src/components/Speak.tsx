@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { exam } from '../data-source/loader.ts';
+import { useExam } from '../exam.ts';
 import { useText } from '../i18n/index.ts';
 
 const synth = typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis;
@@ -12,6 +12,7 @@ function findVoice(lang: string): SpeechSynthesisVoice | undefined {
 
 export function Speak({ word, lang }: { word: string; lang: string }) {
   const t = useText();
+  const exam = useExam();
   const [, refresh] = useState(0);
   useEffect(() => {
     const update = () => refresh((n) => n + 1);

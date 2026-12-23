@@ -24,20 +24,6 @@
   --mark: #574800;
   --on-mark: #fff6d1;
 }
-@media (prefers-color-scheme: dark) {
-  [data-theme='system'] {
-    color-scheme: dark;
-    --canvas: #0f1620;
-    --surface: #1a2431;
-    --ink: #eef3f8;
-    --muted: #b6c3d4;
-    --line: #7c8ca3;
-    --accent: #82d3e2;
-    --on-accent: #0f1620;
-    --mark: #574800;
-    --on-mark: #fff6d1;
-  }
-}
 [data-theme='contrast'] {
   color-scheme: dark;
   --canvas: #000000;

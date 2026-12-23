@@ -95,7 +95,7 @@ tests/           end-to-end tests and search-quality test sets
 
 ## Constraints that are easy to break
 
-- **Exam editions must stay clean.** They are separate builds whose files do not contain forbidden content (definitions or translations). Never rely on hiding it in the interface. No feature may save searches.
+- **Exam editions must stay clean.** They are separate builds whose files do not contain forbidden content (definitions or translations). Never rely on hiding it in the interface; only the practice mode of the everyday version does (`exam.ts`), and it says so. No feature may save searches.
 - **`file://` must work.** There, `fetch()` of local files, external ES modules and service workers are unavailable. Build the app as one classic script; load packs as classic `.js` files listed in `data/index.js`.
 - **No runtime network dependency.** No CDN, web fonts or remote APIs. The network is only for hosting, pack downloads and update checks.
 - **Right-to-left:** use logical CSS (`ms-*`, `pe-*`, `text-start`), never left/right. Set `lang` and `dir` on every dictionary word.

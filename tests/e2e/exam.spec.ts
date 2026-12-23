@@ -9,6 +9,10 @@ test('bilingual exam edition translates without definitions', async ({ page }) =
   await expect(page.locator('article')).not.toContainText(/mammifère|animal|définition/i);
   await expect(page.locator('article details').filter({ hasText: 'sans traduction' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Écouter/ })).toHaveCount(0);
+  // The rules are built in: there is no mode to change.
+  await page.getByRole('button', { name: 'Réglages' }).click();
+  await expect(page.getByLabel('Langue de l’interface')).toBeVisible();
+  await expect(page.getByLabel('Mode', { exact: true })).toHaveCount(0);
 });
 
 test('French exam edition defines without translating', async ({ page }) => {

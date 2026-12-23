@@ -1,6 +1,6 @@
 import { Autocomplete, Button, Input, Label, ListBox, ListBoxItem, SearchField, Text } from 'react-aria-components';
 import type { Match } from '../core/search.ts';
-import { exam } from '../data-source/loader.ts';
+import { useExam } from '../exam.ts';
 import { dirOf, optional, useText } from '../i18n/index.ts';
 import { Word } from './Word.tsx';
 
@@ -10,12 +10,16 @@ interface Props {
   matches: Match[];
   onChoose: (match: Match) => void;
   selected?: string;
+  /** On narrow screens, hides the list behind a button. */
+  collapsed: boolean;
+  onExpand: () => void;
 }
 
 export const matchId = (m: { lang: string; word: string }) => `${m.lang}:${m.word}`;
 
-export function SearchPanel({ query, onQuery, matches, onChoose, selected }: Props) {
+export function SearchPanel({ query, onQuery, matches, onChoose, selected, collapsed, onExpand }: Props) {
   const t = useText();
+  const exam = useExam();
   const first = matches[0];
   const status = !query.trim()
     ? ''
@@ -36,14 +40,28 @@ export function SearchPanel({ query, onQuery, matches, onChoose, selected }: Pro
           {query && <Button className="action h-14">{t('search.clear')}</Button>}
         </div>
       </SearchField>
-      <p role="status" className="my-2 min-h-6 text-muted">
-        {status}
-      </p>
+      <div className="my-2 flex flex-wrap items-center justify-between gap-x-3">
+        <p role="status" className="min-h-6 text-muted">
+          {status}
+        </p>
+        {collapsed && matches.length > 0 && (
+          <button
+            type="button"
+            className="min-h-11 cursor-pointer font-semibold text-accent underline @3xl:hidden"
+            onClick={() => {
+              onExpand();
+              document.getElementById('search')?.focus();
+            }}
+          >
+            {t('results.show')}
+          </button>
+        )}
+      </div>
       <ListBox
         aria-label={t('results.label')}
         items={matches.map((m) => ({ ...m, id: matchId(m) }))}
         dependencies={[t, selected]}
-        className={matches.length ? 'overflow-hidden rounded-xl border border-line bg-surface' : 'hidden'}
+        className={matches.length ? `-mx-3 overflow-hidden border-y border-line bg-surface @3xl:mx-0 @3xl:block @3xl:rounded-xl @3xl:border-x ${collapsed ? 'hidden' : ''}` : 'hidden'}
       >
         {(m) => (
           <ListBoxItem
@@ -51,7 +69,7 @@ export function SearchPanel({ query, onQuery, matches, onChoose, selected }: Pro
             onAction={() => onChoose(m)}
             className={({ isFocused, isHovered }) =>
               `flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-x-3 border-s-8 px-3 py-1 outline-none ${
-                isFocused || isHovered ? 'border-accent bg-accent text-on-accent' : m.id === selected ? 'border-accent' : 'border-transparent'
+                isFocused || isHovered ? 'border-accent bg-accent text-on-accent' : m.id === selected ? 'border-accent bg-canvas' : 'border-transparent'
               }`
             }
           >
