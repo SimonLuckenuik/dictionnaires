@@ -1,7 +1,7 @@
 {
   "name": "dictionnaires",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "dependencies": {
     "double-metaphone": "^2.0.1",
