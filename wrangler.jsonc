@@ -1,0 +1,7 @@
+{
+  // Cloudflare project "dictionnaires": publishes dist/pwa as a static site. See "Hosting" in AGENTS.md.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "dictionnaires",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist/pwa" }
+}

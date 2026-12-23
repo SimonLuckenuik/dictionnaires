@@ -48,5 +48,8 @@ jobs:
           git add package.json package-lock.json CHANGELOG.md
           git commit -m "Release $VERSION"
           git tag "v$VERSION"
-          git push origin HEAD "v$VERSION"
+          # The branch is pushed last: that starts Cloudflare, which publishes the website of the latest release.
+          git push --dry-run origin HEAD
+          git push origin "v$VERSION"
           gh release create "v$VERSION" dist/release/* --title "Version $VERSION" --notes-file release-notes.md
+          git push origin HEAD

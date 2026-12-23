@@ -65,6 +65,7 @@ npm test           unit tests, then browser tests (run data and build first)
 npm run preview    serve the website version at http://localhost:4173
 npm run icons      redraw the PNG icons from public/icon.svg (also update components/Logo.tsx)
 npm run lighthouse  Lighthouse check of the website version (report in dist/reports/)
+npm run build:site what Cloudflare runs: fetches the website of the latest release
 npm run zip        downloads of a release, in dist/release/
 npm run quality    search accuracy report, with the missed words
 ```
@@ -151,7 +152,9 @@ TypeScript scripts in `tools/`, run by one command: download → extract → fil
 
 ## Hosting
 
-Repository: https://github.com/SimonLuckenuik/dictionnaires (public). The website is not hosted yet. Recommended host: Cloudflare Pages. Downloads go on GitHub Releases.
+Repository: https://github.com/SimonLuckenuik/dictionnaires (public). Downloads go on GitHub Releases.
+
+Cloudflare (Workers project `dictionnaires`, `wrangler.jsonc`) publishes the website after every push to `main`. Its build command is `npm run build:site`, which does not build the app but fetches the website of the latest release. Its deploy command is `npx wrangler deploy`. So **the website changes only when a release is made**.
 Use no host-specific features, so that moving to Netlify or GitHub Pages only changes the deploy step.
 
 ## Releases
