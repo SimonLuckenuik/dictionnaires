@@ -3,46 +3,41 @@ import { edition } from './loader.ts';
 const LONG_AWAY = 10 * 60 * 1000;
 
 /**
- * Keeps the installed app up to date without telling or interrupting anyone. The new version is
- * downloaded in the background, then used when nobody is looking: at opening, when the app is hidden
- * with nothing open, or after ten minutes hidden. Otherwise the browser switches at the next opening.
+ * Keeps the installed app up to date without telling or interrupting anyone. The service worker
+ * (tools/sw-template.js) switches versions by itself, and the next opening uses the new one. For an
+ * app that is never closed, the page reloads when it is hidden with nothing open, or hidden for long.
  */
 export function keepUpdated(isIdle: () => boolean): () => void {
   if (edition !== 'pwa' || !('serviceWorker' in navigator)) return () => {};
-  let waiting: ServiceWorker | null = null;
+  const worker = navigator.serviceWorker;
+  // On a first visit the worker takes control of a page that is already current.
+  let current = worker.controller !== null;
+  let outdated = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const use = () => {
-    if (!waiting) return;
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-    waiting.postMessage('activate');
-    waiting = null;
+  const reload = () => {
+    if (outdated && document.visibilityState === 'hidden') location.reload();
   };
   const onVisibility = () => {
     clearTimeout(timer);
     if (document.visibilityState !== 'hidden') return;
-    if (isIdle()) use();
-    timer = setTimeout(use, LONG_AWAY);
+    if (isIdle()) reload();
+    timer = setTimeout(reload, LONG_AWAY);
+  };
+  const onChange = () => {
+    outdated = current;
+    current = true;
+    onVisibility();
   };
   document.addEventListener('visibilitychange', onVisibility);
+  worker.addEventListener('controllerchange', onChange);
+  worker.controller?.postMessage('started');
   let check: ReturnType<typeof setInterval> | undefined;
-  void navigator.serviceWorker.register('sw.js').then((reg) => {
-    // Without a controller this is the first visit: there is no older version to replace.
-    if (reg.waiting && navigator.serviceWorker.controller) {
-      waiting = reg.waiting;
-      if (isIdle()) use();
-    }
-    reg.addEventListener('updatefound', () => {
-      const worker = reg.installing!;
-      worker.addEventListener('statechange', () => {
-        if (worker.state !== 'installed' || !navigator.serviceWorker.controller) return;
-        waiting = worker;
-        if (document.visibilityState === 'hidden') onVisibility();
-      });
-    });
+  void worker.register('sw.js').then((reg) => {
     check = setInterval(() => void reg.update().catch(() => {}), 60 * 60 * 1000);
   });
   return () => {
     document.removeEventListener('visibilitychange', onVisibility);
+    worker.removeEventListener('controllerchange', onChange);
     clearTimeout(timer);
     clearInterval(check);
   };

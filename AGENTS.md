@@ -48,7 +48,7 @@ Search uses Talisman (French phonetics) and double-metaphone (English phonetics)
 | Word search (`core/search.ts`) | Measured 2026-12 on 66,000–80,000 words. MiniSearch had similar accuracy but took 3–6 s to build its index, against 0.4 s. Fuse.js did not finish the test in 55 s |
 | Edit distance (`core/distance.ts`) | Needs swapped letters and an early stop; no maintained package found with both |
 | Spanish and Arabic sound rules | No suitable package found |
-| Service worker | Must fetch the new packs a user already has before switching versions, so that updates never break offline use |
+| Service worker | Must fetch the new packs a user already has before switching versions, and let an open page keep the old ones. Browsers delay a switch while files are being served, so never make the page wait for one |
 
 Do not add Next.js, a state-management library or another UI kit without the user's agreement.
 

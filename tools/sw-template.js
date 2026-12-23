@@ -1,4 +1,8 @@
-/* Offline support. Each version has its own cache; a new version waits until the page says it can be used (see updates.ts). */
+/*
+ * Offline support and silent updates. Each version has its own cache. A new version takes over as soon as it
+ * is downloaded, but an open page keeps its own files: packs are asked for by version, and the previous cache
+ * stays until a page of the new version has started alone.
+ */
 const VERSION = '__VERSION__';
 const SHELL = __SHELL__;
 const PACK_VERSION = '__PACK_VERSION__';
@@ -26,22 +30,24 @@ self.addEventListener('install', (event) => {
         if (known) await cache.put(url, known);
         else await cache.add(url);
       }
+      await self.skipWaiting();
     })(),
   );
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    (async () => {
-      for (const name of await caches.keys()) if (name !== VERSION) await caches.delete(name);
-      await self.clients.claim();
-    })(),
-  );
-});
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('message', (event) => {
-  if (event.data === 'activate') self.skipWaiting();
+  if (event.data === 'started') event.waitUntil(removeOldCaches());
 });
+
+/** Runs when a page has started. Skipped while another page is open or an update is being downloaded. */
+async function removeOldCaches() {
+  const { installing, waiting } = self.registration;
+  const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  if (installing || waiting || pages.length > 1) return;
+  for (const name of await caches.keys()) if (name !== VERSION) await caches.delete(name);
+}
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
@@ -51,8 +57,10 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(VERSION);
       const cached = await cache.match(event.request.mode === 'navigate' ? './' : event.request);
       if (cached) return cached;
+      const older = isPack(url) && (await caches.match(event.request));
+      if (older) return older;
       const response = await fetch(event.request);
-      if (response.ok && isPack(url)) await cache.put(event.request, response.clone());
+      if (response.ok && isPack(url) && url.searchParams.get('v') === PACK_VERSION) await cache.put(event.request, response.clone());
       return response;
     })(),
   );

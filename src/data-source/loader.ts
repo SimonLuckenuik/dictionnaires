@@ -58,6 +58,13 @@ export function loadIndex(): Promise<PackIndex> {
 /** The version lets the service worker keep packs from different builds apart. */
 const versionOf = (build: string) => (edition === 'pwa' ? `?v=${build}` : '');
 
+/** Files read later must come from the same build: a website may have been updated since the page opened. */
+async function readExtra<T>(name: string, build: string): Promise<T> {
+  const content = (await read(name, versionOf(build))) as T & { build: string };
+  if (content.build !== build) throw new PackError('mismatch');
+  return content;
+}
+
 async function loadPack(lang: string): Promise<PackFile> {
   const { build } = await loadIndex();
   const pack = (await read(lang, versionOf(build))) as PackFile;
@@ -70,7 +77,7 @@ const loading = new Map<string, Promise<void>>();
 
 /** Loads the packs needed for these languages, once each. */
 export async function loadDictionary(langs: string[]): Promise<Dictionary> {
-  dictionary ??= loadPack(PIVOT).then((p) => Dictionary.open(p, async (part) => (await read(partName(part), versionOf(p.build))) as string[]));
+  dictionary ??= loadPack(PIVOT).then((p) => Dictionary.open(p, async (part) => (await readExtra<{ blocks: string[] }>(partName(part), p.build)).blocks));
   dictionary.catch(() => (dictionary = undefined));
   await Promise.all(
     langs.filter((l) => l !== PIVOT).map((lang) => {
@@ -88,7 +95,7 @@ export async function loadDictionary(langs: string[]): Promise<Dictionary> {
 
 /** Lets the search recognize inflected forms. Call it once the search is usable. */
 export async function loadForms(target: Dictionary): Promise<void> {
-  await target.addForms((await read(FORMS, versionOf(target.build))) as string);
+  await target.addForms((await readExtra<{ forms: string }>(FORMS, target.build)).forms);
 }
 
 /** Addresses of every file these languages need, for downloading ahead of use. */

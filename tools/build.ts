@@ -153,10 +153,10 @@ function makePacks(list: Item[], dir: string, exam?: Exam) {
     const words = pack.lang === PIVOT ? list.map((e) => e.w) : list.flatMap((e) => e.links.filter(([l]) => l === pack.lang).map(([, , w]) => w));
     index.packs.push({ lang: pack.lang, words: new Set(words).size, bytes: text.length, parts: pack.lang === PIVOT ? parts.length : 0, ...(UNREVIEWED.includes(pack.lang) && { unreviewed: true }) });
   }
-  files.set(`${dir}/${FORMS}.js`, `(self.__dict=self.__dict||[]).push(${JSON.stringify([FORMS, forms])});\n`);
+  files.set(`${dir}/${FORMS}.js`, `(self.__dict=self.__dict||[]).push(${JSON.stringify([FORMS, { build, forms }])});\n`);
   let details = 0;
   parts.forEach((part, i) => {
-    const text = `(self.__dict=self.__dict||[]).push(${JSON.stringify([partName(i), part])});\n`;
+    const text = `(self.__dict=self.__dict||[]).push(${JSON.stringify([partName(i), { build, blocks: part }])});\n`;
     files.set(`${dir}/${partName(i)}.js`, text);
     details += text.length;
   });

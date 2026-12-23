@@ -91,7 +91,7 @@ export function App() {
         if (!current) return;
         setShown({ ...open, entries });
       },
-      () => current && setError('missing'),
+      (e: unknown) => current && setError(e instanceof PackError ? e.reason : 'missing'),
     );
     return () => { current = false; };
   }, [open, dictionary, first, second]);
@@ -162,8 +162,8 @@ export function App() {
               )}
               {error ? (
                 <div role="alert" className="rounded-xl border-2 border-line bg-surface p-4">
-                  <p className="mb-3">{t(error === 'mismatch' ? 'error.mismatch' : edition === 'pwa' ? 'error.missing.pwa' : 'error.missing.file')}</p>
-                  <button type="button" className="action" onClick={() => setAttempt((n) => n + 1)}>
+                  <p className="mb-3">{t(error === 'mismatch' ? (edition === 'pwa' ? 'error.outdated' : 'error.mismatch') : edition === 'pwa' ? 'error.missing.pwa' : 'error.missing.file')}</p>
+                  <button type="button" className="action" onClick={() => (error === 'mismatch' && edition === 'pwa' ? location.reload() : setAttempt((n) => n + 1))}>
                     {t('error.retry')}
                   </button>
                 </div>

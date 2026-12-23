@@ -84,5 +84,6 @@
   "history.forward": "Suivant",
   "history.clear": "Tout effacer",
   "lang.prs": "dari",
-  "unreviewed": "Version d’essai : ce dictionnaire n’a pas encore été vérifié par une personne qui parle cette langue. Il peut contenir des erreurs."
+  "unreviewed": "Version d’essai : ce dictionnaire n’a pas encore été vérifié par une personne qui parle cette langue. Il peut contenir des erreurs.",
+  "error.outdated": "Le dictionnaire vient d’être mis à jour. Appuie sur « Réessayer » pour continuer."
 }

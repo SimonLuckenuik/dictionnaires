@@ -10,9 +10,9 @@ export async function loadPacks(dir: string): Promise<{ index: PackIndex; files:
   };
   const index = read('index') as PackIndex;
   const files = index.packs.map((p) => read(p.lang) as PackFile);
-  const parts = Array.from({ length: index.packs[0]!.parts }, (_, i) => read(partName(i)) as string[]);
+  const parts = Array.from({ length: index.packs[0]!.parts }, (_, i) => (read(partName(i)) as { blocks: string[] }).blocks);
   const dictionary = await Dictionary.open(files[0]!, async (i) => parts[i]!);
-  await dictionary.addForms(read(FORMS) as string);
+  await dictionary.addForms((read(FORMS) as { forms: string }).forms);
   for (const f of files.slice(1)) await dictionary.add(f);
   return { index, files, parts, dictionary };
 }

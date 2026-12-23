@@ -84,5 +84,6 @@
   "history.forward": "Forward",
   "history.clear": "Clear all",
   "lang.prs": "Dari",
-  "unreviewed": "Trial version: nobody who speaks this language has checked this dictionary yet. It may contain mistakes."
+  "unreviewed": "Trial version: nobody who speaks this language has checked this dictionary yet. It may contain mistakes.",
+  "error.outdated": "The dictionary has just been updated. Choose “Try again” to continue."
 }
