@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
 ### Added
 
 - More words used in Afghanistan in the Dari dictionary, such as the months, countries and everyday objects. They are not reviewed yet (DICT-12)
