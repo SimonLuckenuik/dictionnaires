@@ -91,6 +91,26 @@ test('answers wait on the device until the server confirms them', async ({ page 
   await expect.poll(() => received).toBe(1);
 });
 
+test('shows the progress of everyone, and starts with the words others have started', async ({ page }) => {
+  const { fr, pos, tr } = JSON.parse(readFileSync('dist/pwa/valider/data/prs.json', 'utf8'))[2000];
+  const quote = (t: string) => `"${t.replaceAll('"', '""')}"`;
+  const csv = (body: string) => ({ body: `\uFEFFLangue\n${body}\n`, contentType: 'text/csv; charset=utf-8' });
+  await page.route('**/valider/statistiques.csv', (route) => route.fulfill(csv('prs,5000,1200,340,10,850,2000\nvi,5000,0,0,0,0,0')));
+  await page.route('**/valider/bilan-prs.csv', (route) => route.fulfill(csv(`prs,${quote(fr)},${pos},${quote(tr)},2,0,0,0,en cours`)));
+  await page.route(ADDRESS, (route) => route.fulfill({ json: { ok: true } }));
+  await open(page, '', API);
+  await expect(page.getByText(/Tous ensemble\s: 1\s200 vus, 340 approuvés/)).toBeVisible();
+  await expect(page.getByText(/Tous ensemble/)).toHaveCount(1);
+  await check(page);
+  await page.getByRole('link', { name: /دری/ }).click();
+  await expect(page.locator('[aria-live=polite] bdi').first()).toHaveText(fr);
+  await answer(page, () => press(page, 'Juste'));
+  // Already answered here: it does not come back, even though the totals still list it.
+  await page.reload();
+  await expect(card(page)).toBeVisible();
+  expect(await word(page)).not.toContain(`${fr} : ${tr}`);
+});
+
 test('keyboard and swipes answer, and a complete mosaic is celebrated', async ({ page }) => {
   await open(page, '#vi');
   await expect(card(page)).toBeVisible();

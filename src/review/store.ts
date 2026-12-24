@@ -1,4 +1,5 @@
-import type { Answer, ReviewWord } from './types.ts';
+import { idOf } from './order.ts';
+import type { Answer } from './types.ts';
 
 /** Progress and unsent answers, kept on this device only. */
 interface Saved {
@@ -30,7 +31,6 @@ export function save(): void {
   }
 }
 
-export const idOf = (w: ReviewWord) => `${w.fr}|${w.pos}|${w.tr}`;
 export const doneIn = (lang: string) => (saved.done[lang] ??= {});
 export const tilesIn = (lang: string) => Object.values(doneIn(lang)).reduce<number>((n, v) => n + v, 0);
 
@@ -47,18 +47,6 @@ export function forget(answer: Answer & { kind: 'review' }): void {
   delete doneIn(answer.lang)[idOf({ ...answer, gloss: '' })];
   saved.queue = saved.queue.filter((a) => a !== answer);
   save();
-}
-
-const POOL = 36;
-/** A random word among the first ones left, so that people review the same words, in different orders. */
-export function pick(words: ReviewWord[], lang: string, except: (ReviewWord | undefined)[] = []): ReviewWord | undefined {
-  const done = doneIn(lang);
-  const pool: ReviewWord[] = [];
-  for (const w of words) {
-    if (idOf(w) in done || except.includes(w)) continue;
-    if (pool.push(w) === POOL) break;
-  }
-  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;

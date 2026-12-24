@@ -3,10 +3,11 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Word } from '../components/Word.tsx';
 import { optional, type Translate } from '../i18n/index.ts';
-import { load } from './data.ts';
+import { load, totals } from './data.ts';
 import { Failure } from './Game.tsx';
 import { design, Mosaic, TileArt, TILES, type Tile } from './mosaic.tsx';
-import { forget, idOf, pick, record, tilesIn } from './store.ts';
+import { arrange, idOf, pick } from './order.ts';
+import { doneIn, forget, record, tilesIn } from './store.ts';
 import type { GameKey, Say } from './texts.ts';
 import type { Answer, ReviewWord, Verdict } from './types.ts';
 
@@ -18,7 +19,7 @@ interface Flight { id: number; tile: Tile; from: DOMRect; to: DOMRect }
 const PAUSE = 350;
 
 export function Play({ lang, name, say, t, rtl }: Props) {
-  const [words, setWords] = useState<ReviewWord[]>();
+  const [words, setWords] = useState<ReviewWord[][]>();
   const [failed, setFailed] = useState(false);
   const [deck, setDeck] = useState<Deck>([]);
   const [tiles, setTiles] = useState(() => tilesIn(lang));
@@ -36,11 +37,12 @@ export function Play({ lang, name, say, t, rtl }: Props) {
 
   const start = useCallback(() => {
     setFailed(false);
-    load<ReviewWord[]>(lang).then(
-      (list) => {
-        const now = pick(list, lang);
-        setWords(list);
-        setDeck([now, pick(list, lang, [now])]);
+    Promise.all([load<ReviewWord[]>(lang), totals(`bilan-${lang}`)]).then(
+      ([list, csv]) => {
+        const groups = arrange(list, csv);
+        const now = pick(groups, doneIn(lang));
+        setWords(groups);
+        setDeck([now, pick(groups, doneIn(lang), [now])]);
       },
       () => setFailed(true),
     );
@@ -60,7 +62,7 @@ export function Play({ lang, name, say, t, rtl }: Props) {
     setLast({ word: now, answer: a });
     setExit(verdict);
     setFixing(false);
-    setDeck([next, pick(words, lang, [next])]);
+    setDeck([next, pick(words, doneIn(lang), [next])]);
     if (verdict === 'skip') return setNews('');
     const slot = wall.current?.querySelector(`[data-slot="${count}"]`);
     if (!still && slot && stage.current)

@@ -17,10 +17,11 @@ Les tables se créent toutes seules à la première réponse.
 
 ## Lire les résultats
 
-**Bilan public**, en lecture seule, refait au plus toutes les 10 minutes :
+**Bilan public**, en lecture seule, refait une fois par jour (vers 19 h ou 20 h au Québec, à la première lecture) :
 
 - toutes les langues : <https://dictionnaires.simonluckenuik.workers.dev/valider/bilan.csv>
 - une seule langue : `bilan-vi.csv`, `bilan-prs.csv`, etc.
+- une ligne de statistiques par langue : `statistiques.csv`
 
 Dans Google Sheets : `=IMPORTDATA("https://dictionnaires.simonluckenuik.workers.dev/valider/bilan-vi.csv")`. Dans Excel : **Données > À partir du web**.
 
@@ -29,6 +30,8 @@ Dans Google Sheets : `=IMPORTDATA("https://dictionnaires.simonluckenuik.workers.
 | *approuvé* | 3 personnes d'accord, aucune erreur signalée |
 | *à trancher* | au moins une erreur signalée |
 | *en cours* | pas encore assez de réponses |
+
+Le jeu lit aussi ce bilan : il montre d'abord les mots déjà commencés par d'autres, sans le dire, pour les régler vite. Il ne montre plus un mot approuvé ou qui a 5 réponses.
 
 La colonne *Suggestions* donne seulement leur nombre. **Le texte écrit par les joueurs n'est pas public**, car n'importe qui peut écrire n'importe quoi. Pour le lire : `npm run validation`, qui crée dans `dist/validation/` les corrections suggérées et les mots proposés.
 

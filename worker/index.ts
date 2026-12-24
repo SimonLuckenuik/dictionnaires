@@ -1,4 +1,4 @@
-import type { Answer } from '../src/review/types.ts';
+import type { Answer, ReviewLang } from '../src/review/types.ts';
 
 /*
  * The only server code of the project: receives the answers of the validation game and publishes their totals.
@@ -14,9 +14,9 @@ export interface Env {
 
 /** Agreements needed to approve a word, when nobody reported an error. */
 const APPROVALS = 3;
-/** The totals are summed up again after this delay, so that reading them often costs nothing. */
-const FRESH = 10 * 60_000;
 const HEADER = 'Langue,Français,Nature,Traduction,Juste,À corriger,Ne sait pas,Suggestions,État';
+const STATS_HEADER = 'Langue,Mots à vérifier,Vus,Approuvés,À trancher,En cours,Réponses';
+interface Summary { csv: string; day: string; seen: number; approved: number; disputed: number; answers: number }
 
 /** One line per word and device: a new answer replaces the previous one, and a repeated delivery changes nothing. */
 const TABLES = [
@@ -24,7 +24,7 @@ const TABLES = [
     PRIMARY KEY (lang, fr, pos, tr, device)) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS proposals (lang TEXT, fr TEXT, tr TEXT, note TEXT, device TEXT, date TEXT,
     PRIMARY KEY (lang, fr, tr, device)) WITHOUT ROWID`,
-  'CREATE TABLE IF NOT EXISTS summaries (lang TEXT PRIMARY KEY, csv TEXT, made INTEGER)',
+  'CREATE TABLE IF NOT EXISTS summaries (lang TEXT PRIMARY KEY, csv TEXT, day TEXT, seen INTEGER, approved INTEGER, disputed INTEGER, answers INTEGER)',
 ];
 const ADD_ANSWERS = `INSERT INTO answers
   SELECT value->>'lang', value->>'fr', value->>'pos', value->>'tr', ?, value->>'verdict', value->>'suggestion', value->>'listed', ? FROM json_each(?) WHERE true
@@ -34,11 +34,11 @@ const ADD_PROPOSALS = `INSERT INTO proposals
   ON CONFLICT DO UPDATE SET note = excluded.note, date = excluded.date`;
 const quoted = (column: string) => `'"' || replace(${column}, '"', '""') || '"'`;
 /** Written by the database, because the free plan gives a Worker 10 ms. */
-const SUM_UP = `SELECT coalesce(group_concat(line, char(10)), '') AS csv FROM (
-  SELECT lang || ',' || ${quoted('fr')} || ',' || pos || ',' || ${quoted('tr')} || ',' || ok || ',' || fix || ',' || skip || ',' || suggestions || ',' ||
-    CASE WHEN fix > 0 THEN 'à trancher' WHEN ok >= ${APPROVALS} THEN 'approuvé' ELSE 'en cours' END AS line
-  FROM (SELECT lang, fr, pos, tr, sum(verdict = 'ok') AS ok, sum(verdict = 'fix') AS fix, sum(verdict = 'skip') AS skip, sum(suggestion <> '') AS suggestions
-    FROM answers WHERE lang = ? AND listed = 1 GROUP BY fr, pos, tr)
+const SUM_UP = `SELECT coalesce(group_concat(line, char(10)), '') AS csv, count(*) AS seen, count(CASE state WHEN 'approuvé' THEN 1 END) AS approved,
+  count(CASE state WHEN 'à trancher' THEN 1 END) AS disputed, coalesce(sum(answers), 0) AS answers FROM (
+  SELECT lang || ',' || ${quoted('fr')} || ',' || pos || ',' || ${quoted('tr')} || ',' || ok || ',' || fix || ',' || skip || ',' || suggestions || ',' || state AS line, state, ok + fix + skip AS answers
+  FROM (SELECT *, CASE WHEN fix > 0 THEN 'à trancher' WHEN ok >= ${APPROVALS} THEN 'approuvé' ELSE 'en cours' END AS state FROM (SELECT lang, fr, pos, tr, sum(verdict = 'ok') AS ok, sum(verdict = 'fix') AS fix, sum(verdict = 'skip') AS skip, sum(suggestion <> '') AS suggestions
+    FROM answers WHERE lang = ? AND listed = 1 GROUP BY fr, pos, tr))
   ORDER BY fix DESC, ok DESC, fr, tr)`;
 
 export const clean = (value: unknown) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -48,7 +48,7 @@ async function asset(env: Env, url: URL, name: string): Promise<Response> {
   if (!response.ok) throw new Error(`${name}: ${response.status}`);
   return response;
 }
-const languages = async (env: Env, url: URL) => ((await (await asset(env, url, 'index.json')).json()) as { lang: string }[]).map((l) => l.lang);
+const languages = async (env: Env, url: URL) => (await (await asset(env, url, 'index.json')).json()) as ReviewLang[];
 
 async function receive(request: Request, env: Env, db: Database, url: URL): Promise<Response> {
   const origin = request.headers.get('Origin');
@@ -62,7 +62,7 @@ async function receive(request: Request, env: Env, db: Database, url: URL): Prom
   }
   if (!Array.isArray(sent?.answers) || sent.answers.length > 100) return new Response('Bad request', { status: 400 });
 
-  const known = await languages(env, url);
+  const known = (await languages(env, url)).map((l) => l.lang);
   const lists = new Map<string, Set<string>>();
   const answers: object[] = [];
   const proposals: object[] = [];
@@ -90,34 +90,41 @@ async function receive(request: Request, env: Env, db: Database, url: URL): Prom
 }
 
 /** Public totals. Texts typed by players are left out: nobody has read them yet. `npm run validation` shows them. */
-async function summary(env: Env, db: Database, url: URL, only?: string): Promise<Response> {
-  const langs = (await languages(env, url)).filter((l) => !only || l === only);
+async function publish(env: Env, db: Database, url: URL, file: string, only?: string): Promise<Response> {
+  const langs = (await languages(env, url)).filter((l) => !only || l.lang === only);
   if (!langs.length) return new Response('Not found', { status: 404 });
   await db.batch(TABLES.map((sql) => db.prepare(sql)));
-  const parts = await Promise.all(
-    langs.map(async (lang) => {
-      const saved = await db.prepare('SELECT csv, made FROM summaries WHERE lang = ?').bind(lang).first<{ csv: string; made: number }>();
-      if (saved && Date.now() - saved.made < FRESH) return saved.csv;
-      const { csv } = (await db.prepare(SUM_UP).bind(lang).first<{ csv: string }>())!;
-      await db.prepare('INSERT OR REPLACE INTO summaries VALUES (?, ?, ?)').bind(lang, csv, Date.now()).run();
-      return csv;
-    }),
-  );
+  const parts = await Promise.all(langs.map(({ lang }) => summary(db, lang)));
+  const lines =
+    file === 'statistiques'
+      ? [STATS_HEADER, ...parts.map((s, i) => [langs[i]!.lang, langs[i]!.words, s.seen, s.approved, s.disputed, s.seen - s.approved - s.disputed, s.answers].join(','))]
+      : [HEADER, ...parts.map((s) => s.csv).filter(Boolean)];
   // The first character tells Excel that the file is in UTF-8.
-  return new Response(`\uFEFF${[HEADER, ...parts.filter(Boolean)].join('\n')}\n`, {
-    headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' },
+  return new Response(`\uFEFF${lines.join('\n')}\n`, {
+    headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' },
   });
+}
+
+/** Summed up by the first reader of each day (UTC, so in the evening in Quebec), then kept: reading it again costs one line. */
+async function summary(db: Database, lang: string): Promise<Summary> {
+  const day = new Date().toISOString().slice(0, 10);
+  const saved = await db.prepare('SELECT * FROM summaries WHERE lang = ?').bind(lang).first<Summary>();
+  if (saved?.day === day) return saved;
+  const s = { ...(await db.prepare(SUM_UP).bind(lang).first<Summary>())!, day };
+  // Nothing yet: the first answers must not wait for the next day.
+  if (s.seen) await db.prepare('INSERT OR REPLACE INTO summaries VALUES (?, ?, ?, ?, ?, ?, ?)').bind(lang, s.csv, day, s.seen, s.approved, s.disputed, s.answers).run();
+  return s;
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const csv = /^\/valider\/bilan(?:-([a-z]+))?\.csv$/.exec(url.pathname);
+    const csv = /^\/valider\/(statistiques|bilan)(?:-([a-z]+))?\.csv$/.exec(url.pathname);
     if (!csv && url.pathname !== '/valider/reponses') return new Response('Not found', { status: 404 });
     if (request.method !== (csv ? 'GET' : 'POST')) return new Response('Method not allowed', { status: 405 });
     try {
       if (!env.DB) throw new Error('No database connected');
-      return csv ? await summary(env, env.DB, url, csv[1]) : await receive(request, env, env.DB, url);
+      return csv ? await publish(env, env.DB, url, csv[1]!, csv[2]) : await receive(request, env, env.DB, url);
     } catch (error) {
       // The game keeps its answers and tries again later.
       console.error(error);

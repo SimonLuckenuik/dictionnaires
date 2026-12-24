@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { afterEach, expect, test, vi } from 'vitest';
 import { design, TILES } from '../../src/review/mosaic.tsx';
+import { arrange, pick, readProgress } from '../../src/review/order.ts';
 import { GAME_TEXTS } from '../../src/review/texts.ts';
 import { readMarks } from '../../tools/review-lists.ts';
 import worker, { type Database, type Env } from '../../worker/index.ts';
@@ -32,8 +33,8 @@ const answer = (tr: string, verdict: string, suggestion = '') => ({ kind: 'revie
 afterEach(() => void vi.useRealTimers());
 
 test('answers are stored once per device and summed up by word', async () => {
-  vi.useFakeTimers();
-  const { post, lines, sqlite } = site();
+  vi.useFakeTimers({ now: Date.UTC(2026, 11, 24, 12) });
+  const { post, get, lines, sqlite } = site();
   expect(await (await post('a', answer('x', 'ok'), answer('y', 'fix', 'mieux'))).json()).toEqual({ ok: true });
   await post('b', answer('x', 'fix', 'erreur de doigt'));
   await post('b', answer('x', 'ok'), answer('y', 'ok'));
@@ -41,10 +42,13 @@ test('answers are stored once per device and summed up by word', async () => {
   await post('c', answer('x', 'skip'), { kind: 'new', lang: 'prs', fr: 'tuque', tr: 'z', note: '' });
   expect(await lines()).toEqual(['prs,"école",noun,"y",1,1,0,1,à trancher', 'prs,"école",noun,"x",2,0,1,0,en cours']);
   await post('d', answer('x', 'ok'), { kind: 'review', lang: 'vi', fr: 'eau', pos: 'noun', tr: 'nước', verdict: 'ok' });
-  expect(await lines()).toHaveLength(2); // Saved totals, for ten minutes.
-  vi.advanceTimersByTime(11 * 60_000);
+  // Made once a day, except that the first answers of a language appear at once.
+  expect(await lines()).toEqual(['prs,"école",noun,"y",1,1,0,1,à trancher', 'prs,"école",noun,"x",2,0,1,0,en cours', 'vi,"eau",noun,"nước",1,0,0,0,en cours']);
+  vi.advanceTimersByTime(13 * 3_600_000);
   expect(await lines()).toEqual(['prs,"école",noun,"y",1,1,0,1,à trancher', 'prs,"école",noun,"x",3,0,1,0,approuvé', 'vi,"eau",noun,"nước",1,0,0,0,en cours']);
   expect(await lines('bilan-vi.csv')).toHaveLength(1);
+  expect(await lines('statistiques.csv')).toEqual(['prs,3,2,1,1,0,6', 'vi,1,1,0,0,1,1']);
+  expect(readProgress(await (await get('statistiques.csv')).text())).toEqual({ prs: { seen: 2, approved: 1 }, vi: { seen: 1, approved: 0 } });
   expect(sqlite.prepare('SELECT fr, tr, device FROM proposals').all()).toEqual([{ fr: 'tuque', tr: 'z', device: 'c' }]);
 });
 
@@ -82,6 +86,30 @@ test('the server refuses what the game never sends, and says when it cannot stor
 test('the game sends its answers only when a database is connected', () => {
   const { api } = JSON.parse(readFileSync('valider/config.json', 'utf8')) as { api: string };
   if (api) expect(readFileSync('wrangler.jsonc', 'utf8')).toMatch(/^[^/\n]*"d1_databases"/m);
+});
+
+test('words that others have started come first, settled ones are gone, and nobody sees a word twice', async () => {
+  const words = ['neuf', 'approuvé', 'un oui', 'deux oui', 'contesté', 'cinq avis', 'dit "oui", non', 'passé'].map((fr) => ({ fr, pos: 'noun', tr: 'x', gloss: '' }));
+  const { post, get } = site({ 'index.json': '[{"lang":"prs","words":8}]', 'prs-ids.txt': words.map((w) => `${w.fr}|noun|x`).join('\n') });
+  const say = (device: string, all: Record<string, string>) => post(device, ...Object.entries(all).map(([fr, verdict]) => ({ ...answer('x', verdict), fr })));
+  await say('a', { approuvé: 'ok', 'un oui': 'ok', 'deux oui': 'ok', contesté: 'ok', 'cinq avis': 'fix', 'dit "oui", non': 'fix', passé: 'skip' });
+  await say('b', { approuvé: 'ok', 'deux oui': 'ok', contesté: 'fix', 'cinq avis': 'ok' });
+  await say('c', { approuvé: 'ok', contesté: 'ok', 'cinq avis': 'ok' });
+  for (const d of ['d', 'e']) await say(d, { 'cinq avis': 'ok' });
+  const groups = arrange(words, await (await get('bilan-prs.csv')).text());
+  expect(groups.map((g) => g.map((w) => w.fr))).toEqual([['contesté', 'deux oui', 'un oui', 'dit "oui", non'], ['neuf', 'passé']]);
+
+  const order: string[] = [];
+  const done: Record<string, 1> = {};
+  for (let w = pick(groups, done); w; w = pick(groups, done)) {
+    order.push(w.fr);
+    done[`${w.fr}|noun|x`] = 1;
+  }
+  expect(order).toHaveLength(6);
+  expect(new Set(order).size).toBe(6);
+  expect(order.slice(4).sort()).toEqual(['neuf', 'passé']);
+  // Without totals, every word is offered in the usual order.
+  expect(arrange(words, '')).toEqual([[], words]);
 });
 
 test('hand-written lists tell what to review first', () => {

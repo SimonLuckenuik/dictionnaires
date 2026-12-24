@@ -4,8 +4,9 @@ import { Logo } from '../components/Logo.tsx';
 import { SelectField } from '../components/SelectField.tsx';
 import { Word } from '../components/Word.tsx';
 import { dirOf, languageName, optional, ownName, translator, UI_LANGS } from '../i18n/index.ts';
-import { load } from './data.ts';
+import { load, totals } from './data.ts';
 import { Mosaic, TILES } from './mosaic.tsx';
+import { readProgress, type Progress } from './order.ts';
 import { Play } from './Play.tsx';
 import { Propose } from './Propose.tsx';
 import { API, save, saved, tilesIn } from './store.ts';
@@ -111,6 +112,8 @@ export function Failure({ say, retry }: { say: Say; retry: () => void }) {
 }
 
 function Home({ langs, say, nameOf, number }: { langs: ReviewLang[]; say: Say; nameOf: (l: string) => string; number: (n: number) => string }) {
+  const [progress, setProgress] = useState<Record<string, Progress>>({});
+  useEffect(() => void totals('statistiques').then((csv) => setProgress(readProgress(csv))), []);
   return (
     <>
       <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 py-6 sm:grid-cols-[1fr_auto] sm:py-10">
@@ -134,6 +137,7 @@ function Home({ langs, say, nameOf, number }: { langs: ReviewLang[]; say: Say; n
                   <span className="block text-muted">{nameOf(lang)}</span>
                   <span className="block text-sm text-muted">{tiles ? say('checked', { n: number(tiles) }) : say('words', { n: number(words) })}</span>
                 </span>
+                {!!progress[lang]?.seen && <Together progress={progress[lang]} words={words} text={say('together', { seen: number(progress[lang].seen), ok: number(progress[lang].approved) })} />}
               </a>
               {level > 0 && (
                 <div className="mt-2 flex flex-wrap gap-2 px-2">
@@ -149,5 +153,19 @@ function Home({ langs, say, nameOf, number }: { langs: ReviewLang[]; say: Say; n
       <p className="mt-8 max-w-3xl text-sm text-muted">{say('privacy')}</p>
       <p className="mt-2"><a className="inline-flex min-h-11 items-center underline" href="../">{say('dictionary')}</a></p>
     </>
+  );
+}
+
+/** What everyone did together: words seen in a light colour, approved ones in a bright colour on top. */
+function Together({ progress, words, text }: { progress: Progress; words: number; text: string }) {
+  const width = (n: number) => ({ width: `${Math.min(100, Math.max(n && 2, (n / words) * 100))}%` });
+  return (
+    <span className="block w-full">
+      <span aria-hidden="true" className="relative mb-1 block h-2 overflow-hidden rounded-full bg-canvas">
+        <span className="absolute inset-y-0 start-0 rounded-full bg-line" style={width(progress.seen)} />
+        <span className="absolute inset-y-0 start-0 rounded-full bg-accent" style={width(progress.approved)} />
+      </span>
+      <span className="block text-sm text-muted">{text}</span>
+    </span>
   );
 }
