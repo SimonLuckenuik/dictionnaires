@@ -4,6 +4,7 @@ import { MAX_PACK_BYTES, OUT } from './config.ts';
 import { loadPacks } from './load-packs.ts';
 import { measureQuality } from './quality.ts';
 import { blockKey } from './tidy.ts';
+import { isUnsuitable } from './unsuitable.ts';
 
 /** Fails the build when packs look wrong. After reviewing an intended drop, run with --accept. */
 const MIN_QUALITY = 0.85;
@@ -19,6 +20,9 @@ for (const dir of ['full', 'core', 'exam-bilingual', 'exam-french']) {
   const entries = (await unpack<PivotData>(files[0]!.data)).words.split('\n');
   const details = (await Promise.all(parts.flat().map((b) => unpack<Details[]>(b)))).flat();
   if (details.length !== entries.length) problems.push(`${dir}: definitions do not match the words`);
+  details.forEach(([, senses], i) => {
+    if (senses.some(([gloss]) => isUnsuitable(entries[i]!, gloss))) problems.push(`${dir}: unsuitable definition of "${entries[i]}"`);
+  });
   for (const file of files) {
     const name = `${dir}/${file.lang}`;
     if (file.format !== FORMAT || file.build !== index.build) problems.push(`${name}: wrong format or build`);

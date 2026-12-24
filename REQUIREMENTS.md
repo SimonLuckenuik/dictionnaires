@@ -34,7 +34,7 @@ IDs are permanent: never renumber or reuse them. New items take the next free nu
 - [x] **DICT-6** Entries show definition, part of speech, gender and pronunciation when available. (proposed)
 - [x] **DICT-7** Users choose which language packs to download in the PWA. (proposed)
 - [x] **DICT-8** Adding a language needs only configuration, data and translated names, not changes to the interface code. (proposed)
-- [x] **DICT-9** Vulgar and sexual entries are filtered out when packs are built. (proposed)
+- [x] **DICT-9** Vulgar and sexual entries are filtered out when packs are built, by the labels of the source and by the content of definitions. Health, consent, orientation and law words are kept.
 - [x] **DICT-10** Quebec usage is labelled when the source identifies it. (proposed)
 - [x] **DICT-11** Sources and licences are shown in the app. (proposed)
 - [x] **DICT-14** Quebec and Canadian words are always included, even when rare or untranslated (*dépanneur*, *tuque*, *cégep*). (proposed)

@@ -1,0 +1,16 @@
+{
+  "patterns": [
+    "prostitu", "proxén", "souteneur", "maisons? closes?", "maison de tolérance", "maquerelle", "fille de joie", "femme de mauvaise vie", "femme de mœurs légères",
+    "(?<![\\p{L}])érot(?:iqu|is)", "orgasm", "masturb", "fellation", "cunniling", "sodomi", "pornogra", "godemich", "lubri(?:que|cité)", "(?<![\\p{L}])coït",
+    "partouze", "(?<!libre-)échangis[tm]", "zoophil", "sadomaso", "fétichisme sexuel", "éjacul", "racol", "strip-?teas", "faire l[’']amour",
+    "(?:actes?|rapports?|relations?|plaisirs?|excitation|jeux?|pratiques?|caractère) sexuel", "(?<![\\p{L}])sexuellement(?! transmis)"
+  ],
+  "keep": [
+    "homosexualité", "homosexuel", "homosexuelle", "hétérosexualité", "hétérosexuel", "hétérosexuelle", "bisexualité", "bisexuel", "bisexuelle", "asexualité", "asexuel", "asexuelle", "lesbienne", "gay", "gai", "bicuriosité", "orientation sexuelle", "préférence sexuelle", "pansexuel", "pansexuelle", "omnisexuel", "omnisexuelle", "polysexuel", "polysexualité", "aegosexuel", "aegosexuelle", "aegosexualité", "queerbaiting", "polyamour", "bromance",
+    "sexe", "sexuel", "sexualité", "rapport sexuel", "relation sexuelle", "acte sexuel", "caractère sexuel", "caractère sexuel masculin", "orgasme", "masturbation", "vierge", "virginité", "abstinence", "puberté", "couple",
+    "contraception", "contraception hormonale", "contraceptif", "préservatif", "pilule du lendemain", "pilule du surlendemain", "lévonorgestrel", "MST", "IST", "maladie vénérienne", "vénérien", "sperme", "éjaculation", "éjaculat", "éjaculateur", "canal éjaculateur", "conduit éjaculateur", "vésicule séminale", "colliculus séminal", "superfécondation", "hyperspermie", "hypospermie",
+    "consentement", "viol", "violer", "violeur", "inceste", "agression sexuelle", "violence sexuelle", "harcèlement sexuel", "majorité sexuelle", "pédocriminalité", "pédophile", "pédophilie", "pédopornographie", "pédopornographique", "pornodivulgation", "upskirting", "furtivage", "sextorquer", "sextorsion", "esclave sexuel", "esclave sexuelle", "sexualiser", "désexualiser", "hypersexualiser", "hypersexualisé", "survivant", "survivante",
+    "prostitution", "prostitué", "prostituée", "proxénète", "proxénétisme", "abolitionnisme", "abolitionniste", "police des mœurs", "brigade des mœurs", "contrôle parental", "filtre parental", "piège à clics",
+    "accouplement", "accoupler", "s’accoupler", "saillie", "être en chaleur", "succube", "incube", "suggestif", "sexy", "sadisme", "télé-poubelle", "hypersexualité", "hypersexualisation", "frenulum breve", "aphrodite", "Éros", "Marie-Madeleine", "Madeleine", "hiérodule", "fleuves et lacs", "bogomilisme", "vœu de chasteté", "pollen"
+  ]
+}

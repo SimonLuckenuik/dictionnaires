@@ -6,6 +6,7 @@ import { FORMAT, FORMS, partName, PIVOT, type PackIndex, type Sense } from '../s
 import { BLOCKED_TAGS, CACHE, CORE_WORDS, EXTRACT, isLocal, LABELS, LANGS, OUT, SOURCE, UNREVIEWED, type Form, type Lemma } from './config.ts';
 import { encodePacks, saveCache, type SourceEntry } from './encode.ts';
 import { blockKey, tidy } from './tidy.ts';
+import { isUnsuitable } from './unsuitable.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
 const LANG_CODES = Object.keys(LANGS);
@@ -41,7 +42,7 @@ const NON_LATIN = new Set(['ar', 'prs']);
 interface Item extends Lemma { senses: [string, string[]?][]; links: [string, number, string][] }
 const items: Item[] = [];
 const formsOf = new Map<string, Set<string>>();
-const stats = { blockedSenses: 0, blockedWords: 0, linksKnown: 0, linksUnknown: 0 };
+const stats = { blockedSenses: 0, unsuitable: 0, blockedWords: 0, linksKnown: 0, linksUnknown: 0 };
 
 for await (const line of createInterface({ input: createReadStream(EXTRACT) })) {
   const r = JSON.parse(line) as Lemma | Form;
@@ -61,6 +62,7 @@ for await (const line of createInterface({ input: createReadStream(EXTRACT) })) 
   const headings = new Map<string, number>();
   const senses: ([string, string[]?] | null)[] = r.s.map(([g, tags], i) => {
     if (bad[i]) return null;
+    if (isUnsuitable(r.w, g)) { stats.unsuitable++; return null; }
     const labels = [...new Set(tags.map((t) => LABELS[t]).filter((t) => t !== undefined))];
     return labels.length ? [g, labels] : [g];
   });
@@ -76,15 +78,17 @@ for await (const line of createInterface({ input: createReadStream(EXTRACT) })) 
     else if (heading) {
       if (!headings.has(heading)) {
         let at = matchSense(heading, (glosses ??= r.s.map(([g]) => tokens(g))));
+        // A harmless heading may only look like a removed definition ("objet à fonction ludique"): match it with the others.
+        if (at >= 0 && !bad[at] && !senses[at] && !isUnsuitable(r.w, heading)) at = matchSense(heading, glosses.map((g, i) => (senses[i] ? g : new Set())));
         // A heading that matches no definition is itself a description of the meaning.
-        if (at < 0 && !anyBad && tokens(heading).size) at = senses.push([heading]) - 1;
+        if (at < 0 && !anyBad && tokens(heading).size) at = senses.push(isUnsuitable(r.w, heading) ? null : [heading]) - 1;
         headings.set(heading, at);
       }
       sense = headings.get(heading)!;
     }
     if (sense >= 0 && !senses[sense]) continue;
     // An unassigned translation could belong to a removed meaning, so keep it only if the main meaning is fine.
-    if (sense < 0 && (bad[0] || (anyBad && heading))) continue;
+    if (sense < 0 && (!senses[0] || (anyBad && heading))) continue;
     if (sense < 0) stats.linksUnknown++;
     else stats.linksKnown++;
     raw.push([lang, sense, word]);

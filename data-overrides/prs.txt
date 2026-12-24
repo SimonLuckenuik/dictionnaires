@@ -1,25 +1,26 @@
 # Dari (prs), added to the Persian data of the source.
 # Written by Claude (AI) from general knowledge on 2026-12-23. NOT YET REVIEWED by a Dari speaker.
 # One line per word: French | part of speech | Dari, separated by "/", most usual first.
+# A single word goes with the main meaning; with "/" at the end, or several words, the meaning is "not specified".
 # "?" at the start: to be reviewed. "??": review first, the line has a word not found in English Wiktionary's Persian entries.
 # Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
 ?école|noun|مکتب
 ??école primaire|noun|مکتب ابتدایی
 ?lycée|noun|لیسه
 ?université|noun|پوهنتون
-??faculté|noun|پوهنځی
+??faculté|noun|پوهنځی/
 ??élève|noun|شاگرد/متعلم
 ??étudiant|noun|محصل
 ?professeur|noun|معلم/استاد
 ?enseignant|noun|معلم
-?classe|noun|صنف
+?classe|noun|صنف/
 ??salle de classe|noun|صنف درسی
 ?leçon|noun|درس
 ?devoir|noun|کار خانگی/وظیفه
 ?examen|noun|امتحان
 ?question|noun|سوال/پرسش
 ?réponse|noun|جواب/پاسخ
-?exercice|noun|تمرین
+?exercice|noun|تمرین/
 ?livre|noun|کتاب
 ?cahier|noun|کتابچه
 ?crayon|noun|پنسل
@@ -100,7 +101,7 @@
 ?premier ministre|noun|صدراعظم
 ??président|noun|رئیس جمهور/رئیس
 ?gouvernement|noun|حکومت/دولت
-?police|noun|پولیس
+?police|noun|پولیس/
 ?policier|noun|پولیس
 ?tribunal|noun|محکمه
 ?juge|noun|قاضی
@@ -140,15 +141,15 @@
 ?jambe|noun|پای
 ?pied|noun|پای
 ?genou|noun|زانو
-?ventre|noun|شکم
-?dos|noun|پشت
+?ventre|noun|شکم/
+?dos|noun|پشت/
 ?cœur|noun|قلب/دل
 ?famille|noun|فامیل/خانواده
 ?père|noun|پدر
 ?mère|noun|مادر
 ??papa|noun|پدر جان/بابه
 ??maman|noun|مادر جان
-??parent|noun|پدر یا مادر
+??parent|noun|پدر یا مادر/
 ?frère|noun|برادر
 ?sœur|noun|خواهر
 ?fils|noun|بچه/پسر
@@ -195,7 +196,7 @@
 ?piment|noun|مرچ
 ?eau|noun|آب
 ?thé|noun|چای
-?café|noun|قهوه
+?café|noun|قهوه/
 ?soupe|noun|شوربا/سوپ
 ??salade|noun|سلاته
 ?pomme de terre|noun|کچالو
@@ -221,7 +222,7 @@
 ?bonbon|noun|شیرینی
 ?gâteau|noun|کیک
 ?glace|noun|یخ/شیریخ
-?assiette|noun|بشقاب
+?assiette|noun|بشقاب/
 ?verre|noun|گیلاس/شیشه
 ?tasse|noun|پیاله
 ?cuillère|noun|قاشق
@@ -258,12 +259,12 @@
 ?ingénieur|noun|انجنیر
 ?boulanger|noun|نانوا
 ??vacances|noun|رخصتی
-??congé|noun|رخصتی
+??congé|noun|رخصتی/
 ?fête|noun|جشن/عید
 ??anniversaire|noun|سالگره
 ?mariage|noun|عروسی
 ?jeu|noun|بازی
-?jouet|noun|بازیچه
+?jouet|noun|بازیچه/
 ??ballon|noun|توپ/پوقانه
 ?poupée|noun|گدی
 ?cerf-volant|noun|گدی‌پران/کاغذپران
@@ -355,7 +356,7 @@
 ?hier|adv|دیروز
 ?maintenant|adv|حالا/اکنون
 ?ici|adv|اینجا
-?là|adv|آنجا
+?là|adv|آنجا/
 ?toujours|adv|همیشه
 ?jamais|adv|هیچ‌وقت/هرگز
 ?beaucoup|adv|زیاد/بسیار
@@ -380,7 +381,7 @@
 ?lent|adj|آهسته
 ?fort|adj|قوی
 ?faible|adj|ضعیف
-?propre|adj|پاک
+?propre|adj|پاک/
 ?sale|adj|چتل/کثیف
 ?plein|adj|پر
 ?vide|adj|خالی
@@ -396,16 +397,16 @@
 ?jaune|adj|زرد
 ?noir|adj|سیاه
 ?blanc|adj|سفید
-?brun|adj|نصواری
+?brun|adj|نصواری/
 ?gris|adj|خاکستری
 ?orange|adj|نارنجی
 ?rose|adj|گلابی
 ?violet|adj|بنفش
 ?être|verb|بودن
-?avoir|verb|داشتن
+?avoir|verb|داشتن/
 ?faire|verb|کردن/ساختن
 ?aller|verb|رفتن
-?venir|verb|آمدن
+?venir|verb|آمدن/
 ?voir|verb|دیدن
 ?regarder|verb|دیدن/سیل کردن
 ?entendre|verb|شنیدن
@@ -413,7 +414,7 @@
 ?parler|verb|گپ زدن/حرف زدن
 ?dire|verb|گفتن
 ?demander|verb|پرسیدن/خواستن
-?répondre|verb|جواب دادن
+?répondre|verb|جواب دادن/
 ?lire|verb|خواندن
 ?écrire|verb|نوشتن
 ?compter|verb|شمردن/حساب کردن
@@ -422,7 +423,7 @@
 ??étudier|verb|درس خواندن/مطالعه کردن
 ?comprendre|verb|فهمیدن
 ?savoir|verb|دانستن
-?connaître|verb|شناختن
+?connaître|verb|شناختن/
 ?penser|verb|فکر کردن
 ?oublier|verb|فراموش کردن
 ?vouloir|verb|خواستن
@@ -472,5 +473,5 @@
 ?au revoir|intj|خدا حافظ
 ?merci|intj|تشکر
 ?s’il vous plaît|phrase|لطفاً
-?oui|adv|بلی
+?oui|adv|بلی/
 ?non|adv|نخیر/نه

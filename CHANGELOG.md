@@ -13,6 +13,11 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 - Everyday school words that were missing in Vietnamese, Persian, Ukrainian and Chinese, written by AI and not reviewed yet
 - Chinese words can be found by pinyin and by traditional characters (SRCH-12), and Vietnamese words without tone marks (SRCH-13)
 
+### Fixed
+
+- About 1,000 sexual definitions that the filter had missed are removed, some of them on common words such as *jouet* (DICT-9)
+- About 20 everyday Dari words that appeared under the wrong meaning
+
 ## [0.4.2] - 2026-12-23
 
 ### Fixed

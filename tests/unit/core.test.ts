@@ -8,6 +8,7 @@ import { searchAll, WordIndex } from '../../src/core/search.ts';
 import { languageName, translator } from '../../src/i18n/index.ts';
 import { encodePacks, type SourceEntry } from '../../tools/encode.ts';
 import { blockKey, otherSpellings, tidy } from '../../tools/tidy.ts';
+import { isUnsuitable } from '../../tools/unsuitable.ts';
 
 test('normalize ignores accents, ligatures, punctuation and Arabic marks', () => {
   expect(normalize('École')).toBe('ecole');
@@ -56,6 +57,16 @@ test('Chinese words can be typed in pinyin and in traditional characters', () =>
 test('blocking a Vietnamese word leaves the words that differ only by tone', () => {
   expect(blockKey('Đĩ', 'vi')).toBe(blockKey('đĩ', 'vi'));
   expect(blockKey('đĩ', 'vi')).not.toBe(blockKey('đi', 'vi'));
+});
+
+test('sexual definitions are removed, but not health words or lookalikes', () => {
+  expect(isUnsuitable('jouet', 'Objet à fonction érotique destiné à provoquer le plaisir.')).toBe(true);
+  expect(isUnsuitable('avoir', 'Posséder sexuellement une femme.')).toBe(true);
+  expect(isUnsuitable('jouet', 'Objet servant à jouer.')).toBe(false);
+  expect(isUnsuitable('préservatif', 'Étui destiné à protéger lors des rapports sexuels.')).toBe(false);
+  expect(isUnsuitable('chlamydia', 'Infection sexuellement transmissible.')).toBe(false);
+  expect(isUnsuitable('cornée', 'Partie transparente insérée dans la sclérotique de l’œil.')).toBe(false);
+  expect(isUnsuitable('libertaire', 'Fondé sur les idées libre-échangistes.')).toBe(false);
 });
 
 test('distance counts a swap as one error and stops at the limit', () => {
