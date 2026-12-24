@@ -52,6 +52,8 @@ async function removeOldCaches() {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
+  // The validation game is another page, for people who are online.
+  if (url.href.startsWith(`${self.registration.scope}valider`)) return;
   event.respondWith(
     (async () => {
       const cache = await caches.open(VERSION);

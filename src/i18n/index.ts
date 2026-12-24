@@ -23,6 +23,8 @@ const OWN_NAMES: Record<string, string> = {
   vi: 'Tiếng Việt',
 };
 
+export const ownName = (lang: string) => OWN_NAMES[lang] ?? lang;
+
 /** Interface languages and the locale given to React Aria. */
 export const UI_LANGS: Record<string, { locale: string }> = {
   fr: { locale: 'fr-CA' },

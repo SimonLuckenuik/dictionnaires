@@ -1,0 +1,175 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { serve } from './helpers.ts';
+
+const API = 'https://script.google.com/macros/s/test/exec';
+let server: Awaited<ReturnType<typeof serve>>;
+test.beforeAll(async () => { server = await serve('dist/pwa'); });
+test.afterAll(() => server.close());
+
+const card = (page: Page) => page.locator('[data-card]').last();
+const word = async (page: Page) => (await page.locator('[aria-live=polite]').innerText()).trim();
+const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+
+async function open(page: Page, hash = '', api = '') {
+  await page.route('**/valider/index.html', (route) => route.fulfill({ contentType: 'text/html', body: readFileSync('dist/pwa/valider/index.html', 'utf8').replace(/data-api="[^"]*"/, `data-api="${api}"`) }));
+  await page.goto(`${server.url}valider/index.html${hash}`);
+}
+/** Waits for the next word: quick repeated answers are ignored on purpose. */
+async function answer(page: Page, act: () => Promise<void>) {
+  const before = await word(page);
+  await page.waitForTimeout(360);
+  await act();
+  await expect.poll(() => word(page)).not.toBe(before);
+}
+async function check(page: Page) {
+  await expect(page.locator('[data-card]')).toHaveCount(await page.locator('[data-card]').count() ? 1 : 0);
+  await page.waitForTimeout(600);
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${n.failureSummary}`).join(', ')}`)).toEqual([]);
+}
+
+test('lists every dictionary to review and starts with doubtful words', async ({ page }) => {
+  await open(page);
+  const index = JSON.parse(readFileSync('dist/pwa/valider/data/index.json', 'utf8')) as { lang: string }[];
+  await expect(page.locator('main li')).toHaveCount(index.length);
+  expect(index.map((l) => l.lang)).toContain('prs');
+  await check(page);
+  await page.getByRole('link', { name: /دری/ }).click();
+  await expect(card(page)).toBeVisible();
+  await check(page);
+  const doubtful = readFileSync('data-overrides/prs.txt', 'utf8').split('\n').filter((l) => l.startsWith('??')).map((l) => l.slice(2).split('|')[0]);
+  expect(doubtful).toContain(await page.locator('[aria-live=polite] bdi').first().innerText());
+});
+
+test('answers are sent once, a slip can be undone and progress is kept', async ({ page }) => {
+  const sent: any[] = [];
+  await page.route(API, async (route) => {
+    sent.push(...route.request().postDataJSON().answers);
+    await route.fulfill({ json: { ok: true }, headers: { 'Access-Control-Allow-Origin': '*' } });
+  });
+  await open(page, '#prs', API);
+  await expect(page.getByText('Mode essai')).toHaveCount(0);
+  await answer(page, () => press(page, 'Juste'));
+  await expect(page.getByText('Tuiles : 1 sur 36')).toBeVisible();
+  await answer(page, () => press(page, 'Je ne sais pas'));
+  await expect(page.getByText('Tuiles : 1 sur 36')).toBeVisible();
+  const slip = await word(page);
+  await answer(page, () => press(page, 'Juste'));
+  await answer(page, () => press(page, 'Annuler'));
+  expect(await word(page)).toBe(slip);
+  await answer(page, async () => {
+    await press(page, 'À corriger');
+    await check(page);
+    await page.getByLabel('La bonne traduction').fill('کتاب');
+    await page.keyboard.press('Enter');
+  });
+  await expect(page.getByRole('button', { name: 'Juste' })).toBeFocused();
+  await expect.poll(() => sent.length, { timeout: 10_000 }).toBe(3);
+  expect(sent.map((a) => a.verdict)).toEqual(['ok', 'skip', 'fix']);
+  expect(sent[2]).toMatchObject({ lang: 'prs', suggestion: 'کتاب' });
+  await page.reload();
+  await expect(page.getByText('Tuiles : 2 sur 36')).toBeVisible();
+});
+
+test('answers wait on the device until the script confirms them', async ({ page }) => {
+  let works = false;
+  let received = 0;
+  await page.route(API, async (route) => {
+    if (!works) return route.fulfill({ body: '<html>Erreur</html>', headers: { 'Access-Control-Allow-Origin': '*' } });
+    received += route.request().postDataJSON().answers.length;
+    await route.fulfill({ json: { ok: true }, headers: { 'Access-Control-Allow-Origin': '*' } });
+  });
+  await open(page, '#prs', API);
+  const failed = page.waitForResponse(API);
+  await answer(page, () => press(page, 'Juste'));
+  await failed;
+  works = true;
+  await page.reload();
+  await expect.poll(() => received).toBe(1);
+});
+
+test('keyboard and swipes answer, and a complete mosaic is celebrated', async ({ page }) => {
+  await open(page, '#vi');
+  await expect(card(page)).toBeVisible();
+  await answer(page, () => page.keyboard.press('ArrowRight'));
+  await answer(page, () => page.keyboard.press('ArrowDown'));
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByLabel('La bonne traduction')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('Tuiles : 1 sur 36')).toBeVisible();
+  await answer(page, async () => {
+    const box = (await card(page).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 220, box.y + 60, { steps: 8 });
+    await page.mouse.up();
+  });
+  await expect(page.getByText('Tuiles : 2 sur 36')).toBeVisible();
+  for (let i = 3; i < 36; i++) await answer(page, () => page.keyboard.press('ArrowRight'));
+  await page.waitForTimeout(360);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('heading', { name: 'Mosaïque terminée !' })).toBeFocused();
+  await page.waitForTimeout(1500);
+  await check(page);
+  await press(page, 'Mosaïque suivante');
+  await expect(page.getByText('Mosaïque 2')).toBeVisible();
+  await expect(page.getByText('Tuiles : 0 sur 36')).toBeVisible();
+});
+
+test('a missing word can be proposed, and existing ones are pointed out', async ({ page }) => {
+  await open(page, '#prs/mot');
+  await page.getByLabel('Mot en français').fill('ecole');
+  await expect(page.getByRole('status')).toContainText('مکتب');
+  await check(page);
+  await page.getByLabel('Mot en français').fill('raton laveur roux');
+  await page.getByLabel('Traduction en dari').fill('ایکس');
+  await press(page, 'Envoyer');
+  await expect(page.getByRole('status')).toContainText('« raton laveur roux » est noté');
+  const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('word-mosaic')!).queue);
+  expect(queue).toEqual([{ kind: 'new', lang: 'prs', fr: 'raton laveur roux', tr: 'ایکس', note: '' }]);
+});
+
+for (const [width, height, size] of [[320, 640, 200], [375, 667, 100], [1280, 720, 100]] as const)
+  test(`nothing is cut off at ${width} px, text at ${size}%`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const ui of ['fr', 'ar'])
+      for (const hash of ['', '#prs', '#prs/mot']) {
+        await page.goto('about:blank');
+        await page.addInitScript((u) => localStorage.setItem('word-mosaic', JSON.stringify({ ui: u })), ui);
+        await open(page, hash);
+        await page.addStyleTag({ content: `html{font-size:${size}%}` });
+        await expect(page.locator('main h1')).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${ui} ${hash}`).toBeLessThanOrEqual(0);
+        const cut = await page.locator('button, a, h1, [data-card] p').evaluateAll((all) => all.filter((e) => !e.closest('.sr-only') && !e.classList.contains('sr-only') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent));
+        expect(cut, `${ui} ${hash}`).toEqual([]);
+        if (size === 100 && hash === '#prs') await expect(page.locator('main button').nth(1)).toBeInViewport({ ratio: 1 });
+      }
+  });
+
+test('Arabic page: directions are mirrored', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('word-mosaic', JSON.stringify({ ui: 'ar' })));
+  await open(page, '#uk');
+  await expect(card(page)).toBeVisible();
+  await check(page);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('main').getByText('القطع: 1 من 36')).toBeVisible();
+});
+
+test('works with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '#prs');
+  await expect(card(page)).toBeVisible();
+  await answer(page, () => press(page, 'Juste'));
+  await expect(page.locator('main > div > svg')).toHaveCount(0);
+  await expect(page.getByText('Tuiles : 1 sur 36')).toBeVisible();
+});
+
+test('the installed dictionary lets the game page through', async ({ page }) => {
+  await page.goto(server.url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await page.goto(`${server.url}valider/index.html`);
+  await expect(page.getByRole('heading', { name: 'La mosaïque des mots' })).toBeVisible();
+});

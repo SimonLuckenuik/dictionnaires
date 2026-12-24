@@ -15,22 +15,30 @@ const devPacks: Plugin = {
       res.setHeader('Content-Type', 'text/javascript');
       res.end(readFileSync(file));
     });
+    // Made by tools/package.ts: run the build once before working on the validation game.
+    server.middlewares.use('/valider/data', (req, res, next) => {
+      const file = `dist/pwa/valider/data/${/^\/([\w-]+\.json)/.exec(req.url ?? '')?.[1]}`;
+      if (!existsSync(file)) return next();
+      res.setHeader('Content-Type', 'application/json');
+      res.end(readFileSync(file));
+    });
   },
 };
 
 // One classic script (no modules), so that pages also work from file://. tools/package.ts makes the editions.
-export default defineConfig({
+// `--mode valider` builds the validation game, a separate page of the website.
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss(), devPacks],
   define: { __VERSION__: JSON.stringify(version) },
   publicDir: false,
   build: {
-    outDir: 'dist/bundle',
+    outDir: mode === 'valider' ? 'dist/bundle-valider' : 'dist/bundle',
     target: ['chrome111', 'safari16.4', 'firefox128'],
     modulePreload: false,
     cssCodeSplit: false,
     rollupOptions: {
-      input: 'src/main.tsx',
+      input: mode === 'valider' ? 'src/review/main.tsx' : 'src/main.tsx',
       output: { format: 'iife', entryFileNames: 'app.js', assetFileNames: 'app[extname]' },
     },
   },
-});
+}));

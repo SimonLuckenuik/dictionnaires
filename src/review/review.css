@@ -1,0 +1,45 @@
+@import '../app.css';
+
+/* One look, whatever the theme of the dictionary: bright tiles on a dark wall. */
+:root {
+  color-scheme: dark;
+  --canvas: #0b2b36;
+  --surface: #123b48;
+  --ink: #f5fbfc;
+  --muted: #bdd5db;
+  --line: #7fa3ad;
+  --accent: #ffd65c;
+  --on-accent: #14213d;
+}
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, #17606b 0%, transparent 60%),
+    radial-gradient(50rem 40rem at -10% 110%, #3a2350 0%, transparent 60%),
+    var(--canvas);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+.paper {
+  color-scheme: light;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #46536e;
+  --line: #75829a;
+  --accent: #0a5768;
+  --on-accent: #ffffff;
+  background: #ffffff;
+  color: #14213d;
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.55);
+}
+input.paper:focus-visible {
+  outline: 4px solid #ffd65c;
+}
+/* Two buttons side by side, or one above the other with large text. */
+@utility choices {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3;
+}
+@utility pill {
+  @apply inline-flex min-h-14 cursor-pointer flex-wrap items-center justify-center gap-2 rounded-2xl px-4 text-lg font-bold transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95;
+}

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { licences } from './licences.ts';
+import { writeReviewLists } from './review-lists.ts';
 import { filesOf, type PackIndex } from '../src/core/pack.ts';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 
@@ -65,6 +66,22 @@ for (const f of shell) hash.update(readFileSync(`dist/pwa/${f === './' ? 'index.
 const packIndex = JSON.parse(/\["index",(.*)\]\);/.exec(read('packs/full/index.js'))![1]!) as PackIndex;
 const packFiles = Object.fromEntries(packIndex.packs.map((p) => [p.lang, filesOf(p)]));
 writeFileSync('dist/pwa/sw.js', template.replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__SHELL__', JSON.stringify(shell)).replace('__PACK_VERSION__', packIndex.build).replace('__PACKS__', JSON.stringify(packFiles)));
+
+// Validation game: a page of the website only, in its own folder and with its own code
+await writeReviewLists('packs/full', 'dist/pwa/valider/data');
+for (const f of ['app.js', 'app.css']) cpSync(`dist/bundle-valider/${f}`, `dist/pwa/valider/${f}`);
+const { api } = JSON.parse(read('valider/config.json')) as { api: string };
+if (api && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api)) throw new Error('valider/config.json: "api" must be a https://script.google.com/macros/s/…/exec address');
+writeFileSync(
+  'dist/pwa/valider/index.html',
+  page({
+    edition: 'pwa',
+    head: '<meta name="description" content="Un jeu pour vérifier les mots des dictionnaires.">\n<meta name="theme-color" content="#0b2b36">\n<link rel="icon" href="../icon.svg">\n<link rel="stylesheet" href="app.css">',
+    scripts: '<script src="app.js"></script>',
+  })
+    .replace('data-edition="pwa"', `data-edition="pwa" data-api="${api}"`)
+    .replace('<title>Dictionnaire</title>', '<title>La mosaïque des mots</title>'),
+);
 
 // Folder and single file
 cpSync('packs/full', 'dist/folder/data', { recursive: true });

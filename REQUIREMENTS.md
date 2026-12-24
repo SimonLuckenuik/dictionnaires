@@ -142,9 +142,25 @@ Inspired by WordReference, which some schools use. Its forums are left out: they
   - *Status:* in the GitHub "Tests" workflow, which runs on every change.
 - [x] **A11Y-10** Works for colour-blind people: colour is never the only cue, and contrast is tested in every theme for red-, green- and blue-blindness.
 
+## Validation game (VAL)
+
+A separate page at `/valider/`, for speakers of the languages that no one has reviewed. It is only on the website: the dictionary itself and the exam editions do not contain it.
+
+- [x] **VAL-1** Lists every dictionary that needs reviewing; a language added to `UNREVIEWED` appears by itself.
+- [x] **VAL-2** Shows one word at a time (French, definition, translation) with three answers: right, to correct (suggestion optional), I don't know. The next word comes by itself. A slip can be undone.
+- [x] **VAL-3** Never asks the same word twice on a device. Doubtful AI-written words come first, then the other AI-written words, then the most common ones, in an order that differs between people.
+- [x] **VAL-4** Each answer adds a tile to a mosaic, unique to each language and level, with small animations and a celebration when it is complete. "I don't know" adds nothing and costs nothing.
+- [x] **VAL-5** Speakers can propose a missing word and its translation; the page says when the word already exists.
+- [ ] **VAL-6** Answers go to a Google Sheet through Apps Script and wait on the device while there is no connection. The game never shows other people's answers.
+  - *Status:* tested with a simulated script; no real sheet connected yet (`valider/config.json`).
+- [ ] **VAL-7** The sheet sums up, for each word, how many people approved it or found an error, and their suggestions. Nothing enters the dictionaries without a person's decision.
+  - *Status:* tested with a simulated sheet, not in Google Sheets.
+- [x] **VAL-8** Works by touch, mouse and keyboard, on phones and computers, in the four interface languages, and respects reduced motion.
+
 ## Privacy (PRIV)
 
 - [x] **PRIV-1** No accounts, tracking or analytics; searches never leave the device. (proposed)
+- [x] **PRIV-2** The validation game sends only the answers and a random device number: no name, email or account. It says so before starting.
 
 ## Open questions
 

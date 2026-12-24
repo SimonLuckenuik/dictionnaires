@@ -10,6 +10,7 @@ Users look up a word and find its equivalent in another language.
 | [REQUIREMENTS.md](REQUIREMENTS.md) | What the app must do, and what is implemented |
 | [CHANGELOG.md](CHANGELOG.md) | User-visible changes, used for releases |
 | [docs/adding-a-language.md](docs/adding-a-language.md) | How to add a language, with Dari as the example |
+| [docs/validation/](docs/validation/) | Google Sheet that receives the answers of the validation game: script and setup guide (in French) |
 | [docs/reference/](docs/reference/) | Ministry rules for exams (in French). Read before changing anything in the EXAM section |
 
 ## Audience
@@ -40,6 +41,7 @@ Keep this file current when the stack, structure or commands change.
 
 React, TypeScript, Vite, React Aria (accessible components), Tailwind CSS, Vitest, Playwright and axe.
 Search uses Talisman (French phonetics) and double-metaphone (English phonetics).
+The validation game also uses Motion (animations) and canvas-confetti.
 The data build uses pinyin-pro and opencc-js for Chinese; they are not part of the app.
 
 **Look for a library before writing your own code.** Check that it is maintained, works offline, has a compatible licence and suits slow Chromebooks, and compare it on our tests when quality matters. Write it ourselves only when no library fits, and record why below.
@@ -76,6 +78,7 @@ If an intended change makes a pack shrink by more than 5%, review it, then run `
 | Output | Edition |
 |---|---|
 | `dist/pwa/` | Website and installable app |
+| `dist/pwa/valider/` | Validation game, a separate page of the website |
 | `dist/folder/` | Folder to copy, all words |
 | `dist/single/` | One file, about 15,000 French entries |
 | `dist/exam/` | Two ministry exam editions, one file each: bilingual without definitions, and French only |
@@ -88,6 +91,7 @@ src/
   data-source/   loads packs; the only code that detects the edition
   components/    React components
   i18n/          interface translations, one file per language
+  review/        validation game (`valider/`): own bundle, own texts, never imported by the dictionary
 docs/            guides and ministry reference documents
 tools/           scripted pipeline that builds language packs
 data-overrides/  manual corrections and blocked words
@@ -98,6 +102,7 @@ tests/           end-to-end tests and search-quality test sets
 
 - **Exam editions must stay clean.** They are separate builds whose files do not contain forbidden content (definitions or translations). Never rely on hiding it in the interface; only the practice mode of the everyday version does (`exam.ts`), and it says so. No feature may save searches.
 - **`file://` must work.** There, `fetch()` of local files, external ES modules and service workers are unavailable. Build the app as one classic script; load packs as classic `.js` files listed in `data/index.js`.
+- **The validation game is the exception** to the two rules about the network and interface text below: it works online only, sends answers to the address in `valider/config.json`, and keeps its texts in `src/review/texts.ts` so that no other edition contains them.
 - **No runtime network dependency.** No CDN, web fonts or remote APIs. The network is only for hosting, pack downloads and update checks.
 - **Right-to-left:** use logical CSS (`ms-*`, `pe-*`, `text-start`), never left/right. Set `lang` and `dir` on every dictionary word.
 - **No hard-coded interface text:** put it in every `src/i18n` file.
