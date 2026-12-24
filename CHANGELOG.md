@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
 ### Added
 
 - A game to check the words of the languages nobody has reviewed yet, at `/valider/` on the website. Each checked word adds a tile to a mosaic, and missing words can be proposed. Trial version: answers are not collected yet (VAL-1 to VAL-8)
