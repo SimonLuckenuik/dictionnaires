@@ -10,7 +10,7 @@ Users look up a word and find its equivalent in another language.
 | [REQUIREMENTS.md](REQUIREMENTS.md) | What the app must do, and what is implemented |
 | [CHANGELOG.md](CHANGELOG.md) | User-visible changes, used for releases |
 | [docs/adding-a-language.md](docs/adding-a-language.md) | How to add a language, with Dari as the example |
-| [docs/validation/](docs/validation/) | Google Sheet that receives the answers of the validation game: script and setup guide (in French) |
+| [docs/validation/](docs/validation/) | Answers of the validation game: connecting the database and reading the results (in French) |
 | [docs/reference/](docs/reference/) | Ministry rules for exams (in French). Read before changing anything in the EXAM section |
 
 ## Audience
@@ -71,6 +71,7 @@ npm run lighthouse  Lighthouse check of the website version (report in dist/repo
 npm run build:site what Cloudflare runs: fetches the website of the latest release
 npm run zip        downloads of a release, in dist/release/
 npm run quality    search accuracy report, with the missed words
+npm run validation what players of the validation game typed, in dist/validation/ (untrusted text)
 ```
 
 If an intended change makes a pack shrink by more than 5%, review it, then run `node tools/validate.ts --accept`.
@@ -93,6 +94,7 @@ src/
   i18n/          interface translations, one file per language
   review/        validation game (`valider/`): own bundle, own texts, never imported by the dictionary
 docs/            guides and ministry reference documents
+worker/          server code of the validation game (Cloudflare Worker and D1 database)
 tools/           scripted pipeline that builds language packs
 data-overrides/  manual corrections and blocked words
 tests/           end-to-end tests and search-quality test sets
@@ -102,7 +104,7 @@ tests/           end-to-end tests and search-quality test sets
 
 - **Exam editions must stay clean.** They are separate builds whose files do not contain forbidden content (definitions or translations). Never rely on hiding it in the interface; only the practice mode of the everyday version does (`exam.ts`), and it says so. No feature may save searches.
 - **`file://` must work.** There, `fetch()` of local files, external ES modules and service workers are unavailable. Build the app as one classic script; load packs as classic `.js` files listed in `data/index.js`.
-- **The validation game is the exception** to the two rules about the network and interface text below: it works online only, sends answers to the address in `valider/config.json`, and keeps its texts in `src/review/texts.ts` so that no other edition contains them.
+- **The validation game is the exception** to the two rules about the network and interface text below: it works online only, sends answers to `worker/` when `valider/config.json` says so, and keeps its texts in `src/review/texts.ts` so that no other edition contains them.
 - **No runtime network dependency.** No CDN, web fonts or remote APIs. The network is only for hosting, pack downloads and update checks.
 - **Right-to-left:** use logical CSS (`ms-*`, `pe-*`, `text-start`), never left/right. Set `lang` and `dir` on every dictionary word.
 - **No hard-coded interface text:** put it in every `src/i18n` file.
@@ -164,7 +166,7 @@ TypeScript scripts in `tools/`, run by one command: download → extract → fil
 Repository: https://github.com/SimonLuckenuik/dictionnaires (public). Downloads go on GitHub Releases.
 
 Cloudflare (Workers project `dictionnaires`, `wrangler.jsonc`) publishes https://dictionnaires.simonluckenuik.workers.dev after every push to `main`. Its build command is `npm run build:site`, which does not build the app but fetches the website of the latest release. Its deploy command is `npx wrangler deploy`. So **the website changes only when a release is made**.
-Use no host-specific features, so that moving to Netlify or GitHub Pages only changes the deploy step.
+The dictionary uses no host-specific features, so that moving to Netlify or GitHub Pages only changes the deploy step. The exception is `worker/`, which stores the answers of the validation game: elsewhere, the game goes back to trial mode. Its public CSV must never contain texts typed by players.
 
 ## Licences
 

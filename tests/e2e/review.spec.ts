@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { serve } from './helpers.ts';
 
-const API = 'https://script.google.com/macros/s/test/exec';
+const API = 'reponses';
+const ADDRESS = '**/valider/reponses';
 let server: Awaited<ReturnType<typeof serve>>;
 test.beforeAll(async () => { server = await serve('dist/pwa'); });
 test.afterAll(() => server.close());
@@ -45,9 +46,9 @@ test('lists every dictionary to review and starts with doubtful words', async ({
 
 test('answers are sent once, a slip can be undone and progress is kept', async ({ page }) => {
   const sent: any[] = [];
-  await page.route(API, async (route) => {
+  await page.route(ADDRESS, async (route) => {
     sent.push(...route.request().postDataJSON().answers);
-    await route.fulfill({ json: { ok: true }, headers: { 'Access-Control-Allow-Origin': '*' } });
+    await route.fulfill({ json: { ok: true } });
   });
   await open(page, '#prs', API);
   await expect(page.getByText('Mode essai')).toHaveCount(0);
@@ -73,16 +74,16 @@ test('answers are sent once, a slip can be undone and progress is kept', async (
   await expect(page.getByText('Tuiles : 2 sur 36')).toBeVisible();
 });
 
-test('answers wait on the device until the script confirms them', async ({ page }) => {
+test('answers wait on the device until the server confirms them', async ({ page }) => {
   let works = false;
   let received = 0;
-  await page.route(API, async (route) => {
-    if (!works) return route.fulfill({ body: '<html>Erreur</html>', headers: { 'Access-Control-Allow-Origin': '*' } });
+  await page.route(ADDRESS, async (route) => {
+    if (!works) return route.fulfill({ body: '<html>Erreur</html>' });
     received += route.request().postDataJSON().answers.length;
-    await route.fulfill({ json: { ok: true }, headers: { 'Access-Control-Allow-Origin': '*' } });
+    await route.fulfill({ json: { ok: true } });
   });
   await open(page, '#prs', API);
-  const failed = page.waitForResponse(API);
+  const failed = page.waitForResponse(ADDRESS);
   await answer(page, () => press(page, 'Juste'));
   await failed;
   works = true;

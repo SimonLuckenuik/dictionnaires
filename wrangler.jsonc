@@ -1,7 +1,11 @@
 {
-  // Cloudflare project "dictionnaires": publishes dist/pwa as a static site. See "Hosting" in AGENTS.md.
+  // Cloudflare project "dictionnaires": publishes dist/pwa. See "Hosting" in AGENTS.md.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "dictionnaires",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist/pwa" }
+  // Runs only for addresses that are not files: it receives the answers of the validation game.
+  "main": "./worker/index.ts",
+  "assets": { "directory": "./dist/pwa", "binding": "ASSETS" }
+  // To connect the database, see docs/validation/README.md:
+  // , "d1_databases": [{ "binding": "DB", "database_name": "dictionnaires-validation", "database_id": "…" }]
 }

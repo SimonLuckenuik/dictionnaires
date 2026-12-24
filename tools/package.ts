@@ -71,7 +71,7 @@ writeFileSync('dist/pwa/sw.js', template.replace('__VERSION__', hash.digest('hex
 await writeReviewLists('packs/full', 'dist/pwa/valider/data');
 for (const f of ['app.js', 'app.css']) cpSync(`dist/bundle-valider/${f}`, `dist/pwa/valider/${f}`);
 const { api } = JSON.parse(read('valider/config.json')) as { api: string };
-if (api && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api)) throw new Error('valider/config.json: "api" must be a https://script.google.com/macros/s/…/exec address');
+if (!['', 'reponses'].includes(api)) throw new Error('valider/config.json: "api" must be "reponses", or empty while no database is connected');
 writeFileSync(
   'dist/pwa/valider/index.html',
   page({

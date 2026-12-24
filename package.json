@@ -44,6 +44,7 @@
     "preview": "vite preview --outDir dist/pwa --port 4173 --strictPort",
     "zip": "node tools/zip.ts",
     "lighthouse": "node tools/lighthouse.ts",
+    "validation": "node tools/validation-report.ts",
     "build:site": "node tools/build-site.ts"
   },
   "engines": {

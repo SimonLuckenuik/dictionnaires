@@ -1,28 +1,38 @@
 # Recevoir les réponses du jeu de validation
 
-Le jeu (`/valider/`) envoie les réponses à une feuille Google. À faire une seule fois, environ 5 minutes.
+Le jeu (`/valider/`) envoie les réponses à [worker/index.ts](../../worker/index.ts), qui les range dans une base Cloudflare D1. Le forfait gratuit suffit.
 
-1. Crée une feuille sur [sheets.new](https://sheets.new) et donne-lui un nom.
-2. Ouvre **Extensions > Apps Script**. Remplace tout le contenu par celui de [Code.gs](Code.gs), puis enregistre.
-3. Choisis **Déployer > Nouveau déploiement**, type **Application Web** :
-   - Exécuter en tant que : **Moi**
-   - Qui a accès : **Tout le monde**
-4. Autorise l'accès. Google avertit que l'application n'est pas validée, car c'est ton propre script : **Paramètres avancés > Accéder au projet**.
-5. Copie l'adresse qui se termine par `/exec` dans [`valider/config.json`](../../valider/config.json), à `api`.
-6. Publie une nouvelle version du dictionnaire. Le jeu est alors relié à la feuille.
+Tant que la base n'est pas branchée, le jeu fonctionne en mode essai : il le dit, et les réponses restent sur l'appareil.
 
-Tant que `api` est vide, le jeu fonctionne en mode essai : il le dit, et les réponses restent sur l'appareil.
+## Brancher la base (une seule fois)
+
+1. Dans le dossier du projet, connecte-toi à Cloudflare : `npx wrangler login`
+2. Crée la base : `npx wrangler d1 create dictionnaires-validation`. Si la commande propose de modifier la configuration, réponds non. Elle affiche un `database_id`.
+3. Dans [wrangler.jsonc](../../wrangler.jsonc), enlève le `//` devant la ligne `d1_databases` et colle le `database_id`. Ce numéro n'est pas un secret.
+4. Dans Cloudflare, ouvre **My Profile > API Tokens**, modifie le jeton utilisé par les publications du projet et ajoute la permission **Account > D1 > Edit**. Il ne l'a pas par défaut, et la publication du site pourrait échouer.
+5. Dans [valider/config.json](../../valider/config.json), mets `"api": "reponses"`.
+6. Publie une nouvelle version du dictionnaire.
+
+Les tables se créent toutes seules à la première réponse.
 
 ## Lire les résultats
 
-- **Réponses** : une ligne par réponse. Ne la modifie pas.
-- **Mots proposés** : les mots absents, avec leur traduction.
-- **Bilan** : pour chaque mot, le nombre de personnes d'accord, les erreurs signalées et les suggestions. Menu **Dictionnaire > Mettre à jour le bilan**.
-  - *approuvé* : 3 personnes d'accord, aucune erreur signalée
-  - *à trancher* : au moins une erreur signalée
-  - *en cours* : pas encore assez de réponses
+**Bilan public**, en lecture seule, refait au plus toutes les 10 minutes :
 
-Une « personne » est en fait un appareil. L'adresse du script est visible dans la page : n'importe qui peut envoyer des réponses, donc relis avant de corriger.
+- toutes les langues : <https://dictionnaires.simonluckenuik.workers.dev/valider/bilan.csv>
+- une seule langue : `bilan-vi.csv`, `bilan-prs.csv`, etc.
+
+Dans Google Sheets : `=IMPORTDATA("https://dictionnaires.simonluckenuik.workers.dev/valider/bilan-vi.csv")`. Dans Excel : **Données > À partir du web**.
+
+| État | Sens |
+|---|---|
+| *approuvé* | 3 personnes d'accord, aucune erreur signalée |
+| *à trancher* | au moins une erreur signalée |
+| *en cours* | pas encore assez de réponses |
+
+La colonne *Suggestions* donne seulement leur nombre. **Le texte écrit par les joueurs n'est pas public**, car n'importe qui peut écrire n'importe quoi. Pour le lire : `npm run validation`, qui crée dans `dist/validation/` les corrections suggérées et les mots proposés.
+
+Une « personne » est en fait un appareil, et n'importe qui peut envoyer des réponses : relis avant de corriger.
 
 ## Corriger le dictionnaire
 
@@ -30,6 +40,6 @@ Une « personne » est en fait un appareil. L'adresse du script est visible dans
 - Mauvaise traduction du Wiktionnaire : ajoute-la à `data-overrides/remove-links.json`.
 - Nouveau mot ou correction : ajoute une ligne dans `data-overrides/<langue>.txt`.
 
-## Changer le script
+## Essayer sur son ordinateur
 
-Après une modification : **Déployer > Gérer les déploiements > Modifier > Nouvelle version**. L'adresse reste la même. Un *nouveau* déploiement donnerait une autre adresse.
+Après `npm run build`, décommente la ligne `d1_databases` (n'importe quel `database_id` convient), puis lance `npx wrangler dev`. La base d'essai reste dans `.wrangler/`.

@@ -10,7 +10,7 @@ export interface ReviewLang { lang: string; words: number }
 
 export type Verdict = 'ok' | 'fix' | 'skip';
 
-/** One answer, as sent to docs/validation/Code.gs. */
+/** One answer, as sent to worker/index.ts. */
 export type Answer = { lang: string; fr: string; tr: string } & (
   | { kind: 'review'; pos: string; verdict: Verdict; suggestion: string }
   | { kind: 'new'; note: string }

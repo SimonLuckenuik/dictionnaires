@@ -151,10 +151,10 @@ A separate page at `/valider/`, for speakers of the languages that no one has re
 - [x] **VAL-3** Never asks the same word twice on a device. Doubtful AI-written words come first, then the other AI-written words, then the most common ones, in an order that differs between people.
 - [x] **VAL-4** Each answer adds a tile to a mosaic, unique to each language and level, with small animations and a celebration when it is complete. "I don't know" adds nothing and costs nothing.
 - [x] **VAL-5** Speakers can propose a missing word and its translation; the page says when the word already exists.
-- [ ] **VAL-6** Answers go to a Google Sheet through Apps Script and wait on the device while there is no connection. The game never shows other people's answers.
-  - *Status:* tested with a simulated script; no real sheet connected yet (`valider/config.json`).
-- [ ] **VAL-7** The sheet sums up, for each word, how many people approved it or found an error, and their suggestions. Nothing enters the dictionaries without a person's decision.
-  - *Status:* tested with a simulated sheet, not in Google Sheets.
+- [ ] **VAL-6** Answers go to a Cloudflare D1 database and wait on the device while there is no connection. The game never shows other people's answers.
+  - *Status:* tested locally; the real database is not connected yet (`docs/validation/README.md`).
+- [ ] **VAL-7** A public, read-only CSV file (`/valider/bilan.csv`, or `bilan-vi.csv` for one language) gives, for each word, how many people approved it, found an error or suggested something. Texts typed by players are not in it, because anyone can write anything; `npm run validation` shows them. Nothing enters the dictionaries without a person's decision.
+  - *Status:* tested locally, not online yet.
 - [x] **VAL-8** Works by touch, mouse and keyboard, on phones and computers, in the four interface languages, and respects reduced motion.
 
 ## Privacy (PRIV)

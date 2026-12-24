@@ -9,7 +9,7 @@ interface Saved {
   queue: Answer[];
 }
 const KEY = 'word-mosaic';
-/** Set in valider/config.json; empty while no sheet is connected. */
+/** Set in valider/config.json; empty while no database is connected. */
 export const API = document.documentElement.dataset.api ?? '';
 
 function read(): Saved {
@@ -63,15 +63,14 @@ export function pick(words: ReviewWord[], lang: string, except: (ReviewWord | un
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let sending = false;
-/** Sends the waiting answers. They stay in the queue until the script confirms them. */
+/** Sends the waiting answers. They stay in the queue until the server confirms them. */
 export async function flush(): Promise<void> {
   if (!API || sending || !saved.queue.length || !navigator.onLine) return;
   sending = true;
   const answers = saved.queue.slice(0, 50);
   let more = false;
   try {
-    // Plain text avoids the preliminary request that Apps Script does not answer.
-    const response = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ device: saved.device, answers }), keepalive: true });
+    const response = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: saved.device, answers }), keepalive: true });
     const { ok } = (await response.json()) as { ok?: boolean };
     if (ok) {
       saved.queue = saved.queue.filter((a) => !answers.includes(a));

@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { PIVOT, uncode, unpack, type LangData, type PivotData } from '../src/core/pack.ts';
 import type { ReviewLang, ReviewWord } from '../src/review/types.ts';
+import { clean } from '../worker/index.ts';
 import { loadPacks } from './load-packs.ts';
 import { blockKey } from './tidy.ts';
 
@@ -56,6 +57,8 @@ export async function writeReviewLists(packs: string, out: string): Promise<void
       list.push({ fr: french[e]!, pos, tr, gloss: gloss.length > 180 ? `${gloss.slice(0, 180).replace(/\s+\S*$/, '')}…` : gloss });
     }
     writeFileSync(`${out}/${lang}.json`, JSON.stringify(list));
+    // Lets worker/index.ts recognize the words of the game without reading the whole list.
+    writeFileSync(`${out}/${lang}-ids.txt`, list.map((w) => [w.fr, w.pos, w.tr].map(clean).join('|')).join('\n'));
     writeFileSync(`${out}/${lang}-known.json`, JSON.stringify(known));
     langs.push({ lang, words: list.length });
   }
