@@ -230,7 +230,7 @@ export function App() {
                 <p className="font-semibold">
                   {t('app.title')} · {t('exam.version', { version: `${__VERSION__}-${index.build}` })}
                 </p>
-                <p>{t('about', { source: 'Wiktionnaire / Kaikki.org', date: index.sourceDate, licence: 'CC BY-SA 4.0' })}</p>
+                <p>{t('about', { source: 'Wiktionnaire, Wiktionary / Kaikki.org', date: index.sourceDate, licence: 'CC BY-SA 4.0' })}</p>
               </>
             )}
           </footer>

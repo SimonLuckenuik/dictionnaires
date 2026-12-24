@@ -71,7 +71,7 @@ Aucun compte, aucune publicité, aucun suivi. Les recherches restent sur l'appar
 
 ### Sources et licence
 
-Les données viennent du [Wiktionnaire](https://fr.wiktionary.org), extraites par [Kaikki.org](https://kaikki.org), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Les dictionnaires produits ici sont offerts sous la même licence.
+Les données viennent du [Wiktionnaire](https://fr.wiktionary.org), extraites par [Kaikki.org](https://kaikki.org), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Les dictionnaires produits ici sont offerts sous la même licence. Certains mots en dari viennent du [Wiktionary anglais](https://en.wiktionary.org), sous la même licence.
 
 Le code est offert sous la licence libre [GNU GPL 3.0 ou ultérieure](LICENSE). Les écoles peuvent utiliser, copier et modifier le dictionnaire gratuitement. Toute version modifiée qui est distribuée doit rester libre et en indiquer la source.
 
@@ -142,6 +142,6 @@ No accounts, no ads, no tracking. Searches stay on the device.
 
 ### Sources and licence
 
-Data comes from the [French Wiktionary](https://fr.wiktionary.org), extracted by [Kaikki.org](https://kaikki.org), under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence. The dictionaries produced here are available under the same licence.
+Data comes from the [French Wiktionary](https://fr.wiktionary.org), extracted by [Kaikki.org](https://kaikki.org), under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence. The dictionaries produced here are available under the same licence. Some Dari words come from the [English Wiktionary](https://en.wiktionary.org), under the same licence.
 
 The code is free software under the [GNU GPL 3.0 or later](LICENSE). Schools may use, copy and modify the dictionary at no cost. Any modified version that is distributed must stay free and name its source.

@@ -48,7 +48,10 @@ What we found for Dari in December 2026:
 | French Wiktionary, Persian | Used, without 80 or so Iranian-only words |
 | Hand-written list | Used: 471 entries written by AI from general knowledge, **not reviewed** |
 | [English-Dari Kindle dictionary](https://github.com/waseelak/english-dari-kindle-dictionary) (MIT) | Not used: 100 words, and also awaiting review by speakers |
-| [English Wiktionary, Persian](https://kaikki.org/dictionary/Persian/) (CC BY-SA) | Not used yet. Links to English, so meanings would need matching |
+| [English Wiktionary, Persian](https://kaikki.org/dictionary/Persian/) (CC BY-SA) | Used for the words it labels as Dari: 180 lines added to `prs.txt`, matched to French by AI, and 77 hand-written lines supported. Archaic, offensive and most colloquial words were left out |
+| [Wilson English-Dari Dictionary](https://www.webonary.org/dari/) (© SIL International) | Not used: no open licence found, so written permission is needed. The best source to ask for |
+| [shahabahreini English-Persian](https://github.com/shahabahreini/English-Persian-Dictionary) (MIT) | Not used: Iranian Persian, partly written by AI, and the terms of its original database are unknown |
+| [Semnan University English-Persian](https://github.com/semnan-university-ai/English-Persian-Word-Database) (Apache 2.0) | Not used: Iranian Persian, and the origin of its words is not stated |
 | Open Dari-French dictionary | None found |
 
 A word list from a school board or community organization, with written permission, would be the best addition.
