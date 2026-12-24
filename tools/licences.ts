@@ -11,7 +11,8 @@ Source: https://github.com/SimonLuckenuik/dictionnaires
 Code: GNU General Public License, version 3 or later. Text: https://www.gnu.org/licenses/gpl-3.0.html
 Dictionaries (data): Creative Commons Attribution-ShareAlike 4.0. Text: https://creativecommons.org/licenses/by-sa/4.0/
 The dictionaries come from the French Wiktionary (https://fr.wiktionary.org) and its contributors, extracted by
-Kaikki.org. They were filtered, reorganized and, for some languages, completed.
+Kaikki.org. They were filtered, reorganized and, for some languages, completed. Some Dari words come from the English
+Wiktionary (https://en.wiktionary.org) and its contributors, also extracted by Kaikki.org.
 
 LIBRARIES INCLUDED IN THE APP`,
   ];

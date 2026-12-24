@@ -41,7 +41,7 @@ IDs are permanent: never renumber or reuse them. New items take the next free nu
 - [x] **DICT-16** Keep as many words as possible: every French word in the source, except proper nouns without a translation. The single-file version has a reduced vocabulary.
 - [x] **DICT-15** The French-only exam edition includes common French words that have no translation in the source. (proposed)
 - [ ] **DICT-12** Support Dari.
-  - *Status:* available as an unreviewed trial: Persian data without the main Iranian-only words, plus 471 entries written by AI. Needs review by a Dari speaker, then inclusion in the exam edition.
+  - *Status:* available as an unreviewed trial: Persian data without the main Iranian-only words, plus 471 entries written by AI and 180 taken from the words that English Wiktionary labels as Dari. Needs review by a Dari speaker, then inclusion in the exam edition.
 - [ ] **DICT-19** Support the most common first languages of a Quebec school board: Mandarin Chinese, Portuguese, Russian, Persian, Romanian, Ukrainian and Vietnamese.
   - *Status:* available as unreviewed trials. Each needs a review by a speaker, then inclusion in the exam edition. Everyday words missing in Vietnamese, Persian, Ukrainian and Chinese were added in lists written by AI.
 - [ ] **DICT-20** Support Haitian Creole, Kabyle and Wolof.

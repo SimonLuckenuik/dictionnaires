@@ -16,6 +16,12 @@ test('Dari: uses Afghan words, right to left, and says that it is not reviewed',
   await find(page, 'école', 'école');
   await expect(page.locator('article li button bdi').first()).toHaveText('مکتب');
 
+  // Afghan names come before the Iranian ones, and hand-written words stay first.
+  await find(page, 'janvier', 'janvier');
+  await expect(page.locator('article li button bdi').first()).toHaveText('جنوری');
+  await find(page, 'téléphone', 'téléphone');
+  await expect(page.locator('article li button bdi').first()).toHaveText('تلفون');
+
   // Typed with the Arabic keyboard's letters, and with a spelling mistake.
   await search(page).fill('كتابجه');
   await options(page).filter({ hasText: 'کتابچه' }).first().click();

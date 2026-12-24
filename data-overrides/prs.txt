@@ -1,29 +1,216 @@
 # Dari (prs), added to the Persian data of the source.
-# Written by Claude (AI) from general knowledge on 2026-12-23. NOT YET REVIEWED by a Dari speaker.
+# Chosen by Claude (AI) on 2026-12-23 and 2026-12-24. NOT YET REVIEWED by a Dari speaker.
 # One line per word: French | part of speech | Dari, separated by "/", most usual first.
 # A single word goes with the main meaning; with "/" at the end, or several words, the meaning is "not specified".
 # "?" at the start: to be reviewed. "??": review first, the line has a word not found in English Wiktionary's Persian entries.
 # Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
-?école|noun|مکتب
+# A fourth part repeats the words that English Wiktionary labels as Dari with this meaning: these are the best supported.
+# If a French word is on two lines, the words of the lower line are shown first.
+
+# Words that English Wiktionary labels as Dari (https://en.wiktionary.org, CC BY-SA 4.0, extracted by Kaikki.org).
+# The link to the French word was made by AI.
+?janvier|noun|جنوری|جنوری
+?février|noun|فبروری|فبروری
+?mars|noun|مارچ|مارچ
+?avril|noun|اپریل|اپریل
+?mai|noun|می|می
+?juin|noun|جون|جون
+?juillet|noun|جولای|جولای
+?août|noun|آگست|آگست
+?septembre|noun|سپتمبر|سپتمبر
+?octobre|noun|اکتوبر|اکتوبر
+?novembre|noun|نومبر|نومبر
+?décembre|noun|دسمبر|دسمبر
+?voile|noun|چادر/|چادر
+?barrage|noun|بند|بند
+?fermé|adj|بند|بند
+?froid|adj|یخ|یخ
+?armoire|noun|الماری|الماری
+?placard|noun|الماری/|الماری
+?bière|noun|بیر|بیر
+?bracelet|noun|چوری|چوری
+?boulier|noun|چوت/|چوت
+?grêle|noun|ژاله|ژاله
+?cher|adj|قیمت/|قیمت
+?promenade|noun|چکر|چکر
+?pop-corn|noun|پله|پله
+?scorpion|noun|کژدم|کژدم
+?télescope|noun|دوربین/|دوربین
+?verrue|noun|میخک|میخک
+?constipation|noun|قبض|قبض
+?code|noun|کود/|کود
+?silencieux|adj|چپ|چپ
+?infirmière|noun|همشیره|همشیره
+?unité|noun|اتفاق/|اتفاق
+?poire|noun|ناک|ناک
+?ascenseur|noun|لفت|لفت
+?échelle|noun|زینه|زینه
+?escalier|noun|زینه|زینه
+?intéressant|adj|دلچسپ|دلچسپ
+?Japon|name|جاپان|جاپان
+?tournesol|noun|آفتاب‌پرست|آفتاب‌پرست
+?États-Unis|name|امریکا/|امریکا
+?mangue|noun|آم|آم
+?faculté|noun|فاکولته/|فاکولته
+?prêt|adj|تیار|تیار
+?petit déjeuner|noun|ناشتا|ناشتا
+?petit-déjeuner|noun|ناشتا|ناشتا
+?bombe|noun|بم|بم
+?plafond|noun|چت|چت
+?district|noun|ولسوالی|ولسوالی
+?acide|noun|تیزاب/|تیزاب
+?culture|noun|کولتور/|کولتور
+?sceau|noun|تاپه|تاپه
+?bourgeon|noun|پندک|پندک
+?pêche|noun|شفتالو/|شفتالو
+?cassé|adj|میده|میده
+?téléphone|noun|تیلفون|تیلفون
+?beau-frère|noun|هیور/|هیور
+?ventilateur|noun|پکه|پکه
+?éventail|noun|پکه دستی|پکه دستی
+?signification|noun|مطلب|مطلب
+?pichet|noun|جک|جک
+?ciment|noun|سمنت|سمنت
+?douzaine|noun|درجن|درجن
+?Suède|name|سویدن|سویدن
+?argent|noun|پیسه/|پیسه
+?Allemagne|name|جرمنی|جرمنی
+?allemand|adj|جرمنی|جرمنی
+?kaki|noun|املوک/|املوک
+?entier|adj|پوره/|پوره
+?fête|noun|محفل/|محفل
+?musée|noun|موزیم|موزیم
+?triste|adj|دق|دق
+?pistolet|noun|تفنگچه/|تفنگچه
+?plus tard|adv|پسان|پسان
+?araignée|noun|جولا|جولا
+?cuisinière|noun|دیگدان/|دیگدان
+?douche|noun|شاور|شاور
+?grandir|verb|کلان شدن|کلان شدن
+?pour cent|noun|فیصد|فیصد
+?mariage|noun|طوی|طوی
+?touriste|noun|سیاح|سیاح
+?filet|noun|جال/جالی|جال/جالی
+?Tadjikistan|name|تاجکستان|تاجکستان
+?champignon|noun|سماروغ|سماروغ
+?mignon|adj|قندول|قندول
+?charrette|noun|کراچی|کراچی
+?ordure|noun|کثافت|کثافت
+?déchet|noun|کثافت/|کثافت
+?place|noun|چوک/|چوک
+?Portugal|name|پرتگال|پرتگال
+?bambou|noun|بانس|بانس
+?hôtel|noun|هوتل|هوتل
+?voyou|noun|بدمعاش/|بدمعاش
+?crème glacée|noun|شیریخ/آیس کریم|شیریخ/آیس کریم
+?belle-mère|noun|خشو/|خشو
+?Corée|name|کوریا|کوریا
+?Corée du Sud|name|کوریا|کوریا
+?coréen|adj|کوریایی|کوریایی
+?caille|noun|بودنه|بودنه
+?Bangladesh|name|بنگله‌دیش|بنگله‌دیش
+?Malaisie|name|مالیزیا|مالیزیا
+?Indonésie|name|اندونیزیا|اندونیزیا
+?brun|adj|نسواری/|نسواری
+?marron|adj|نسواری|نسواری
+?Brésil|name|برازیل|برازیل
+?cirque|noun|سرکس|سرکس
+?Australie|name|آسترالیا|آسترالیا
+?sandwich|noun|سندویچ|سندویچ
+?tennis|noun|تینس|تینس
+?Croatie|name|کرواسیا|کرواسیا
+?technique|noun|تخنیک/|تخنیک
+?sandale|noun|چپلک|چپلک
+?Uruguay|name|یورگوای|یورگوای
+?Colombie|name|کولمبیا|کولمبیا
+?Mexique|name|مکسیکو|مکسیکو
+?Argentine|name|ارجنتاین|ارجنتاین
+?Éthiopie|name|ایتوپیا|ایتوپیا
+?Albanie|name|آلبانیا|آلبانیا
+?européen|adj|اروپائی|اروپائی
+?Belgique|name|بلجیم|بلجیم
+?Bosnie-Herzégovine|name|بوسنیا و هرزگوینا|بوسنیا و هرزگوینا
+?Bosnie|name|بوسنیا|بوسنیا
+?Somalie|name|سومالیا|سومالیا
+?Slovaquie|name|سلواکیا|سلواکیا
+?marché|noun|مارکیت|مارکیت
+?chocolat|noun|چاکلیت|چاکلیت
+?profond|adj|چقر|چقر
+?cafard|noun|مادر کیکان/|مادر کیکان
+?ouvrir|verb|واز کردن|واز کردن
+?fermer|verb|بند کردن|بند کردن
+?attacher|verb|بند کردن|بند کردن
+?turban|noun|لنگی|لنگی
+?attendre|verb|معطل کردن|معطل کردن
+?petit-fils|noun|نواسه|نواسه
+?petite-fille|noun|نواسه|نواسه
+?petit-enfant|noun|نواسه|نواسه
+?briser|verb|میده کردن|میده کردن
+?casser|verb|میده کردن|میده کردن
+?tresse|noun|چوتی|چوتی
+?queue de cheval|noun|چوتی/|چوتی
+?Internet|name|انترنیت|انترنیت
+?câble|noun|کیبل/|کیبل
+?cricket|noun|کرکت|کرکت
+?dollar|noun|دالر|دالر
+?biscuit|noun|کلچه|کلچه
+?bébé|noun|اشتک|اشتک
+?virgule|noun|کامه|کامه
+?tamis|noun|ایلک|ایلک
+?alcool|noun|الکحل/|الکحل
+?double|adj|دبل|دبل
+?épais|adj|دبل/|دبل
+?chutney|noun|چتنی|چتنی
+?revenir|verb|پس آمدن|پس آمدن
+?laid|adj|بدرنگ|بدرنگ
+?paquet|noun|پارسل|پارسل
+?colis|noun|پارسل|پارسل
+?théière|noun|چاینک|چاینک
+?bouilloire|noun|چای‌جوش|چای‌جوش
+?Pékin|name|بیجینگ|بیجینگ
+?Norvège|name|ناروی|ناروی
+?communisme|noun|کمونیزم|کمونیزم
+?lin|noun|زغیر|زغیر
+?plateau|noun|پتنوس/|پتنوس
+?microphone|noun|مایک|مایک
+?appareil photo|noun|کمره|کمره
+?caméra|noun|کمره|کمره
+?commandant|noun|قومندان/|قومندان
+?devoir|noun|کارخانگی/|کارخانگی
+?Roumanie|name|رومانیا|رومانیا
+?Libye|name|لیبیا|لیبیا
+?dictionnaire|noun|دکشنری|دکشنری
+?tapis|noun|گلم|گلم
+?cardamome|noun|هیل|هیل
+?statistique|noun|احصائیه/|احصائیه
+?chou-fleur|noun|گلپی|گلپی
+?Kiev|name|کییف|کییف
+?mèche|noun|پلته/|پلته
+?roupie|noun|کلدار|کلدار
+?deux cents|adj|دوصد|دوصد
+?égout|noun|بدرفت/|بدرفت
+
+# Everyday words, written by AI from general knowledge.
+?école|noun|مکتب|مکتب
 ??école primaire|noun|مکتب ابتدایی
-?lycée|noun|لیسه
-?université|noun|پوهنتون
+?lycée|noun|لیسه|لیسه
+?université|noun|پوهنتون|پوهنتون
 ??faculté|noun|پوهنځی/
 ??élève|noun|شاگرد/متعلم
 ??étudiant|noun|محصل
 ?professeur|noun|معلم/استاد
 ?enseignant|noun|معلم
-?classe|noun|صنف/
+?classe|noun|صنف/|صنف
 ??salle de classe|noun|صنف درسی
 ?leçon|noun|درس
-?devoir|noun|کار خانگی/وظیفه
+?devoir|noun|کار خانگی/وظیفه|کار خانگی
 ?examen|noun|امتحان
 ?question|noun|سوال/پرسش
 ?réponse|noun|جواب/پاسخ
 ?exercice|noun|تمرین/
 ?livre|noun|کتاب
 ?cahier|noun|کتابچه
-?crayon|noun|پنسل
+?crayon|noun|پنسل|پنسل
 ??stylo|noun|قلم/قلم خودکار
 ??gomme|noun|پنسل پاک
 ?règle|noun|خط‌کش/قاعده
@@ -43,19 +230,19 @@
 ??géographie|noun|جغرافیه
 ?mathématiques|noun|ریاضی
 ??science|noun|ساینس/علم
-?chimie|noun|کیمیا
+?chimie|noun|کیمیا|کیمیا
 ??physique|noun|فزیک
 ?biologie|noun|بیولوژی
 ?bibliothèque|noun|کتابخانه
-?ordinateur|noun|کمپیوتر
+?ordinateur|noun|کمپیوتر|کمپیوتر
 ??téléphone|noun|تلفون
 ?téléphone portable|noun|موبایل
 ?télévision|noun|تلویزیون
 ?radio|noun|رادیو
-?chaise|noun|چوکی
+?chaise|noun|چوکی|چوکی
 ?table|noun|میز
-?porte|noun|دروازه
-?fenêtre|noun|کلکین
+?porte|noun|دروازه|دروازه
+?fenêtre|noun|کلکین|کلکین
 ?mur|noun|دیوار
 ?toit|noun|بام
 ?chambre|noun|اتاق
@@ -63,30 +250,30 @@
 ?maison|noun|خانه
 ??lit|noun|چپرکت/بستر
 ?tapis|noun|قالین/فرش
-?couverture|noun|کمپل
+?couverture|noun|کمپل|کمپل
 ??oreiller|noun|بالشت
 ?lampe|noun|چراغ
 ?clé|noun|کلید
 ?miroir|noun|آیینه
 ?savon|noun|صابون
 ??serviette|noun|جان‌پاک/دستمال
-?toilettes|noun|تشناب
-?salle de bain|noun|حمام/تشناب
-?voiture|noun|موتر
-?automobile|noun|موتر
-?camion|noun|لاری
-?autobus|noun|بس/سرویس
-?bus|noun|بس/سرویس
+?toilettes|noun|تشناب|تشناب
+?salle de bain|noun|حمام/تشناب|تشناب
+?voiture|noun|موتر|موتر
+?automobile|noun|موتر|موتر
+?camion|noun|لاری|لاری
+?autobus|noun|بس/سرویس|بس/سرویس
+?bus|noun|بس/سرویس|بس/سرویس
 ??bicyclette|noun|بایسکل
 ??vélo|noun|بایسکل
 ??motocyclette|noun|موترسایکل
 ??moto|noun|موترسایکل
 ??train|noun|قطار/ریل
-?avion|noun|طیاره
-?aéroport|noun|میدان هوایی
+?avion|noun|طیاره|طیاره
+?aéroport|noun|میدان هوایی|میدان هوایی
 ?bateau|noun|کشتی
-?rue|noun|سرک/کوچه
-?route|noun|سرک/راه
+?rue|noun|سرک/کوچه|سرک
+?route|noun|سرک/راه|سرک
 ?pont|noun|پل
 ??conducteur|noun|دریور
 ??chauffeur|noun|دریور
@@ -101,25 +288,25 @@
 ?premier ministre|noun|صدراعظم
 ??président|noun|رئیس جمهور/رئیس
 ?gouvernement|noun|حکومت/دولت
-?police|noun|پولیس/
+?police|noun|پولیس/|پولیس
 ?policier|noun|پولیس
 ?tribunal|noun|محکمه
 ?juge|noun|قاضی
 ?avocat|noun|وکیل
 ?loi|noun|قانون
-?armée|noun|اردو
+?armée|noun|اردو|اردو
 ??soldat|noun|عسکر/سرباز
 ?guerre|noun|جنگ
 ?paix|noun|صلح
 ?frontière|noun|سرحد/مرز
 ?réfugié|noun|پناهنده/مهاجر
-?hôpital|noun|شفاخانه
-?médecin|noun|داکتر
-?docteur|noun|داکتر
+?hôpital|noun|شفاخانه|شفاخانه
+?médecin|noun|داکتر|داکتر
+?docteur|noun|داکتر|داکتر
 ??infirmière|noun|نرس
 ??infirmier|noun|نرس
-?dentiste|noun|داکتر دندان
-?pharmacie|noun|دواخانه
+?dentiste|noun|داکتر دندان|داکتر دندان
+?pharmacie|noun|دواخانه|دواخانه
 ?médicament|noun|دوا
 ?maladie|noun|مریضی/بیماری
 ?malade|adj|مریض/بیمار
@@ -152,16 +339,16 @@
 ??parent|noun|پدر یا مادر/
 ?frère|noun|برادر
 ?sœur|noun|خواهر
-?fils|noun|بچه/پسر
+?fils|noun|بچه/پسر|بچه
 ?fille|noun|دختر
-?garçon|noun|بچه/پسر
+?garçon|noun|بچه/پسر|بچه
 ?enfant|noun|طفل/کودک
 ?bébé|noun|طفل/نوزاد
 ?homme|noun|مرد
 ?femme|noun|زن
 ?mari|noun|شوهر
 ?épouse|noun|خانم/زن
-?oncle|noun|کاکا/ماما
+?oncle|noun|کاکا/ماما|کاکا/ماما
 ?tante|noun|عمه/خاله
 ??grand-père|noun|پدرکلان
 ??grand-mère|noun|مادرکلان
@@ -173,9 +360,9 @@
 ?nom|noun|نام/اسم
 ?prénom|noun|نام
 ??nom de famille|noun|تخلص
-?nourriture|noun|غذا/نان
-?repas|noun|غذا/نان
-?petit-déjeuner|noun|صبحانه/چای صبح
+?nourriture|noun|غذا/نان|نان
+?repas|noun|غذا/نان|نان
+?petit-déjeuner|noun|صبحانه/چای صبح|چای صبح
 ??déjeuner|noun|نان چاشت
 ??dîner|noun|نان شب
 ??souper|noun|نان شب
@@ -188,63 +375,63 @@
 ?lait|noun|شیر
 ?yaourt|noun|ماست
 ?fromage|noun|پنیر
-?beurre|noun|مسکه
+?beurre|noun|مسکه|مسکه
 ?huile|noun|روغن
 ?sel|noun|نمک
-?sucre|noun|بوره/شکر
+?sucre|noun|بوره/شکر|بوره
 ??poivre|noun|مرچ سیاه
-?piment|noun|مرچ
+?piment|noun|مرچ|مرچ
 ?eau|noun|آب
 ?thé|noun|چای
 ?café|noun|قهوه/
 ?soupe|noun|شوربا/سوپ
 ??salade|noun|سلاته
-?pomme de terre|noun|کچالو
+?pomme de terre|noun|کچالو|کچالو
 ??tomate|noun|بادنجان رومی
 ??aubergine|noun|بادنجان سیاه
-?concombre|noun|بادرنگ
-?carotte|noun|زردک
+?concombre|noun|بادرنگ|بادرنگ
+?carotte|noun|زردک|زردک
 ?oignon|noun|پیاز
 ?ail|noun|سیر
-?maïs|noun|جواری
+?maïs|noun|جواری|جواری
 ??légume|noun|سبزی/ترکاری
 ?fruit|noun|میوه
 ?pomme|noun|سیب
-?banane|noun|کیله
-?orange|noun|مالته
+?banane|noun|کیله|کیله
+?orange|noun|مالته|مالته
 ?raisin|noun|انگور
 ?grenade|noun|انار
 ?pastèque|noun|تربوز
 ?melon|noun|خربوزه
 ?abricot|noun|زردآلو
-?fraise|noun|توت زمینی
+?fraise|noun|توت زمینی|توت زمینی
 ?citron|noun|لیمو
 ?bonbon|noun|شیرینی
 ?gâteau|noun|کیک
-?glace|noun|یخ/شیریخ
+?glace|noun|یخ/شیریخ|شیریخ
 ?assiette|noun|بشقاب/
-?verre|noun|گیلاس/شیشه
+?verre|noun|گیلاس/شیشه|گیلاس
 ?tasse|noun|پیاله
 ?cuillère|noun|قاشق
-?fourchette|noun|پنجه
+?fourchette|noun|پنجه|پنجه
 ?couteau|noun|کارد
-?bouteille|noun|بوتل
-?vêtement|noun|لباس/کالا
+?bouteille|noun|بوتل|بوتل
+?vêtement|noun|لباس/کالا|کالا
 ?chemise|noun|پیراهن
-?pantalon|noun|پتلون
+?pantalon|noun|پتلون|پتلون
 ??robe|noun|پیراهن زنانه
 ??manteau|noun|بالاپوش
 ?veste|noun|کرتی
-?chaussure|noun|بوت
+?chaussure|noun|بوت|بوت
 ?botte|noun|موزه/بوت
 ?chaussette|noun|جوراب
 ?chapeau|noun|کلاه
 ?gant|noun|دستکش
-?sac|noun|بیگ/خریطه
+?sac|noun|بیگ/خریطه|خریطه
 ?poche|noun|جیب
 ?lunettes|noun|عینک
 ?montre|noun|ساعت
-?parapluie|noun|چتری
+?parapluie|noun|چتری|چتری
 ?argent|noun|پول/نقره
 ?prix|noun|قیمت/جایزه
 ?magasin|noun|دکان/مغازه
@@ -252,11 +439,11 @@
 ?marché|noun|بازار
 ?travail|noun|کار
 ?bureau|noun|دفتر
-?usine|noun|فابریکه
+?usine|noun|فابریکه|فابریکه
 ?ouvrier|noun|کارگر
 ?agriculteur|noun|دهقان
 ?paysan|noun|دهقان
-?ingénieur|noun|انجنیر
+?ingénieur|noun|انجنیر|انجنیر
 ?boulanger|noun|نانوا
 ??vacances|noun|رخصتی
 ??congé|noun|رخصتی/
@@ -266,8 +453,8 @@
 ?jeu|noun|بازی
 ?jouet|noun|بازیچه/
 ??ballon|noun|توپ/پوقانه
-?poupée|noun|گدی
-?cerf-volant|noun|گدی‌پران/کاغذپران
+?poupée|noun|گدی|گدی
+?cerf-volant|noun|گدی‌پران/کاغذپران|کاغذپران
 ?musique|noun|موسیقی
 ?chanson|noun|آهنگ
 ?image|noun|تصویر/عکس
@@ -278,7 +465,7 @@
 ??ticket|noun|تکت
 ?animal|noun|حیوان
 ?chien|noun|سگ
-?chat|noun|پشک
+?chat|noun|پشک|پشک
 ?cheval|noun|اسپ
 ?vache|noun|گاو
 ?mouton|noun|گوسفند
@@ -287,7 +474,7 @@
 ?coq|noun|خروس
 ?poule|noun|مرغ
 ?canard|noun|مرغابی
-?dinde|noun|فیل‌مرغ
+?dinde|noun|فیل‌مرغ|فیل‌مرغ
 ?oiseau|noun|پرنده
 ?souris|noun|موش
 ?lapin|noun|خرگوش
@@ -297,9 +484,9 @@
 ?loup|noun|گرگ
 ?ours|noun|خرس
 ?renard|noun|روباه
-?singe|noun|شادی
+?singe|noun|شادی|شادی
 ?serpent|noun|مار
-?grenouille|noun|بقه
+?grenouille|noun|بقه|بقه
 ??tortue|noun|سنگ‌پشت
 ?abeille|noun|زنبور عسل
 ?mouche|noun|مگس
@@ -312,7 +499,7 @@
 ?montagne|noun|کوه
 ?rivière|noun|دریا
 ?fleuve|noun|دریا
-?mer|noun|بحر
+?mer|noun|بحر|بحر
 ??océan|noun|اوقیانوس/بحر
 ??lac|noun|جهیل
 ?île|noun|جزیره
@@ -333,7 +520,7 @@
 ?jour|noun|روز
 ?nuit|noun|شب
 ?matin|noun|صبح
-?midi|noun|چاشت
+?midi|noun|چاشت|چاشت
 ?soir|noun|شام
 ?semaine|noun|هفته
 ?mois|noun|ماه
@@ -362,12 +549,12 @@
 ?beaucoup|adv|زیاد/بسیار
 ?peu|adv|کم
 ?bien|adv|خوب
-?grand|adj|کلان/بزرگ
-?petit|adj|خرد/کوچک
+?grand|adj|کلان/بزرگ|کلان
+?petit|adj|خرد/کوچک|خرد
 ?bon|adj|خوب
-?mauvais|adj|خراب/بد
-?beau|adj|زیبا/مقبول
-?joli|adj|مقبول
+?mauvais|adj|خراب/بد|خراب
+?beau|adj|زیبا/مقبول|مقبول
+?joli|adj|مقبول|مقبول
 ?nouveau|adj|نو/جدید
 ?vieux|adj|پیر/کهنه
 ?jeune|adj|جوان
@@ -382,7 +569,7 @@
 ?fort|adj|قوی
 ?faible|adj|ضعیف
 ?propre|adj|پاک/
-?sale|adj|چتل/کثیف
+?sale|adj|چتل/کثیف|چتل
 ?plein|adj|پر
 ?vide|adj|خالی
 ?riche|adj|ثروتمند/پولدار
@@ -397,10 +584,10 @@
 ?jaune|adj|زرد
 ?noir|adj|سیاه
 ?blanc|adj|سفید
-?brun|adj|نصواری/
+?brun|adj|نصواری/|نصواری
 ?gris|adj|خاکستری
 ?orange|adj|نارنجی
-?rose|adj|گلابی
+?rose|adj|گلابی|گلابی
 ?violet|adj|بنفش
 ?être|verb|بودن
 ?avoir|verb|داشتن/
@@ -411,7 +598,7 @@
 ?regarder|verb|دیدن/سیل کردن
 ?entendre|verb|شنیدن
 ?écouter|verb|گوش دادن/گوش کردن
-?parler|verb|گپ زدن/حرف زدن
+?parler|verb|گپ زدن/حرف زدن|گپ زدن
 ?dire|verb|گفتن
 ?demander|verb|پرسیدن/خواستن
 ?répondre|verb|جواب دادن/
@@ -437,7 +624,7 @@
 ?ouvrir|verb|باز کردن
 ??fermer|verb|بسته کردن
 ?commencer|verb|شروع کردن
-?finir|verb|خلاص کردن/تمام کردن
+?finir|verb|خلاص کردن/تمام کردن|خلاص کردن
 ??attendre|verb|انتظار کشیدن
 ?chercher|verb|پالیدن/جستجو کردن
 ?trouver|verb|یافتن/پیدا کردن
@@ -448,7 +635,7 @@
 ?manger|verb|خوردن
 ?boire|verb|نوشیدن
 ?cuisiner|verb|پختن/آشپزی کردن
-?dormir|verb|خوابیدن/خواب کردن
+?dormir|verb|خوابیدن/خواب کردن|خواب کردن
 ?se lever|verb|برخاستن
 ?asseoir|verb|نشاندن
 ?marcher|verb|راه رفتن/قدم زدن
@@ -457,7 +644,7 @@
 ?tomber|verb|افتادن
 ??nager|verb|آب‌بازی کردن/شنا کردن
 ?laver|verb|شستن
-?nettoyer|verb|پاک کردن
+?nettoyer|verb|پاک کردن|پاک کردن
 ?couper|verb|بریدن/قطع کردن
 ??casser|verb|شکستن/شکستاندن
 ?dessiner|verb|رسم کردن
