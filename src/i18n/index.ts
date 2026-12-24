@@ -8,7 +8,20 @@ export type Key = keyof typeof fr;
 const TEXTS: Record<string, Record<Key, string>> = { fr, en, es, ar };
 
 /** Name of each language in that language, so that its speakers recognize it. */
-const OWN_NAMES: Record<string, string> = { fr: 'Français', en: 'English', es: 'Español', ar: 'العربية', prs: 'دری' };
+const OWN_NAMES: Record<string, string> = {
+  fr: 'Français',
+  en: 'English',
+  es: 'Español',
+  ar: 'العربية',
+  prs: 'دری',
+  zh: '中文',
+  pt: 'Português',
+  ru: 'Русский',
+  fa: 'فارسی',
+  ro: 'Română',
+  uk: 'Українська',
+  vi: 'Tiếng Việt',
+};
 
 /** Interface languages and the locale given to React Aria. */
 export const UI_LANGS: Record<string, { locale: string }> = {

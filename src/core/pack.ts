@@ -49,6 +49,8 @@ export interface PivotData extends WordData {
 export interface LangData extends WordData {
   /** Triples: pivot entry (as a difference from the previous one), sense number + 1 or 0 if unknown, word. */
   links: number[];
+  /** For languages typed in several ways: other search keys of each word, separated by spaces. */
+  alt?: string;
 }
 
 export type Sense = [gloss: string, labels?: string[]];

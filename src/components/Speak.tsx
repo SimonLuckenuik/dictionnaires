@@ -5,7 +5,8 @@ import { useText } from '../i18n/index.ts';
 const synth = typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis;
 
 function findVoice(lang: string): SpeechSynthesisVoice | undefined {
-  const voices = synth?.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang)) ?? [];
+  const voices = synth?.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang) && !/^(zh.HK|yue)/i.test(v.lang)) ?? [];
+  // Voices for Hong Kong speak Cantonese, but the Chinese dictionary is Mandarin.
   // Local voices work offline and keep words on the device; Canadian French is preferred.
   return voices.filter((v) => v.localService).sort((a, b) => Number(/CA$/i.test(b.lang)) - Number(/CA$/i.test(a.lang)))[0];
 }

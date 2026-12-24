@@ -5,11 +5,12 @@ import { normalize } from '../src/core/normalize.ts';
 import { FORMAT, FORMS, partName, PIVOT, type PackIndex, type Sense } from '../src/core/pack.ts';
 import { BLOCKED_TAGS, CACHE, CORE_WORDS, EXTRACT, isLocal, LABELS, LANGS, OUT, SOURCE, UNREVIEWED, type Form, type Lemma } from './config.ts';
 import { encodePacks, saveCache, type SourceEntry } from './encode.ts';
+import { blockKey, tidy } from './tidy.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
 const LANG_CODES = Object.keys(LANGS);
 const blockedWords = json('data-overrides/blocked.json') as Record<string, string[]>;
-const blocked = Object.fromEntries([PIVOT, ...LANG_CODES].map((l) => [l, new Set((blockedWords[l] ?? []).map(normalize))]));
+const blocked = Object.fromEntries([PIVOT, ...LANG_CODES].map((l) => [l, new Set((blockedWords[l] ?? []).map((w) => blockKey(w, l)))]));
 const removed = new Set((json('data-overrides/remove-links.json') as string[][]).map((r) => r.join('\t')));
 const { date: sourceDate } = json(`${CACHE}/source.json`) as { date: string };
 
@@ -64,8 +65,9 @@ for await (const line of createInterface({ input: createReadStream(EXTRACT) })) 
     return labels.length ? [g, labels] : [g];
   });
   const raw: [string, number, string][] = [];
-  for (const [lang, word, heading, number] of r.t) {
-    if (blocked[lang]!.has(normalize(word)) || removed.has([r.w, lang, word].join('\t'))) { stats.blockedWords++; continue; }
+  for (const [lang, original, heading, number] of r.t) {
+    const word = tidy(original, lang);
+    if (blocked[lang]!.has(blockKey(word, lang)) || removed.has([r.w, lang, word].join('\t'))) { stats.blockedWords++; continue; }
     if (!normalize(word) || word.length > 80 || excluded[lang]?.has(normalize(word)) || (NON_LATIN.has(lang) && LATIN.test(word))) continue;
     let sense = -1;
     const n = Number(number);
@@ -116,10 +118,11 @@ function addWordLists() {
       if (!entry) { unmatched.push(`${word} (${pos})`); continue; }
       const known = new Set(entry.links.filter(([l, at]) => l === lang && at >= 0).map(([, , w]) => normalize(w)));
       // A single everyday word goes with the main meaning, the one most languages translate. Several
-      // words may belong to different meanings, so those are left as "not specified".
+      // words may belong to different meanings, so those are left as "not specified". So is "word/",
+      // for when the main meaning in the source is not the everyday one.
       const uses = entry.senses.map((_, i) => entry.links.filter(([, at]) => at === i).length);
       const sense = entry.senses.length === 1 ? 0 : list.includes('/') ? -1 : uses.indexOf(Math.max(...uses));
-      const extra = list.split('/').filter((w) => !known.has(normalize(w)));
+      const extra = list.split('/').filter((w) => w.trim() && !known.has(normalize(w)));
       entry.links.unshift(...extra.map((w): [string, number, string] => [lang, sense, w]));
       added += extra.length;
     }

@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { normalize } from '../src/core/normalize.ts';
 import { FORMAT, unpack, type Details, type LangData, type PivotData } from '../src/core/pack.ts';
 import { MAX_PACK_BYTES, OUT } from './config.ts';
 import { loadPacks } from './load-packs.ts';
 import { measureQuality } from './quality.ts';
+import { blockKey } from './tidy.ts';
 
 /** Fails the build when packs look wrong. After reviewing an intended drop, run with --accept. */
 const MIN_QUALITY = 0.85;
@@ -26,8 +26,8 @@ for (const dir of ['full', 'core', 'exam-bilingual', 'exam-french']) {
     const data = await unpack<PivotData | LangData>(file.data);
     const words = data.words.split('\n');
     if (data.ph.split('\n').length !== words.length) problems.push(`${name}: columns differ in length`);
-    const bad = new Set((blocked[file.lang] ?? []).map(normalize));
-    for (const w of words) if (bad.has(normalize(w))) problems.push(`${name}: blocked word "${w}"`);
+    const bad = new Set((blocked[file.lang] ?? []).map((w) => blockKey(w, file.lang)));
+    for (const w of words) if (bad.has(blockKey(w, file.lang))) problems.push(`${name}: blocked word "${w}"`);
     if ('links' in data) {
       let e = 0;
       for (let i = 0; i < data.links.length; i += 3) {

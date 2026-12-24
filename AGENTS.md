@@ -40,6 +40,7 @@ Keep this file current when the stack, structure or commands change.
 
 React, TypeScript, Vite, React Aria (accessible components), Tailwind CSS, Vitest, Playwright and axe.
 Search uses Talisman (French phonetics) and double-metaphone (English phonetics).
+The data build uses pinyin-pro and opencc-js for Chinese; they are not part of the app.
 
 **Look for a library before writing your own code.** Check that it is maintained, works offline, has a compatible licence and suits slow Chromebooks, and compare it on our tests when quality matters. Write it ourselves only when no library fits, and record why below.
 
@@ -47,7 +48,7 @@ Search uses Talisman (French phonetics) and double-metaphone (English phonetics)
 |---|---|
 | Word search (`core/search.ts`) | Measured 2026-12 on 66,000–80,000 words. MiniSearch had similar accuracy but took 3–6 s to build its index, against 0.4 s. Fuse.js did not finish the test in 55 s |
 | Edit distance (`core/distance.ts`) | Needs swapped letters and an early stop; no maintained package found with both |
-| Spanish and Arabic sound rules | No suitable package found |
+| Sound rules for the other languages | No suitable package found. Not searched for the languages added in 2026-12: a few rules were enough on our tests |
 | Service worker | Must fetch the new packs a user already has before switching versions, and let an open page keep the old ones. Browsers delay a switch while files are being served, so never make the page wait for one |
 
 Do not add Next.js, a state-management library or another UI kit without the user's agreement.
@@ -121,7 +122,8 @@ Change ranking only with evidence from the search-quality test set. Every report
 - **Main source:** French Wiktionary, extracted by [Kaikki](https://kaikki.org/frwiktionary/rawdata.html) (CC BY-SA). Packs derived from it need attribution and the same licence.
 - **Size in 2026-12:** 423,000 French, 139,000 English, 61,000 Spanish and 22,000 Arabic words. About 83% of translations are tied to a meaning; the rest are shown as "meaning not specified".
 - **To fill gaps:** [FreeDict](https://freedict.org). Licences vary; check each dictionary before using it.
-- **Hand-written words:** `data-overrides/<language>.txt` adds translations to the source. Today only Dari has one.
+- **Hand-written words:** `data-overrides/<language>.txt` adds translations to the source, for Dari, Vietnamese, Persian, Ukrainian and Chinese. After a build, check the meaning that single words were tied to; end the line with `/` when it is wrong.
+- **Source words are cleaned** in `tools/tidy.ts` (script, stress marks, letter variants). Chinese is shown in simplified characters.
 - **Languages in `UNREVIEWED`** (`tools/config.ts`) show a notice in the app and are left out of the exam editions. Remove a language from that list only when a fluent speaker has reviewed it.
 - **French is the pivot,** joined by meaning and not by spelling alone.
 - Do not commit raw source downloads; they are very large.
@@ -129,13 +131,13 @@ Change ranking only with evidence from the search-quality test set. Every report
 
 ## Pack format
 
-One pack per language, not per pair. All packs link to French meanings, so four languages need four packs instead of twelve, and any pair can be combined.
+One pack per language, not per pair. All packs link to French meanings, so twelve languages need twelve packs instead of 132, and any pair can be combined.
 
 | File | Contents | Loaded |
 |---|---|---|
 | `index.js` | List of packs, build ID, dates | First |
 | `fr.js` | French words and search data | At startup |
-| `en.js`, `es.js`, `ar.js` | Words linked to French meanings, and search data | When the language is chosen |
+| `en.js`, `es.js`, `ar.js`… | Words linked to French meanings, and search data | When the language is chosen |
 | `fr-forms.js` | Inflected forms | Right after startup |
 | `fr-0.js`, `fr-1.js`… | Definitions and pronunciation | When a word is opened; the PWA also downloads them in the background |
 

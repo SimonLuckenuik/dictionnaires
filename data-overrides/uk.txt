@@ -1,0 +1,95 @@
+# Ukrainian (uk), added to the data of the source: everyday words that were missing.
+# Written by Claude (AI) from general knowledge on 2026-12-24. NOT YET REVIEWED by a speaker.
+# One line per word: French | part of speech | Ukrainian, separated by "/", most usual first.
+# A single word goes with the main meaning; with "/" at the end, or several words, the meaning is "not specified".
+# "?" at the start: to be reviewed.
+# Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
+?faculté|noun|факультет/здатність
+?professeur|noun|учитель/вчитель/викладач/професор
+?leçon|noun|урок
+?exercice|noun|вправа/
+?tableau|noun|дошка/картина
+?téléphone portable|noun|мобільний телефон
+?toilettes|noun|туалет
+?salle de bain|noun|ванна кімната
+?vélo|noun|велосипед
+?route|noun|дорога
+?hôtel de ville|noun|ратуша/мерія
+?policier|noun|поліцейський
+?infirmière|noun|медсестра
+?pharmacie|noun|аптека
+?malade|adj|хворий
+?fièvre|noun|гарячка/висока температура
+?ventre|noun|живіт/
+?mari|noun|чоловік
+?grand-père|noun|дідусь/дід
+?cousin|noun|двоюрідний брат
+?invité|noun|гість
+?prénom|noun|ім'я
+?repas|noun|їжа/обід
+?petit-déjeuner|noun|сніданок
+?piment|noun|гострий перець/перець чилі
+?citron|noun|лимон
+?bonbon|noun|цукерка
+?botte|noun|чобіт
+?sac|noun|сумка/мішок
+?poche|noun|кишеня
+?ouvrier|noun|робітник
+?agriculteur|noun|фермер
+?cerf-volant|noun|повітряний змій
+?image|noun|зображення/картинка
+?photo|noun|фото/фотографія
+?dessin|noun|малюнок
+?poule|noun|курка
+?allumette|noun|сірник
+?mois|noun|місяць
+?là|adv|там/
+?beaucoup|adv|багато
+?grand|adj|великий/високий
+?petit|adj|маленький/малий
+?long|adj|довгий
+?court|adj|короткий
+?froid|adj|холодний
+?facile|adj|легкий
+?content|adj|задоволений/радий
+?jaune|adj|жовтий
+?orange|adj|помаранчевий/оранжевий
+?rose|adj|рожевий
+?aller|verb|йти/їхати
+?étudier|verb|вивчати/вчитися
+?ouvrir|verb|відкривати/відчиняти
+?nettoyer|verb|чистити/прибирати
+?naître|verb|народитися/народжуватися
+?école primaire|noun|початкова школа
+?devoir|noun|обов'язок/домашнє завдання
+?gomme|noun|гумка
+?oreiller|noun|подушка
+?motocyclette|noun|мотоцикл
+?moto|noun|мотоцикл
+?infirmier|noun|медбрат
+?médicament|noun|ліки
+?toux|noun|кашель
+?salade|noun|салат
+?fête|noun|свято/
+?ticket|noun|квиток
+?fatigué|adj|втомлений
+?fermer|verb|закривати/зачиняти
+?cuisiner|verb|готувати
+?laver|verb|мити/прати
+?classe|noun|клас/
+?phrase|noun|речення
+?savon|noun|мило
+?camion|noun|вантажівка
+?docteur|noun|лікар/доктор
+?yaourt|noun|йогурт
+?grenade|noun|гранат/граната
+?gâteau|noun|торт/тістечко
+?nuage|noun|хмара
+?printemps|noun|весна
+?été|noun|літо
+?ici|adv|тут
+?noir|adj|чорний
+?violet|adj|фіолетовий
+?apprendre|verb|вчити/вчитися
+?acheter|verb|купувати
+?casser|verb|ламати/розбивати

@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { normalize } from '../src/core/normalize.ts';
 import { BLOCK, PART, code, FORMAT, GENDERS, PIVOT, type Details, type LangData, type PackFile, type PivotData, type Sense } from '../src/core/pack.ts';
 import { phonetic } from '../src/core/phonetic.ts';
+import { otherSpellings } from './tidy.ts';
 
 export interface SourceEntry {
   word: string;
@@ -77,7 +78,14 @@ export function encodePacks(entries: SourceEntry[], langs: string[], meta: Pick<
         last = i;
       }
     });
-    const langData: LangData = { words: words.join('\n'), ph: words.map((w) => sound(w, lang)).join('\n'), links };
+    const alt = words.map((w) => otherSpellings(w, lang));
+    const langData: LangData = {
+      words: words.join('\n'),
+      // Chinese characters do not show their sound, but the first other spelling, pinyin, does.
+      ph: words.map((w, i) => sound(alt[i]![0] ?? w, lang)).join('\n'),
+      links,
+      ...(alt.some((a) => a.length) && { alt: alt.map((a) => a.join(' ')).join('\n') }),
+    };
     files.push({ ...base, lang, data: pack(langData) });
   }
   // Compared with the tab included, exactly as the lookup does.

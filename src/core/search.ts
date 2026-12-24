@@ -22,6 +22,9 @@ const COMMON = 20;
 /** Cost of matching by sound only. Higher for English, whose keys ignore vowels and so match more loosely. */
 const SOUND_COST: Record<string, number> = { en: 0.6 };
 
+/** Other spellings, such as pinyin, come after the words of the other language that are written that way. */
+const ALT_COST = 1;
+
 function allowedErrors(length: number): number {
   return length < 3 ? 0 : length < 5 ? 1 : length < 8 ? 2 : 3;
 }
@@ -41,15 +44,20 @@ export class WordIndex {
   private phLength: Uint8Array;
   private phMask: Int32Array;
   private findForms: (form: string) => number[];
+  private alt: string[] | undefined;
 
-  /** `findForms` gives the positions of the base words of a normalized inflected form. */
-  constructor(lang: string, words: string[], ph: string[], pop: ArrayLike<number>, findForms: (form: string) => number[] = () => []) {
+  /**
+   * `findForms` gives the positions of the base words of a normalized inflected form.
+   * `alt` holds other search keys of each word, separated by spaces.
+   */
+  constructor(lang: string, words: string[], ph: string[], pop: ArrayLike<number>, findForms: (form: string) => number[] = () => [], alt?: string[]) {
     const n = words.length;
     this.lang = lang;
     this.words = words;
     this.ph = ph;
     this.pop = pop;
     this.findForms = findForms;
+    this.alt = alt;
     this.norm = new Array<string>(n);
     this.bonus = new Float32Array(n);
     this.first = new Uint16Array(n);
@@ -72,7 +80,7 @@ export class WordIndex {
   search(query: string): Match[] {
     const q = normalize(query);
     if (!q) return [];
-    const raw = query.trim().toLowerCase();
+    const raw = query.trim().normalize('NFC').toLowerCase();
     const exact: Match[] = [];
     const prefix: Match[] = [];
     const seen = new Set<number>();
@@ -83,12 +91,27 @@ export class WordIndex {
       if (this.norm[i]!.length === q.length) exact.push(this.match(i, 'exact', this.words[i]!.toLowerCase() === raw ? 0 : 2));
       else prefix.push(this.match(i, 'prefix', 0.3 + Math.min(this.length[i]! - q.length, 12) * 0.06));
     }
+    this.searchAlt(q, seen, exact, prefix);
     const bases = this.findForms(q).filter((i) => this.norm[i] !== q);
     const forms = bases.map((i) => this.match(i, 'form', 0));
     const sure = [...bases, ...[...seen].filter((i) => this.norm[i] === q)];
     // A correctly typed common word needs no corrections; a rare one may well be a mistake.
     const common = sure.some((i) => this.pop[i]! >= COMMON);
     return [...exact, ...forms, ...prefix, ...this.close(q, seen, common)];
+  }
+
+  /** Adds words whose other spellings start with the query, typed with or without spaces and tone numbers. */
+  private searchAlt(query: string, seen: Set<number>, exact: Match[], prefix: Match[]): void {
+    const q = query.replace(/[ 1-5]/g, '').replace(/v/g, 'u');
+    if (!this.alt || !q) return;
+    for (let i = 0; i < this.alt.length; i++) {
+      if (seen.has(i) || !this.alt[i]!.includes(q)) continue;
+      const key = this.alt[i]!.split(' ').filter((k) => k.startsWith(q)).sort((a, b) => a.length - b.length)[0];
+      if (key === undefined) continue;
+      seen.add(i);
+      if (key === q) exact.push(this.match(i, 'exact', ALT_COST));
+      else prefix.push(this.match(i, 'prefix', ALT_COST + Math.min(key.length - q.length, 12) * 0.06));
+    }
   }
 
   private match(i: number, kind: MatchKind, cost: number): Match {

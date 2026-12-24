@@ -149,7 +149,7 @@ export class Dictionary {
     const pop = new Uint16Array(words.length);
     links.word.forEach((w, i) => (pop[w] = Math.max(pop[w]!, this.pop(links.entry[i]!))));
     this.links.set(file.lang, links);
-    this.indexes.set(file.lang, new WordIndex(file.lang, words, data.ph.split('\n'), pop));
+    this.indexes.set(file.lang, new WordIndex(file.lang, words, data.ph.split('\n'), pop, undefined, data.alt?.split('\n')));
   }
 
   has(lang: string): boolean {

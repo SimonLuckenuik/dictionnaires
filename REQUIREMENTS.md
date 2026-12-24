@@ -42,6 +42,10 @@ IDs are permanent: never renumber or reuse them. New items take the next free nu
 - [x] **DICT-15** The French-only exam edition includes common French words that have no translation in the source. (proposed)
 - [ ] **DICT-12** Support Dari.
   - *Status:* available as an unreviewed trial: Persian data without the main Iranian-only words, plus 471 entries written by AI. Needs review by a Dari speaker, then inclusion in the exam edition.
+- [ ] **DICT-19** Support the most common first languages of a Quebec school board: Mandarin Chinese, Portuguese, Russian, Persian, Romanian, Ukrainian and Vietnamese.
+  - *Status:* available as unreviewed trials. Each needs a review by a speaker, then inclusion in the exam edition. Everyday words missing in Vietnamese, Persian, Ukrainian and Chinese were added in lists written by AI.
+- [ ] **DICT-20** Support Haitian Creole, Kabyle and Wolof.
+  - *Status:* not started. The source covers only 14%, 11% and 5% of the 5,000 most translated words, and no dictionary with a suitable licence was found.
 - [x] **DICT-17** Languages not yet reviewed by a speaker show a notice, and are left out of the exam editions. (proposed)
 - [x] **DICT-18** Free licences: GPL 3.0 or later for the code, CC BY-SA 4.0 for the dictionaries. Licence texts are included in the ZIP downloads.
 - [x] **DICT-13** How to add a language is documented.
@@ -93,6 +97,8 @@ Goal: a child who misspells a word still finds it.
   - *Status:* 2026-12, full dictionary: French 95%, English 94%, Spanish 100%, Arabic 87%. Searching with French: English 92%, Arabic 80%; French with English 88%. The test words were made up, not collected from students.
 - [ ] **SRCH-11** Suggestions appear within 100 ms on a low-end school Chromebook. (proposed)
   - *Status:* not met. With the processor slowed 4×: 0.25–0.7 s per search, and about 12 s to open the full dictionary (2 s at normal speed).
+- [x] **SRCH-12** Chinese: search by pinyin, with or without tones (`xuexiao` → *学校*), and by traditional characters (`學校`). (proposed)
+- [x] **SRCH-13** Vietnamese: search without tone marks (`truong` → *trường*). (proposed)
 
 ## Word information (INFO)
 

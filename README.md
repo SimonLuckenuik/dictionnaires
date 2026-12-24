@@ -22,7 +22,7 @@ Un dictionnaire multilingue gratuit, conçu pour les élèves du primaire et du 
 
 ### Ce qu'il fait
 
-- **Langues :** français, anglais, espagnol et arabe. Le **dari** est offert à l'essai et n'a pas encore été vérifié.
+- **Langues :** français, anglais, espagnol et arabe. À l'essai, pas encore vérifiés : **chinois mandarin, dari, persan, portugais, roumain, russe, ukrainien et vietnamien**.
 - **Plus de 420 000 mots français**, avec des mots québécois comme *dépanneur*, *tuque* et *cégep*.
 - **Recherche tolérante :** `elehpant` trouve *éléphant*, `farmasi` trouve *pharmacie*, `chevaux` trouve *cheval*.
 - **Sens séparés :** *avocat* (le fruit) et *avocat* (le métier) ne sont pas mélangés.
@@ -65,7 +65,7 @@ Aucun compte, aucune publicité, aucun suivi. Les recherches restent sur l'appar
 ### Contribuer
 
 - **Signaler une erreur ou un mot inapproprié :** [ouvrir un signalement](https://github.com/SimonLuckenuik/dictionnaires/issues).
-- **Vous parlez dari?** La liste à vérifier est dans [data-overrides/prs.txt](data-overrides/prs.txt).
+- **Vous parlez une des langues à l'essai?** Des listes à vérifier existent pour le [dari](data-overrides/prs.txt), le [vietnamien](data-overrides/vi.txt), le [persan](data-overrides/fa.txt), l'[ukrainien](data-overrides/uk.txt) et le [chinois](data-overrides/zh.txt).
 - **Ajouter une langue :** [guide](docs/adding-a-language.md) (en anglais).
 - **Développement :** [AGENTS.md](AGENTS.md), [REQUIREMENTS.md](REQUIREMENTS.md) et [CHANGELOG.md](CHANGELOG.md) (en anglais).
 
@@ -93,7 +93,7 @@ A free multilingual dictionary designed for elementary and high school students 
 
 ### What it does
 
-- **Languages:** French, English, Spanish and Arabic. **Dari** is available as a trial and has not been reviewed yet.
+- **Languages:** French, English, Spanish and Arabic. As trials, not reviewed yet: **Dari, Mandarin Chinese, Persian, Portuguese, Romanian, Russian, Ukrainian and Vietnamese**.
 - **More than 420,000 French words**, including Quebec words such as *dépanneur*, *tuque* and *cégep*.
 - **Forgiving search:** `elehpant` finds *éléphant*, `farmasi` finds *pharmacie*, `chevaux` finds *cheval*.
 - **Separate meanings:** *avocat* (avocado) and *avocat* (lawyer) are not mixed up.
@@ -136,7 +136,7 @@ No accounts, no ads, no tracking. Searches stay on the device.
 ### Contributing
 
 - **Report a mistake or an unsuitable word:** [open an issue](https://github.com/SimonLuckenuik/dictionnaires/issues).
-- **Do you speak Dari?** The list to review is in [data-overrides/prs.txt](data-overrides/prs.txt).
+- **Do you speak one of the trial languages?** There are lists to review for [Dari](data-overrides/prs.txt), [Vietnamese](data-overrides/vi.txt), [Persian](data-overrides/fa.txt), [Ukrainian](data-overrides/uk.txt) and [Chinese](data-overrides/zh.txt).
 - **Add a language:** [guide](docs/adding-a-language.md).
 - **Development:** [AGENTS.md](AGENTS.md), [REQUIREMENTS.md](REQUIREMENTS.md) and [CHANGELOG.md](CHANGELOG.md).
 

@@ -1,0 +1,122 @@
+# Persian (fa), added to the data of the source: everyday words that were missing.
+# Written by Claude (AI) from general knowledge on 2026-12-24. NOT YET REVIEWED by a speaker.
+# One line per word: French | part of speech | Persian, separated by "/", most usual first.
+# A single word goes with the main meaning; with "/" at the end, or several words, the meaning is "not specified".
+# "?" at the start: to be reviewed. "??": review first, the line has a word not found in English Wiktionary's Persian entries.
+# Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
+??faculté|noun|دانشکده/توانایی
+?élève|noun|دانش‌آموز
+?enseignant|noun|معلم/آموزگار
+??salle de classe|noun|کلاس درس
+?leçon|noun|درس
+??tableau|noun|تابلو/تخته
+?téléphone portable|noun|تلفن همراه/موبایل
+?télévision|noun|تلویزیون
+?serviette|noun|حوله/دستمال
+?toilettes|noun|دستشویی/توالت
+?salle de bain|noun|حمام
+?vélo|noun|دوچرخه
+?route|noun|جاده/راه
+?conducteur|noun|راننده
+?maire|noun|شهردار
+?hôtel de ville|noun|شهرداری
+?policier|noun|پلیس
+?armée|noun|ارتش
+?fièvre|noun|تب
+?ventre|noun|شکم/
+?bébé|noun|نوزاد/بچه
+?épouse|noun|همسر/زن
+?grand-mère|noun|مادربزرگ
+?cousin|noun|پسرعمو/پسرخاله/پسردایی/پسرعمه
+?prénom|noun|نام/اسم
+?petit-déjeuner|noun|صبحانه
+?dîner|noun|شام/ناهار
+?souper|noun|شام
+?huile|noun|روغن
+?robe|noun|پیراهن/لباس
+?manteau|noun|پالتو
+?botte|noun|چکمه/پوتین
+?sac|noun|کیف/کیسه
+?poche|noun|جیب
+?lunettes|noun|عینک
+??bureau|noun|میز تحریر/دفتر/اداره
+??congé|noun|مرخصی/تعطیلی
+??jouet|noun|اسباب‌بازی/
+?dessin|noun|نقاشی/طراحی
+?dinde|noun|بوقلمون
+?lapin|noun|خرگوش
+?fleuve|noun|رود/رودخانه
+?là|adv|آنجا/
+?peu|adv|کم
+?grand|adj|بزرگ/بلند
+?bon|adj|خوب
+?mauvais|adj|بد/
+?joli|adj|زیبا/قشنگ
+?long|adj|دراز/طولانی/بلند
+?court|adj|کوتاه
+?chaud|adj|گرم
+?froid|adj|سرد
+?difficile|adj|سخت/دشوار
+?fort|adj|قوی
+?propre|adj|تمیز/پاک
+?sale|adj|کثیف
+?riche|adj|ثروتمند
+?pauvre|adj|فقیر/
+?heureux|adj|خوشحال/خوشبخت
+?orange|adj|نارنجی
+?compter|verb|شمردن
+??enseigner|verb|درس دادن/یاد دادن
+??payer|verb|پرداختن/پرداخت کردن
+??finir|verb|تمام کردن/به پایان رساندن
+?marcher|verb|راه رفتن
+?sauter|verb|پریدن
+?couper|verb|بریدن
+?naître|verb|به دنیا آمدن/متولد شدن
+?bonsoir|intj|شب بخیر/عصر بخیر
+?école primaire|noun|دبستان
+?lycée|noun|دبیرستان
+?devoir|noun|تکلیف/وظیفه
+?crayon|noun|مداد
+?gomme|noun|پاک‌کن
+?craie|noun|گچ
+?oreiller|noun|بالش
+?bus|noun|اتوبوس
+?motocyclette|noun|موتورسیکلت
+?moto|noun|موتورسیکلت
+?infirmier|noun|پرستار
+?médicament|noun|دارو
+?toux|noun|سرفه
+?genou|noun|زانو
+?dos|noun|پشت/کمر
+?voisin|noun|همسایه
+??nom de famille|noun|نام خانوادگی
+?salade|noun|سالاد
+?ail|noun|سیر
+?melon|noun|خربزه/طالبی
+?gant|noun|دستکش
+?paysan|noun|کشاورز/دهقان
+?vacances|noun|تعطیلات
+?fête|noun|جشن/عید
+?poupée|noun|عروسک
+?film|noun|فیلم
+?ticket|noun|بلیت
+?maintenant|adv|اکنون/الان
+?bien|adv|خوب
+?vide|adj|خالی
+?triste|adj|غمگین
+?fatigué|adj|خسته
+?regarder|verb|نگاه کردن
+?lire|verb|خواندن
+?pouvoir|verb|توانستن
+?prendre|verb|گرفتن/برداشتن
+?vendre|verb|فروختن
+?fermer|verb|بستن
+?commencer|verb|شروع کردن
+?chercher|verb|جستجو کردن/گشتن
+?jouer|verb|بازی کردن
+?cuisiner|verb|آشپزی کردن/پختن
+?se lever|verb|بلند شدن/برخاستن
+?laver|verb|شستن
+??dessiner|verb|نقاشی کردن/کشیدن
+??habiter|verb|زندگی کردن/ساکن بودن
+?non|adv|نه

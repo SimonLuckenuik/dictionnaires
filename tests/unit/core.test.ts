@@ -4,9 +4,10 @@ import { Dictionary, findLines } from '../../src/core/dictionary.ts';
 import { distance } from '../../src/core/distance.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { phonetic } from '../../src/core/phonetic.ts';
-import { searchAll } from '../../src/core/search.ts';
+import { searchAll, WordIndex } from '../../src/core/search.ts';
 import { languageName, translator } from '../../src/i18n/index.ts';
 import { encodePacks, type SourceEntry } from '../../tools/encode.ts';
+import { blockKey, otherSpellings, tidy } from '../../tools/tidy.ts';
 
 test('normalize ignores accents, ligatures, punctuation and Arabic marks', () => {
   expect(normalize('École')).toBe('ecole');
@@ -20,6 +21,41 @@ test('normalize ignores accents, ligatures, punctuation and Arabic marks', () =>
 
 test('normalize unifies Persian and Arabic letters, for Dari', () => {
   expect(normalize('کتابی')).toBe(normalize('كتابي'));
+});
+
+test('normalize ignores Vietnamese tones and stroke', () => {
+  expect(normalize('Đường')).toBe('duong');
+  expect(normalize('trường')).toBe('truong');
+});
+
+test('tidy cleans the source words of the languages added later', () => {
+  expect(tidy('шко\u0301ла', 'ru')).toBe('школа');
+  expect(tidy('йод', 'ru')).toBe('йод');
+  expect(tidy('полiцiя', 'uk')).toBe('поліція');
+  expect(tidy('şcoală', 'ro')).toBe('școală');
+  expect(tidy('كيلو', 'fa')).toBe('کیلو');
+  expect(tidy('學校', 'zh')).toBe('学校');
+  expect(tidy('窗帘 (Chuānglián)', 'zh')).toBe('窗帘');
+  expect(tidy('烤房 kao3 fang2', 'zh')).toBe('');
+  expect(tidy('mорозиво', 'uk')).toBe('морозиво');
+  expect(tidy('sair (2)', 'pt')).toBe('sair');
+  expect(tidy('potsilunok', 'uk')).toBe('');
+  expect(tidy('كيلو', 'ar')).toBe('كيلو');
+});
+
+test('Chinese words can be typed in pinyin and in traditional characters', () => {
+  expect(otherSpellings('学校', 'zh')).toEqual(['xuexiao', '學校']);
+  expect(otherSpellings('女人', 'zh')).toEqual(['nuren']);
+  expect(otherSpellings('escola', 'pt')).toEqual([]);
+  const index = new WordIndex('zh', ['女人', '学校'], ['nuren', 'xuexiao'], [50, 50], undefined, ['nuren', 'xuexiao 學校']);
+  for (const typed of ['xue2 xiao4', 'xuéxiào', '學校']) expect(searchAll([index], typed)[0]).toMatchObject({ word: '学校', kind: 'exact' });
+  expect(searchAll([index], 'nv')[0]).toMatchObject({ word: '女人', kind: 'prefix' });
+  expect(searchAll([index], 'xueshao')[0]?.word).not.toBe('女人');
+});
+
+test('blocking a Vietnamese word leaves the words that differ only by tone', () => {
+  expect(blockKey('Đĩ', 'vi')).toBe(blockKey('đĩ', 'vi'));
+  expect(blockKey('đĩ', 'vi')).not.toBe(blockKey('đi', 'vi'));
 });
 
 test('distance counts a swap as one error and stops at the limit', () => {

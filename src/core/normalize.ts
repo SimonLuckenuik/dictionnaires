@@ -14,6 +14,9 @@ export function normalize(text: string): string {
     .replace(/ß/g, 'ss')
     .normalize('NFKD')
     .replace(MARKS, '')
+    // Letters without a decomposition: Vietnamese d with stroke, Ukrainian g.
+    .replace(/đ/g, 'd')
+    .replace(/ґ/g, 'г')
     .replace(/[\u0640\u200e\u200f]/g, '')
     .replace(/\u0671/g, '\u0627')
     .replace(/\u0629/g, '\u0647')

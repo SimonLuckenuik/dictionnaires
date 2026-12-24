@@ -26,9 +26,10 @@ As a guide, about 5,000 common words are needed to be useful. With less, look fo
 2. `src/i18n/*.json`: add its name, `"lang.prs"`, in **every** interface language.
 3. `src/i18n/index.ts`: add its own name to `OWN_NAMES`, and add it to `RTL` if it is written right to left.
 4. `src/core/normalize.ts`: unify letters that people type in different ways. Persian and Arabic *yeh* and *kaf* are already unified.
-5. `src/core/phonetic.ts`: optional. Look for a library first; otherwise add a few rules for letters that sound the same. Without this, typo tolerance still works.
-6. `data-overrides/blocked.json`: add blocked words, written by someone who speaks the language.
-7. `tests/quality/*.json`: add at least 15 realistic misspellings.
+5. `tools/tidy.ts`: add the script of the language, and clean what is untidy in the source. If words can be typed in another script, as with pinyin, add it to `otherSpellings`.
+6. `src/core/phonetic.ts`: optional. Look for a library first; otherwise add a few rules for letters that sound the same. Without this, typo tolerance still works.
+7. `data-overrides/blocked.json`: add blocked words, written by someone who speaks the language.
+8. `tests/quality/*.json`: add at least 15 realistic misspellings.
 
    Add the language to `UNREVIEWED` as well, until step 5 is done.
 
@@ -36,7 +37,7 @@ As a guide, about 5,000 common words are needed to be useful. With less, look fo
 
 If coverage is too low:
 
-- **Write words by hand** in `data-overrides/<language>.txt`, one per line: `French|part of speech|word/word`. The build lists the lines it cannot match.
+- **Write words by hand** in `data-overrides/<language>.txt`, one per line: `French|part of speech|word/word`. A single word goes with the main meaning in the source. If that is not the everyday one, end the line with `/`: the meaning is then "not specified". The build lists the lines it cannot match.
 - **Leave out unsuitable words** from the source, as `data-overrides/prs-iranian.json` does for words used in Iran but not in Afghanistan.
 - **Add a source** as a new step in `tools/`: check its licence, convert it to the extract format and link it to French meanings.
 
@@ -51,6 +52,26 @@ What we found for Dari in December 2026:
 | Open Dari-French dictionary | None found |
 
 A word list from a school board or community organization, with written permission, would be the best addition.
+
+## Coverage in December 2026
+
+Measured on the 5,000 French words translated into the most languages.
+
+| Language | French entries | Coverage | Status |
+|---|---|---|---|
+| Portuguese | 28,190 | 98% | Trial |
+| Russian | 26,576 | 95% | Trial |
+| Romanian | 12,212 | 85% | Trial |
+| Ukrainian | 11,997 | 74% | Trial |
+| Chinese (Mandarin) | 11,957 | 74% | Trial |
+| Persian | 5,431 | 52% | Trial |
+| Vietnamese | 4,983 | 48% | Trial |
+| Haitian Creole | 1,073 | 14% | Not enough data |
+| Kabyle | 879 | 11% | Not enough data |
+| Wolof | 348 | 5% | Not enough data |
+
+Everyday words missing from the source were added by hand for Vietnamese (181 entries), Persian (116), Ukrainian (89) and Chinese (65).
+These lists, the blocked words and the test misspellings were written by AI and need the same review as the source words.
 
 ## 4. Build and check
 

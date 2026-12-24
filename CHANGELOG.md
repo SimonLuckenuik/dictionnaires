@@ -7,6 +7,12 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Added
+
+- Seven more languages, as trial versions that no speaker has reviewed yet: Mandarin Chinese, Portuguese, Russian, Persian, Romanian, Ukrainian and Vietnamese. They are not in the exam editions (DICT-19)
+- Everyday school words that were missing in Vietnamese, Persian, Ukrainian and Chinese, written by AI and not reviewed yet
+- Chinese words can be found by pinyin and by traditional characters (SRCH-12), and Vietnamese words without tone marks (SRCH-13)
+
 ## [0.4.2] - 2026-12-23
 
 ### Fixed

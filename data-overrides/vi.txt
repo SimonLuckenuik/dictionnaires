@@ -1,0 +1,187 @@
+# Vietnamese (vi), added to the data of the source: everyday words that were missing.
+# Written by Claude (AI) from general knowledge on 2026-12-24. NOT YET REVIEWED by a speaker.
+# One line per word: French | part of speech | Vietnamese, separated by "/", most usual first.
+# A single word goes with the main meaning; with "/" at the end, or several words, the meaning is "not specified".
+# "?" at the start: to be reviewed.
+# Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
+?faculté|noun|khoa/khả năng
+?élève|noun|học sinh
+?professeur|noun|giáo viên/giáo sư
+?enseignant|noun|giáo viên
+?salle de classe|noun|phòng học/lớp học
+?leçon|noun|bài học
+?examen|noun|kỳ thi/bài kiểm tra
+?exercice|noun|bài tập/
+?cahier|noun|vở/quyển vở
+?stylo|noun|bút/bút bi
+?page|noun|trang
+?tableau|noun|bảng/bức tranh
+?lettre|noun|chữ cái/thư/bức thư
+?téléphone|noun|điện thoại
+?téléphone portable|noun|điện thoại di động
+?télévision|noun|truyền hình/ti vi
+?chambre|noun|phòng/phòng ngủ
+?lit|noun|giường
+?couverture|noun|chăn/mền
+?miroir|noun|gương
+?serviette|noun|khăn/khăn tắm/khăn ăn
+?toilettes|noun|nhà vệ sinh
+?salle de bain|noun|phòng tắm
+?automobile|noun|ô tô/xe hơi
+?vélo|noun|xe đạp
+?route|noun|đường/con đường
+?conducteur|noun|người lái xe/tài xế
+?chauffeur|noun|tài xế
+?village|noun|làng
+?maire|noun|thị trưởng
+?mairie|noun|tòa thị chính
+?hôtel de ville|noun|tòa thị chính
+?président|noun|tổng thống/chủ tịch
+?gouvernement|noun|chính phủ/
+?policier|noun|cảnh sát
+?tribunal|noun|tòa án
+?juge|noun|thẩm phán
+?armée|noun|quân đội
+?guerre|noun|chiến tranh
+?infirmière|noun|y tá
+?pharmacie|noun|nhà thuốc/hiệu thuốc
+?malade|adj|ốm/bệnh
+?fièvre|noun|sốt
+?douleur|noun|cơn đau/sự đau đớn
+?sang|noun|máu
+?nez|noun|mũi
+?bouche|noun|miệng
+?bras|noun|cánh tay
+?jambe|noun|chân
+?pied|noun|bàn chân
+?ventre|noun|bụng/
+?père|noun|cha/bố/ba
+?frère|noun|anh trai/em trai
+?sœur|noun|chị gái/em gái
+?fils|noun|con trai
+?bébé|noun|em bé
+?mari|noun|chồng
+?épouse|noun|vợ
+?oncle|noun|chú/bác/cậu
+?grand-père|noun|ông/ông nội/ông ngoại
+?grand-mère|noun|bà/bà nội/bà ngoại
+?cousin|noun|anh họ/em họ
+?invité|noun|khách
+?prénom|noun|tên
+?repas|noun|bữa ăn/
+?petit-déjeuner|noun|bữa sáng
+?dîner|noun|bữa tối/bữa trưa
+?souper|noun|bữa tối
+?poulet|noun|gà/thịt gà
+?huile|noun|dầu
+?piment|noun|ớt
+?thé|noun|trà
+?soupe|noun|canh/súp
+?légume|noun|rau
+?fruit|noun|trái cây/quả
+?raisin|noun|nho
+?abricot|noun|mơ/quả mơ
+?fraise|noun|dâu tây
+?citron|noun|chanh
+?bonbon|noun|kẹo
+?assiette|noun|đĩa/
+?vêtement|noun|quần áo
+?chemise|noun|áo sơ mi
+?pantalon|noun|quần
+?robe|noun|váy/đầm
+?manteau|noun|áo khoác
+?veste|noun|áo khoác/áo vét
+?botte|noun|ủng/giày ống
+?sac|noun|túi/cặp
+?poche|noun|túi áo/túi quần
+?lunettes|noun|kính/mắt kính
+?montre|noun|đồng hồ đeo tay
+?prix|noun|giá/giải thưởng
+?magasin|noun|cửa hàng
+?boutique|noun|cửa hàng
+?travail|noun|công việc/việc làm
+?bureau|noun|bàn làm việc/văn phòng
+?ouvrier|noun|công nhân
+?agriculteur|noun|nông dân
+?boulanger|noun|thợ làm bánh mì
+?congé|noun|ngày nghỉ/kỳ nghỉ
+?anniversaire|noun|sinh nhật/ngày kỷ niệm
+?jouet|noun|đồ chơi/
+?ballon|noun|bóng/quả bóng
+?cerf-volant|noun|diều
+?image|noun|hình ảnh/hình
+?photo|noun|ảnh/bức ảnh
+?dessin|noun|bức vẽ/hình vẽ
+?animal|noun|động vật/con vật
+?vache|noun|bò/bò cái
+?poule|noun|gà mái
+?dinde|noun|gà tây
+?lapin|noun|thỏ
+?loup|noun|chó sói
+?renard|noun|cáo
+?fleuve|noun|sông
+?pierre|noun|đá
+?pluie|noun|mưa
+?allumette|noun|diêm
+?jour|noun|ngày
+?matin|noun|buổi sáng
+?soir|noun|buổi tối
+?mois|noun|tháng
+?hier|adv|hôm qua
+?là|adv|đó/kia
+?beaucoup|adv|nhiều
+?peu|adv|ít
+?grand|adj|to/lớn/cao
+?petit|adj|nhỏ/bé
+?bon|adj|tốt/ngon
+?mauvais|adj|xấu/tệ
+?joli|adj|đẹp/xinh
+?nouveau|adj|mới
+?vieux|adj|già/cũ
+?long|adj|dài
+?court|adj|ngắn
+?chaud|adj|nóng
+?froid|adj|lạnh
+?facile|adj|dễ
+?difficile|adj|khó
+?rapide|adj|nhanh
+?lent|adj|chậm
+?fort|adj|mạnh/khỏe
+?faible|adj|yếu
+?propre|adj|sạch/sạch sẽ
+?sale|adj|bẩn
+?plein|adj|đầy
+?riche|adj|giàu
+?pauvre|adj|nghèo/
+?content|adj|vui/hài lòng
+?heureux|adj|hạnh phúc
+?jaune|adj|vàng
+?orange|adj|cam/màu cam
+?rose|adj|hồng/màu hồng
+?faire|verb|làm
+?aller|verb|đi
+?parler|verb|nói
+?compter|verb|đếm
+?enseigner|verb|dạy
+?étudier|verb|học
+?comprendre|verb|hiểu
+?connaître|verb|biết/quen
+?penser|verb|nghĩ/suy nghĩ
+?oublier|verb|quên
+?donner|verb|cho/đưa
+?payer|verb|trả tiền
+?ouvrir|verb|mở
+?finir|verb|kết thúc/hoàn thành
+?trouver|verb|tìm thấy
+?perdre|verb|mất/thua
+?aider|verb|giúp/giúp đỡ
+?asseoir|verb|ngồi/
+?marcher|verb|đi bộ
+?courir|verb|chạy
+?sauter|verb|nhảy
+?tomber|verb|ngã/rơi
+?nettoyer|verb|lau/dọn dẹp
+?couper|verb|cắt
+?naître|verb|sinh ra
+?mourir|verb|chết
+?bonsoir|intj|chào buổi tối

@@ -1,0 +1,71 @@
+# Chinese (zh), added to the data of the source: everyday words that were missing.
+# Written by Claude (AI) from general knowledge on 2026-12-24. NOT YET REVIEWED by a speaker.
+# One line per word: French | part of speech | Chinese, separated by "/", most usual first.
+# A single word goes with the main meaning; with "/" at the end, or several words, the meaning is "not specified".
+# "?" at the start: to be reviewed.
+# Remove the marks once a speaker has confirmed the line. Lines are used with or without them.
+?faculté|noun|学院/能力
+?stylo|noun|笔/钢笔
+?téléphone portable|noun|手机
+?salle de bain|noun|浴室
+?conducteur|noun|司机/驾驶员
+?chauffeur|noun|司机
+?hôtel de ville|noun|市政厅
+?pharmacie|noun|药店/药房
+?malade|adj|生病/有病
+?fièvre|noun|发烧
+?douleur|noun|疼痛
+?cousin|noun|表哥/表弟/堂哥/堂弟
+?repas|noun|餐/饭
+?petit-déjeuner|noun|早餐/早饭
+?souper|noun|晚餐/晚饭
+?huile|noun|油
+?bonbon|noun|糖果
+?manteau|noun|大衣
+?veste|noun|外套/夹克
+?poche|noun|口袋
+?montre|noun|手表
+?boutique|noun|商店
+?congé|noun|假期/休假
+?image|noun|图片/图像
+?photo|noun|照片
+?dinde|noun|火鸡
+?fleuve|noun|河/江
+?là|adv|那里/那儿
+?peu|adv|少/不多
+?mauvais|adj|坏/不好
+?vieux|adj|老/旧
+?court|adj|短
+?faible|adj|弱
+?propre|adj|干净/清洁
+?riche|adj|富有/有钱
+?pauvre|adj|贫穷/可怜
+?heureux|adj|幸福/快乐
+?compter|verb|数/计算
+?donner|verb|给
+?finir|verb|完成/结束
+?perdre|verb|丢失/输
+?aider|verb|帮助
+?asseoir|verb|坐/坐下
+?marcher|verb|走路/走
+?couper|verb|切/剪
+?infirmier|noun|护士
+?toux|noun|咳嗽
+?salade|noun|沙拉/生菜
+?melon|noun|甜瓜
+?poupée|noun|娃娃/洋娃娃
+?bien|adv|好
+?pouvoir|verb|能/可以
+?prendre|verb|拿/取
+?commencer|verb|开始
+?dessiner|verb|画/画画
+?docteur|noun|医生/博士
+?casser|verb|打破/弄坏
+?province|noun|省
+?parent|noun|父母/家长
+?ingénieur|noun|工程师
+?chèvre|noun|山羊
+?jamais|adv|从不/从来没有
+?venir|verb|来/
+?demander|verb|问/要求
+?vivre|verb|生活/活着
