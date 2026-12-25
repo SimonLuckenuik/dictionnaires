@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-25
+
 ### Added
 
 - The validation game now collects the answers. Words that other people have started come first, so that they are settled sooner (VAL-6, VAL-9)
