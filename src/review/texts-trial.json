@@ -45,7 +45,8 @@
     "thanks": "تشکر! «{word}» ثبت شد. یکی دیگر؟",
     "dictionary": "باز کردن قاموس",
     "foryou": "برای تو",
-    "others": "زبان‌های دیگر"
+    "others": "زبان‌های دیگر",
+    "mine": "موزاییک‌های مکمل‌شدهٔ تو"
   },
   "zh": {
     "title": "单词马赛克",
@@ -93,7 +94,8 @@
     "thanks": "谢谢！“{word}”已记录。再来一个？",
     "dictionary": "打开词典",
     "foryou": "为你推荐",
-    "others": "其他语言"
+    "others": "其他语言",
+    "mine": "你完成的马赛克"
   },
   "pt": {
     "title": "O mosaico das palavras",
@@ -141,7 +143,8 @@
     "thanks": "Obrigado! «{word}» ficou registada. Outra?",
     "dictionary": "Abrir o dicionário",
     "foryou": "Para ti",
-    "others": "Outros idiomas"
+    "others": "Outros idiomas",
+    "mine": "Os teus mosaicos terminados"
   },
   "ru": {
     "title": "Мозаика слов",
@@ -189,7 +192,8 @@
     "thanks": "Спасибо! Слово «{word}» записано. Ещё одно?",
     "dictionary": "Открыть словарь",
     "foryou": "Для тебя",
-    "others": "Другие языки"
+    "others": "Другие языки",
+    "mine": "Твои готовые мозаики"
   },
   "fa": {
     "title": "موزاییک کلمه‌ها",
@@ -237,7 +241,8 @@
     "thanks": "ممنون! «{word}» ثبت شد. یکی دیگر؟",
     "dictionary": "باز کردن واژه‌نامه",
     "foryou": "برای تو",
-    "others": "زبان‌های دیگر"
+    "others": "زبان‌های دیگر",
+    "mine": "موزاییک‌های کامل‌شدهٔ تو"
   },
   "ro": {
     "title": "Mozaicul cuvintelor",
@@ -285,7 +290,8 @@
     "thanks": "Mulțumim! „{word}” a fost notat. Încă unul?",
     "dictionary": "Deschide dicționarul",
     "foryou": "Pentru tine",
-    "others": "Alte limbi"
+    "others": "Alte limbi",
+    "mine": "Mozaicurile tale terminate"
   },
   "uk": {
     "title": "Мозаїка слів",
@@ -333,7 +339,8 @@
     "thanks": "Дякуємо! Слово «{word}» записано. Ще одне?",
     "dictionary": "Відкрити словник",
     "foryou": "Для тебе",
-    "others": "Інші мови"
+    "others": "Інші мови",
+    "mine": "Твої завершені мозаїки"
   },
   "vi": {
     "title": "Bức tranh ghép từ",
@@ -381,6 +388,7 @@
     "thanks": "Cảm ơn bạn! Đã ghi lại “{word}”. Thêm từ khác?",
     "dictionary": "Mở từ điển",
     "foryou": "Dành cho bạn",
-    "others": "Các ngôn ngữ khác"
+    "others": "Các ngôn ngữ khác",
+    "mine": "Các bức tranh bạn đã ghép xong"
   }
 }

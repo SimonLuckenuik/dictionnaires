@@ -135,6 +135,7 @@ export function Failure({ say, retry }: { say: Say; retry: () => void }) {
 function Home({ langs, mine, say, nameOf, number }: { langs: ReviewLang[]; mine: ReviewLang[]; say: Say; nameOf: (l: string) => string; number: (n: number) => string }) {
   const [progress, setProgress] = useState<Record<string, Progress>>({});
   useEffect(() => void totals('statistiques').then((csv) => setProgress(readProgress(csv))), []);
+  const finished = langs.map(({ lang }) => ({ lang, level: Math.floor(tilesIn(lang) / TILES) })).filter((l) => l.level > 0);
   const card = ({ lang, words }: ReviewLang, big: boolean) => {
     const tiles = tilesIn(lang);
     const level = Math.floor(tiles / TILES);
@@ -149,13 +150,6 @@ function Home({ langs, mine, say, nameOf, number }: { langs: ReviewLang[]; mine:
           </span>
           {!!progress[lang]?.seen && <Together progress={progress[lang]} words={words} text={say('together', { seen: number(progress[lang].seen), ok: number(progress[lang].approved) })} />}
         </a>
-        {level > 0 && (
-          <div className="mt-2 flex flex-wrap gap-2 px-2">
-            {Array.from({ length: Math.min(level, 8) }, (_, i) => level - 1 - i).map((l) => (
-              <Mosaic key={l} lang={lang} level={l} count={TILES} className="size-10" label={say('mosaicNumber', { n: l + 1 })} />
-            ))}
-          </div>
-        )}
       </li>
     );
   };
@@ -176,6 +170,22 @@ function Home({ langs, mine, say, nameOf, number }: { langs: ReviewLang[]; mine:
       )}
       <h2 className="mb-3 text-xl font-bold">{say(mine.length ? 'others' : 'choose')}</h2>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-3">{langs.filter((l) => !mine.includes(l)).map((l) => card(l, false))}</ul>
+      {finished.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-2 font-bold">{say('mine')}</h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {finished.map(({ lang, level }) => (
+              <li key={lang} className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+                <Word lang={lang}>{ownName(lang)}</Word>
+                {Array.from({ length: Math.min(level, 6) }, (_, i) => level - 1 - i).map((l) => (
+                  <Mosaic key={l} lang={lang} level={l} count={TILES} className="size-8" label={say('mosaicNumber', { n: l + 1 })} />
+                ))}
+                {level > 6 && <bdi>+{number(level - 6)}</bdi>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="mt-8 max-w-3xl text-sm text-muted">{say('privacy')}</p>
       <p className="mt-2"><a className="inline-flex min-h-11 items-center underline" href="../">{say('dictionary')}</a></p>
     </>

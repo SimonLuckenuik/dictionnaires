@@ -211,6 +211,7 @@ test('the languages played or used in the dictionary come first', async ({ page 
   const first = () => page.locator('main ul').first().locator('a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
   await open(page);
   await expect(page.getByRole('heading', { name: 'Choisis une langue' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tes mosaïques terminées' })).toHaveCount(0);
   await expect(page.locator('footer')).not.toContainText('non révisée');
   await page.evaluate(() => localStorage.setItem('dictionary-preferences', JSON.stringify({ first: 'fr', second: 'ro' })));
   await open(page, '#uk');
@@ -241,6 +242,27 @@ test('on a small phone, the answers stay on the screen with the longest definiti
       if (font) await page.addStyleTag({ content: font });
       expect(await page.locator('.choices button').nth(1).evaluate((e) => e.getBoundingClientRect().bottom), `${ui} ${word!.tr} ${font}`).toBeLessThanOrEqual(667);
     }
+  }
+});
+
+test('finished mosaics have their own line and cover nothing', async ({ page }) => {
+  await page.addInitScript(() => {
+    const words = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${i}|noun|x`, 1]));
+    localStorage.setItem('word-mosaic', JSON.stringify({ ui: 'fr', done: { prs: words(300), vi: words(85), zh: words(41), pt: words(80), uk: words(3) } }));
+  });
+  for (const width of [375, 1200]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const mine = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Tes mosaïques terminées' }) });
+    await expect(mine.locator('li')).toHaveCount(4);
+    await expect(mine.locator('li').filter({ hasText: 'دری' }).getByRole('img')).toHaveCount(6);
+    await expect(mine).toContainText('+2');
+    await check(page);
+    const covered = await page.evaluate(() => {
+      const boxes = [...document.querySelectorAll('main h2, main li > a, main section li')].map((e) => ({ name: (e.textContent || 'mosaics').slice(0, 20), r: e.getBoundingClientRect() }));
+      return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 1 && b.r.top < a.r.bottom - 1).map((b) => `${a.name} / ${b.name}`));
+    });
+    expect(covered, `${width} px`).toEqual([]);
   }
 });
 

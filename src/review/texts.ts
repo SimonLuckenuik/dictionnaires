@@ -48,6 +48,7 @@ const fr = {
   dictionary: 'Ouvrir le dictionnaire',
   foryou: 'Pour toi',
   others: 'Autres langues',
+  mine: 'Tes mosaïques terminées',
 };
 export type GameKey = keyof typeof fr;
 const en: Record<GameKey, string> = {
@@ -97,6 +98,7 @@ const en: Record<GameKey, string> = {
   dictionary: 'Open the dictionary',
   foryou: 'For you',
   others: 'Other languages',
+  mine: 'Your finished mosaics',
 };
 const es: Record<GameKey, string> = {
   title: 'El mosaico de palabras',
@@ -145,6 +147,7 @@ const es: Record<GameKey, string> = {
   dictionary: 'Abrir el diccionario',
   foryou: 'Para ti',
   others: 'Otros idiomas',
+  mine: 'Tus mosaicos terminados',
 };
 const ar: Record<GameKey, string> = {
   title: 'فسيفساء الكلمات',
@@ -193,6 +196,7 @@ const ar: Record<GameKey, string> = {
   dictionary: 'افتح القاموس',
   foryou: 'لك',
   others: 'لغات أخرى',
+  mine: 'لوحاتك المكتملة',
 };
 export const GAME_TEXTS: Record<string, Record<GameKey, string>> = { fr, en, es, ar, ...trial };
 export type Say = (key: GameKey, vars?: Record<string, string | number>) => string;

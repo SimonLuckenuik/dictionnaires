@@ -152,7 +152,7 @@ A separate page at `/valider/`, for speakers of the languages that no one has re
 - [x] **VAL-2** Shows one word at a time (French, definition, translation) with three answers: right, to correct (suggestion optional), I don't know. The next word comes by itself. A slip can be undone.
 - [x] **VAL-11** Cards show that they can be swiped: arrows on both sides, and a hand with a short demonstration until the player has swiped once. With reduced motion, nothing moves.
 - [x] **VAL-3** Never asks the same translation twice on a device. The same French word does not come back during a session, even with another translation, unless nothing else is left. After the words of VAL-9, doubtful AI-written words come first, then the other AI-written words, then the most common ones, in an order that differs between people.
-- [x] **VAL-4** Each answer adds a tile to a mosaic, unique to each language and level, with small animations and a celebration when it is complete. "I don't know" adds nothing and costs nothing.
+- [x] **VAL-4** Each answer adds a tile to a mosaic, unique to each language and level, with small animations and a celebration when it is complete. Finished mosaics are shown small at the bottom of the home page. "I don't know" adds nothing and costs nothing.
 - [x] **VAL-5** Speakers can propose a missing word and its translation; the page says when the word already exists.
 - [ ] **VAL-6** Answers go to a Cloudflare D1 database and wait on the device while there is no connection. The game never shows other people's answers.
   - *Status:* tested with the real database; not online yet.

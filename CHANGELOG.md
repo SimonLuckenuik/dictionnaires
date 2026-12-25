@@ -7,6 +7,10 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Fixed
+
+- On the home page of the validation game, finished mosaics no longer cover the languages below. They have their own small line at the bottom (VAL-4)
+
 ## [0.7.0] - 2026-12-25
 
 ### Added
