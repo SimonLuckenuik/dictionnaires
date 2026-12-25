@@ -21,6 +21,10 @@ body {
   overflow-x: hidden;
   overflow-wrap: anywhere;
 }
+/* A card that moves out must not make the page scroll sideways, as it did on right-to-left pages. */
+#root {
+  overflow-x: clip;
+}
 .paper {
   color-scheme: light;
   --surface: #ffffff;

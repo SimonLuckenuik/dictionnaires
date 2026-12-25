@@ -139,6 +139,32 @@ test('keyboard and swipes answer, and a complete mosaic is celebrated', async ({
   await expect(page.getByText('Tuiles : 0 sur 36')).toBeVisible();
 });
 
+test('cards show that they can be swiped, until the player has done it', async ({ page }) => {
+  await open(page, '#vi');
+  await expect(page.locator('[data-chevron]')).toHaveCount(2);
+  await expect(page.locator('[data-swipe]')).toBeVisible();
+  const shift = () => card(page).evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e);
+  await expect.poll(shift, { intervals: [50] }).toBeGreaterThan(40);
+  await expect.poll(shift, { intervals: [50] }).toBeLessThan(-40);
+  await expect.poll(shift).toBe(0);
+  await expect(page.getByText('Tuiles : 0 sur 36')).toBeVisible();
+  await answer(page, () => press(page, 'Juste'));
+  await page.waitForTimeout(1800);
+  expect(await shift()).toBe(0);
+  await answer(page, async () => {
+    const box = (await card(page).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 220, box.y + 60, { steps: 8 });
+    await page.mouse.up();
+  });
+  await expect(page.locator('[data-swipe]')).toHaveCount(0);
+  await page.reload();
+  await expect(card(page)).toBeVisible();
+  await expect(page.locator('[data-chevron]')).toHaveCount(2);
+  await expect(page.locator('[data-swipe]')).toHaveCount(0);
+});
+
 test('a missing word can be proposed, and existing ones are pointed out', async ({ page }) => {
   await open(page, '#prs/mot');
   await page.getByLabel('Mot en français').fill('ecole');
@@ -178,12 +204,34 @@ test('Arabic page: directions are mirrored', async ({ page }) => {
   await expect(page.locator('main').getByText('القطع: 1 من 36')).toBeVisible();
 });
 
+test('the demonstration stops when a correction is written', async ({ page }) => {
+  await open(page, '#vi');
+  await expect(card(page)).toBeVisible();
+  await page.waitForFunction(() => new DOMMatrix(getComputedStyle(document.querySelector('[data-card]')!).transform).e > 20);
+  await press(page, 'À corriger');
+  await page.waitForTimeout(400);
+  expect(await card(page).evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e)).toBe(0);
+  await check(page);
+});
+
+test('Arabic page: the page stays still while a card moves', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.addInitScript(() => localStorage.setItem('word-mosaic', JSON.stringify({ ui: 'ar' })));
+  await open(page, '#vi');
+  await expect(card(page)).toBeVisible();
+  await page.waitForFunction(() => new DOMMatrix(getComputedStyle(document.querySelector('[data-card]')!).transform).e < -40);
+  expect(await page.evaluate(() => [scrollX, document.querySelector('h1')!.getBoundingClientRect().right <= innerWidth, document.documentElement.scrollWidth - innerWidth])).toEqual([0, true, 0]);
+});
+
 test('works with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '#prs');
   await expect(card(page)).toBeVisible();
   await answer(page, () => press(page, 'Juste'));
   await expect(page.locator('main > div > svg')).toHaveCount(0);
+  await expect(page.locator('[data-swipe]').last()).toBeVisible();
+  await page.waitForTimeout(1800);
+  expect(await card(page).evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e)).toBe(0);
   await expect(page.getByText('Tuiles : 1 sur 36')).toBeVisible();
 });
 

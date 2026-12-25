@@ -101,7 +101,7 @@ test('words that others have started come first, settled ones are gone, and nobo
 
   const order: string[] = [];
   const done: Record<string, 1> = {};
-  for (let w = pick(groups, done); w; w = pick(groups, done)) {
+  for (let w = pick(groups, done, 0); w; w = pick(groups, done, 0)) {
     order.push(w.fr);
     done[`${w.fr}|noun|x`] = 1;
   }
@@ -110,6 +110,26 @@ test('words that others have started come first, settled ones are gone, and nobo
   expect(order.slice(4).sort()).toEqual(['neuf', 'passé']);
   // Without totals, every word is offered in the usual order.
   expect(arrange(words, '')).toEqual([[], words]);
+});
+
+test('the same French word does not come back in a session, unless nothing else is left', () => {
+  const words = ['a', 'a', 'a', 'b', 'c'].map((fr, i) => ({ fr, pos: 'noun', tr: String(i), gloss: '' }));
+  for (let round = 0; round < 30; round++) {
+    const done: Record<string, 1> = {};
+    const order: string[] = [];
+    let now = pick([words.slice(0, 3), words.slice(3)], done, 0);
+    let next = pick([words.slice(0, 3), words.slice(3)], done, 0, [now]);
+    while (now) {
+      order.push(now.fr);
+      done[`${now.fr}|noun|${now.tr}`] = 1;
+      now = next;
+      next = pick([words.slice(0, 3), words.slice(3)], done, 0, [now]);
+    }
+    expect(order.slice(0, 3).sort()).toEqual(['a', 'b', 'c']);
+    expect(order).toHaveLength(5);
+  }
+  // A word answered in an earlier session may come back with another translation.
+  expect(pick([words.slice(0, 3)], { 'a|noun|0': 1 }, 1)?.fr).toBe('a');
 });
 
 test('hand-written lists tell what to review first', () => {

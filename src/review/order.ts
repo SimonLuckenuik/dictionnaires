@@ -24,17 +24,23 @@ export function arrange(words: ReviewWord[], csv: string): ReviewWord[][] {
 }
 
 const POOL = 36;
-/** A random word among the first ones left, so that people review the same words, in different orders. */
-export function pick(groups: ReviewWord[][], done: Record<string, unknown>, except: (ReviewWord | undefined)[] = []): ReviewWord | undefined {
-  for (const words of groups) {
-    const word = pickIn(words, done, except);
-    if (word) return word;
-  }
+/**
+ * A random word among the first ones left, so that people review the same words, in different orders.
+ * French words answered since position `since`, or on the table, wait until nothing else is left.
+ */
+export function pick(groups: ReviewWord[][], done: Record<string, unknown>, since: number, table: (ReviewWord | undefined)[] = []): ReviewWord | undefined {
+  const recent = new Set(Object.keys(done).slice(since).map((id) => id.split('|')[0]!));
+  for (const w of table) if (w) recent.add(w.fr);
+  for (const avoid of [recent, new Set<string>()])
+    for (const words of groups) {
+      const word = pickIn(words, (w) => idOf(w) in done || table.includes(w) || avoid.has(w.fr));
+      if (word) return word;
+    }
 }
-function pickIn(words: ReviewWord[], done: Record<string, unknown>, except: (ReviewWord | undefined)[]): ReviewWord | undefined {
+function pickIn(words: ReviewWord[], refuse: (w: ReviewWord) => boolean): ReviewWord | undefined {
   const pool: ReviewWord[] = [];
   for (const w of words) {
-    if (idOf(w) in done || except.includes(w)) continue;
+    if (refuse(w)) continue;
     if (pool.push(w) === POOL) break;
   }
   return pool[Math.floor(Math.random() * pool.length)];

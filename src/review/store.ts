@@ -5,6 +5,8 @@ import type { Answer } from './types.ts';
 interface Saved {
   device: string;
   ui?: string;
+  /** The player has swiped a card: no more demonstration. */
+  swiped?: boolean;
   /** For each language, the words already seen: 1 when a tile was laid, 0 for "I don't know". */
   done: Record<string, Record<string, 0 | 1>>;
   queue: Answer[];

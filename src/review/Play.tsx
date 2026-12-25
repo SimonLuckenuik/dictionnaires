@@ -1,5 +1,5 @@
 import { create } from 'canvas-confetti';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Word } from '../components/Word.tsx';
 import { optional, type Translate } from '../i18n/index.ts';
@@ -7,7 +7,7 @@ import { load, totals } from './data.ts';
 import { Failure } from './Game.tsx';
 import { design, Mosaic, TileArt, TILES, type Tile } from './mosaic.tsx';
 import { arrange, idOf, pick } from './order.ts';
-import { doneIn, forget, record, tilesIn } from './store.ts';
+import { doneIn, forget, record, save, saved, tilesIn } from './store.ts';
 import type { GameKey, Say } from './texts.ts';
 import type { Answer, ReviewWord, Verdict } from './types.ts';
 
@@ -29,6 +29,8 @@ export function Play({ lang, name, say, t, rtl }: Props) {
   const [party, setParty] = useState(false);
   const [flight, setFlight] = useState<Flight>();
   const [news, setNews] = useState('');
+  /** This session, and the last mosaic before it: the same French word is not shown again. */
+  const [since] = useState(() => Math.max(0, Object.keys(doneIn(lang)).length - TILES));
   const lastTime = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
   const wall = useRef<HTMLDivElement>(null);
@@ -40,9 +42,9 @@ export function Play({ lang, name, say, t, rtl }: Props) {
     Promise.all([load<ReviewWord[]>(lang), totals(`bilan-${lang}`)]).then(
       ([list, csv]) => {
         const groups = arrange(list, csv);
-        const now = pick(groups, doneIn(lang));
+        const now = pick(groups, doneIn(lang), since);
         setWords(groups);
-        setDeck([now, pick(groups, doneIn(lang), [now])]);
+        setDeck([now, pick(groups, doneIn(lang), since, [now])]);
       },
       () => setFailed(true),
     );
@@ -62,7 +64,7 @@ export function Play({ lang, name, say, t, rtl }: Props) {
     setLast({ word: now, answer: a });
     setExit(verdict);
     setFixing(false);
-    setDeck([next, pick(words, doneIn(lang), [next])]);
+    setDeck([next, pick(words, doneIn(lang), since, [next])]);
     if (verdict === 'skip') return setNews('');
     const slot = wall.current?.querySelector(`[data-slot="${count}"]`);
     if (!still && slot && stage.current)
@@ -203,13 +205,28 @@ interface CardProps { word: ReviewWord; lang: string; say: Say; t: Translate; rt
 function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
   const x = useMotionValue(0);
   const forward = rtl ? -1 : 1;
-  const ok = useTransform(x, [0, 90 * forward], [0, 1]);
-  const fix = useTransform(x, [0, -90 * forward], [0, 1]);
+  const ok = useTransform(x, [0, 56 * forward], [0, 1]);
+  const fix = useTransform(x, [0, -56 * forward], [0, 1]);
+  const reduced = useReducedMotion();
+  const [learning, setLearning] = useState(!saved.swiped);
+  const demo = useRef<{ stop: () => void }>(undefined);
+  // The first card moves by itself to both sides, which also shows what each side means.
+  useEffect(() => {
+    if (!learning || demonstrated || reduced) return;
+    demo.current = animate(x, [0, 56 * forward, 56 * forward, 0, -56 * forward, -56 * forward, 0], { delay: 1.2, duration: 3.2, ease: 'easeInOut' });
+    demonstrated = true;
+    return () => demo.current?.stop();
+  }, []);
+  useEffect(() => {
+    if (!still) return;
+    demo.current?.stop();
+    x.set(0);
+  }, [still]);
   const size = word.tr.length > 24 ? 'text-[min(1.9rem,9vw)] sm:text-4xl' : 'text-[min(3rem,13vw)] sm:text-6xl';
   return (
     <motion.article
       data-card
-      className="paper relative z-10 col-start-1 row-start-1 flex min-h-64 cursor-grab touch-pan-y flex-col items-center justify-center gap-3 rounded-[2rem] px-6 py-7 text-center select-none active:cursor-grabbing sm:min-h-80"
+      className="paper relative z-10 col-start-1 row-start-1 flex min-h-64 cursor-grab touch-pan-y flex-col items-center justify-center gap-3 rounded-[2rem] px-7 pt-7 pb-11 text-center select-none active:cursor-grabbing sm:min-h-80"
       style={{ x }}
       variants={CARD}
       custom={{ exit, rtl }}
@@ -219,10 +236,14 @@ function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
       drag={still ? false : 'x'}
       dragSnapToOrigin
       dragElastic={0.8}
+      onPointerDown={() => demo.current?.stop()}
       onDragEnd={(_, { offset, velocity }) => {
         const pull = (offset.x + velocity.x * 0.15) * forward;
-        if (pull > 130) onAnswer('ok');
-        else if (pull < -130) onAnswer('fix');
+        if (Math.abs(pull) <= 130) return;
+        saved.swiped = true;
+        save();
+        setLearning(false);
+        onAnswer(pull > 0 ? 'ok' : 'fix');
       }}
     >
       <p className="text-2xl font-semibold wrap-anywhere sm:text-3xl"><Word lang="fr">{word.fr}</Word></p>
@@ -232,11 +253,27 @@ function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
       </p>
       <span aria-hidden="true" className="my-1 h-1 w-12 rounded-full bg-[#ffd65c]" />
       <p className={`leading-snug font-bold wrap-anywhere ${size}`}><Word lang={lang}>{word.tr}</Word></p>
+      <Chevron className="start-1 text-[#a03a1f] rtl:-scale-x-100" d="M15 4l-8 8 8 8" />
+      <Chevron className="end-1 text-[#1a6b45] rtl:-scale-x-100" d="M9 4l8 8-8 8" />
+      {learning && (
+        <svg data-swipe aria-hidden="true" viewBox="0 0 48 32" className="absolute bottom-2 h-8 w-12 fill-none stroke-[#46536e]" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 4L4 8l5 4M4 8h10M39 4l5 4-5 4M44 8H34" />
+          <path d="M21 19V8a2.6 2.6 0 0 1 5.200 0v8l6 1.400a3.500 3.500 0 0 1 2.600 4l-1.200 5.600a3 3 0 0 1-3 2.400h-6.400a3 3 0 0 1-2.300-1.100L16 21.600a2.200 2.200 0 0 1 3.200-3Z" fill="#fff" />
+        </svg>
+      )}
       <Stamp opacity={ok} className="end-4 rotate-12 text-[#1a6b45]">{say('ok')}</Stamp>
       <Stamp opacity={fix} className="start-4 -rotate-12 text-[#a03a1f]">{say('fix')}</Stamp>
     </motion.article>
   );
 }
+
+/** The demonstration plays once per visit, on the first card. */
+let demonstrated = false;
+
+/** Hints that the card can be pushed to this side. */
+const Chevron = ({ d, className }: { d: string; className: string }) => (
+  <svg data-chevron aria-hidden="true" viewBox="0 0 24 24" className={`absolute top-1/2 size-6 -translate-y-1/2 fill-none stroke-current ${className}`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+);
 
 function Stamp({ opacity, className, children }: { opacity: ReturnType<typeof useMotionValue<number>>; className: string; children: string }) {
   return <motion.span aria-hidden="true" style={{ opacity }} className={`absolute top-4 rounded-xl border-4 border-current bg-white px-3 py-1 text-lg font-extrabold ${className}`}>{children}</motion.span>;
