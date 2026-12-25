@@ -6,3 +6,5 @@ declare module 'talisman/phonetics/french/phonetic.js' {
 
 /** App version from package.json. */
 declare const __VERSION__: string;
+/** True in the bundle of the exam editions. */
+declare const __EXAM__: boolean;

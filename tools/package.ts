@@ -4,9 +4,11 @@ import { writeReviewLists } from './review-lists.ts';
 import { filesOf, type PackIndex } from '../src/core/pack.ts';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 
-/** Makes every edition from the same bundle (dist/bundle) and the packs. */
+/** Makes every edition from the packs and the same bundle (dist/bundle). The exam editions have their own, with less in it. */
 const read = (f: string) => readFileSync(f, 'utf8');
-const js = read('dist/bundle/app.js').replaceAll('</script', '<\\/script').replaceAll('<!--', '<\\!--');
+const embed = (file: string) => read(file).replaceAll('</script', '<\\/script').replaceAll('<!--', '<\\!--');
+const js = embed('dist/bundle/app.js');
+const examJs = embed('dist/bundle-examen/app.js');
 const css = read('dist/bundle/app.css');
 const icon = `data:image/svg+xml;base64,${Buffer.from(read('public/icon.svg')).toString('base64')}`;
 for (const d of ['pwa', 'folder', 'single', 'exam']) {
@@ -91,7 +93,7 @@ writeFileSync('dist/single/dictionnaire-simple.html', page({ edition: 'single', 
 // Exam editions: one file each, and the browser itself blocks every connection.
 const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">`;
 for (const [exam, name] of [['bilingual', 'bilingue'], ['french', 'francais']])
-  writeFileSync(`dist/exam/dictionnaire-examen-${name}.html`, page({ edition: 'single', exam, head: `${csp}\n${style}`, scripts: `${packs(`packs/exam-${exam}`)}\n${inline(js)}` }));
+  writeFileSync(`dist/exam/dictionnaire-examen-${name}.html`, page({ edition: 'single', exam, head: `${csp}\n${style}`, scripts: `${packs(`packs/exam-${exam}`)}\n${inline(examJs)}` }));
 
 for (const d of ['pwa', 'folder', 'exam']) writeFileSync(`dist/${d}/LICENCES.txt`, licences());
 

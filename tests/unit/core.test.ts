@@ -5,7 +5,9 @@ import { distance } from '../../src/core/distance.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { phonetic } from '../../src/core/phonetic.ts';
 import { searchAll, WordIndex } from '../../src/core/search.ts';
-import { languageName, translator } from '../../src/i18n/index.ts';
+import { deviceLanguages } from '../../src/i18n/device.ts';
+import { isTrial, languageName, ownName, translator, UI_LANGS } from '../../src/i18n/index.ts';
+import { LANGS, UNREVIEWED } from '../../tools/config.ts';
 import { encodePacks, type SourceEntry } from '../../tools/encode.ts';
 import { blockKey, otherSpellings, tidy } from '../../tools/tidy.ts';
 import { isUnsuitable } from '../../tools/unsuitable.ts';
@@ -144,8 +146,21 @@ test('menus name each language in the interface language, in French and in itsel
 test('every interface language has the same texts', () => {
   const load = (l: string) => Object.entries(JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8')) as Record<string, string>);
   const fr = load('fr').map(([k]) => k);
-  for (const l of ['en', 'es', 'ar']) {
+  const vars = (v: string) => (v.match(/\{\w+\}/g) ?? []).sort();
+  for (const l of Object.keys(UI_LANGS)) {
+    load(l).forEach(([k, v], i) => expect(vars(v), `${l} ${k}`).toEqual(vars(load('fr')[i]![1])));
     expect(load(l).map(([k]) => k)).toEqual(fr);
     expect(load(l).filter(([, v]) => !v)).toEqual([]);
   }
+});
+
+test('the interface exists in the language of every dictionary', () => {
+  expect(Object.keys(UI_LANGS).sort()).toEqual(['fr', ...Object.keys(LANGS)].sort());
+  for (const lang of Object.keys(UI_LANGS)) expect(ownName(lang)).not.toBe(lang);
+  for (const lang of UNREVIEWED) expect(isTrial(lang)).toBe(true);
+});
+
+test('device settings give the languages of the app', () => {
+  expect(deviceLanguages(['fr-CA', 'zh-Hant-TW', 'fr', 'pt-BR'])).toEqual(['fr', 'zh', 'pt']);
+  expect(deviceLanguages(['fa-AF', 'prs-AF', 'fa-IR'])).toEqual(['prs', 'fa']);
 });

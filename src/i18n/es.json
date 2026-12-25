@@ -101,5 +101,6 @@
   "practice.bilingual": "Práctica para el examen: bilingüe, sin definiciones.",
   "practice.french": "Práctica para el examen: solo francés, sin traducción.",
   "practice.help": "Para un examen real, hay que usar la edición para exámenes.",
-  "practice.stop": "Volver al modo normal"
+  "practice.stop": "Volver al modo normal",
+  "ui.unreviewed": "Traducción de la interfaz sin revisar"
 }

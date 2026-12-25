@@ -12,6 +12,9 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 - The validation game now collects the answers. Words that other people have started come first, so that they are settled sooner (VAL-6, VAL-9)
 - The game shows how many words everyone has checked in each dictionary, and the results are public in `/valider/bilan.csv` (VAL-7, VAL-10)
 - The cards of the validation game show that they can be swiped (VAL-11)
+- The interface is available in the language of every dictionary. The eight new translations have not been reviewed yet, and are not in the exam editions (UI-13)
+- The dictionaries follow the interface language, and the languages of the device on the first visit, until you choose them yourself (UI-14)
+- The validation game puts the languages you probably speak first (VAL-12)
 
 ### Fixed
 

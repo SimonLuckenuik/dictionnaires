@@ -116,6 +116,8 @@ Inspired by WordReference, which some schools use. Its forums are left out: they
 - [x] **UI-2** Arabic interface, with the full layout mirrored right-to-left. (proposed)
 - [x] **UI-3** Mixed-direction text displays correctly: each word carries its own direction. (proposed)
 - [x] **UI-4** Interface language is independent of the dictionary languages. (proposed)
+- [x] **UI-13** The interface exists in the language of every dictionary. Translations that no speaker has reviewed say so in the footer, next to the version, and are not in the exam editions.
+- [x] **UI-14** The dictionaries follow the interface language: choosing Vietnamese gives French and Vietnamese. On the first visit, they follow the languages of the device. Once the user has chosen dictionaries, they no longer change by themselves.
 - [x] **UI-5** Simplified display mode for primary school. (proposed)
 - [x] **UI-6** Preferences are remembered on the device where the browser allows it. (proposed)
 - [x] **UI-7** Original logo, used for the favicon, installed app and page header.
@@ -156,11 +158,12 @@ A separate page at `/valider/`, for speakers of the languages that no one has re
   - *Status:* tested with the real database; not online yet.
 - [ ] **VAL-7** A public, read-only CSV file (`/valider/bilan.csv`, or `bilan-vi.csv` for one language) gives, for each word, how many people approved it, found an error or suggested something. Texts typed by players are not in it, because anyone can write anything; `npm run validation` shows them. The file is made once a day. Nothing enters the dictionaries without a person's decision.
   - *Status:* tested with the real database; not online yet.
+- [x] **VAL-12** The home page puts first, under "For you", the languages the person probably speaks: from the page language, the languages already played, the dictionaries used and the device. A device in Persian also gets Dari.
 - [ ] **VAL-9** Words that other people have started to review come first, those closest to a decision before the others, so that they are settled quickly. Words that are approved, or that have 5 answers, are no longer shown. The game never says why a word is shown. Without the daily totals, it works in the order of VAL-3.
   - *Status:* tested locally, not online yet.
 - [ ] **VAL-10** The home page shows, for each dictionary, how many words were seen and approved by everyone. The same figures are in a public file, `/valider/statistiques.csv`.
   - *Status:* tested locally, not online yet.
-- [x] **VAL-8** Works by touch, mouse and keyboard, on phones and computers, in the four interface languages, and respects reduced motion.
+- [x] **VAL-8** Works by touch, mouse and keyboard, on phones and computers, in every interface language, and respects reduced motion.
 
 ## Privacy (PRIV)
 

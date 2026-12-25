@@ -125,9 +125,9 @@ export function Play({ lang, name, say, t, rtl }: Props) {
   return (
     <div className="my-auto grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
       <section ref={wall} className="flex flex-wrap items-center gap-4 md:order-2 md:flex-col md:items-stretch">
-        <Mosaic lang={lang} level={level} count={count} animate className="size-24 shrink-0 md:size-auto" label={say('tiles', { n: count, total: TILES })} />
+        <Mosaic lang={lang} level={level} count={count} animate className="size-14 shrink-0 md:size-auto" label={say('tiles', { n: count, total: TILES })} />
         <div className="min-w-0 md:text-center">
-          <p className="font-bold">{say('mosaicNumber', { n: level + 1 })}</p>
+          <p className="font-bold max-md:sr-only">{say('mosaicNumber', { n: level + 1 })}</p>
           <p className="text-muted" aria-hidden="true">{say('tiles', { n: count, total: TILES })}</p>
           <p role="status" className="min-h-7 font-bold text-accent">{news}</p>
         </div>
@@ -146,7 +146,7 @@ export function Play({ lang, name, say, t, rtl }: Props) {
             <p className="sr-only" aria-live="polite">
               <Word lang="fr">{now.fr}</Word> : <Word lang={lang}>{now.tr}</Word>
             </p>
-            <div className="mx-auto mt-7 max-w-xl">
+            <div className="mx-auto mt-6 max-w-xl sm:mt-7">
               {fixing && <Correction lang={lang} say={say} send={(s) => answer('fix', s)} back={() => setFixing(false)} />}
               <div className={fixing ? 'sr-only' : ''} inert={fixing}>
                 <div className="choices">
@@ -226,7 +226,7 @@ function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
   return (
     <motion.article
       data-card
-      className="paper relative z-10 col-start-1 row-start-1 flex min-h-64 cursor-grab touch-pan-y flex-col items-center justify-center gap-3 rounded-[2rem] px-7 pt-7 pb-11 text-center select-none active:cursor-grabbing sm:min-h-80"
+      className="paper relative z-10 col-start-1 row-start-1 flex min-h-64 cursor-grab touch-pan-y flex-col items-center justify-center gap-2 rounded-[2rem] px-7 pt-5 pb-7 text-center sm:gap-3 sm:pt-7 select-none active:cursor-grabbing sm:min-h-80"
       style={{ x }}
       variants={CARD}
       custom={{ exit, rtl }}
@@ -256,7 +256,7 @@ function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
       <Chevron className="start-1 text-[#a03a1f] rtl:-scale-x-100" d="M15 4l-8 8 8 8" />
       <Chevron className="end-1 text-[#1a6b45] rtl:-scale-x-100" d="M9 4l8 8-8 8" />
       {learning && (
-        <svg data-swipe aria-hidden="true" viewBox="0 0 48 32" className="absolute bottom-2 h-8 w-12 fill-none stroke-[#46536e]" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <svg data-swipe aria-hidden="true" viewBox="0 0 48 32" className="absolute bottom-0.5 h-6 w-9 fill-none stroke-[#46536e]" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 4L4 8l5 4M4 8h10M39 4l5 4-5 4M44 8H34" />
           <path d="M21 19V8a2.6 2.6 0 0 1 5.200 0v8l6 1.400a3.500 3.500 0 0 1 2.600 4l-1.200 5.600a3 3 0 0 1-3 2.400h-6.400a3 3 0 0 1-2.300-1.100L16 21.600a2.200 2.200 0 0 1 3.200-3Z" fill="#fff" />
         </svg>
@@ -276,7 +276,7 @@ const Chevron = ({ d, className }: { d: string; className: string }) => (
 );
 
 function Stamp({ opacity, className, children }: { opacity: ReturnType<typeof useMotionValue<number>>; className: string; children: string }) {
-  return <motion.span aria-hidden="true" style={{ opacity }} className={`absolute top-4 rounded-xl border-4 border-current bg-white px-3 py-1 text-lg font-extrabold ${className}`}>{children}</motion.span>;
+  return <motion.span data-stamp aria-hidden="true" style={{ opacity }} className={`absolute top-4 rounded-xl border-4 border-current bg-white px-3 py-1 text-lg font-extrabold ${className}`}>{children}</motion.span>;
 }
 
 function Correction({ lang, say, send, back }: { lang: string; say: Say; send: (text: string) => void; back: () => void }) {

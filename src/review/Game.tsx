@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Logo } from '../components/Logo.tsx';
 import { SelectField } from '../components/SelectField.tsx';
 import { Word } from '../components/Word.tsx';
-import { dirOf, languageName, optional, ownName, translator, UI_LANGS } from '../i18n/index.ts';
+import { deviceLanguages } from '../i18n/device.ts';
+import { dirOf, isTrial, languageName, optional, ownName, translator, UI_LANGS } from '../i18n/index.ts';
 import { load, totals } from './data.ts';
 import { Mosaic, TILES } from './mosaic.tsx';
 import { readProgress, type Progress } from './order.ts';
@@ -13,14 +14,28 @@ import { API, save, saved, tilesIn } from './store.ts';
 import { sayIn, type Say } from './texts.ts';
 import type { ReviewLang } from './types.ts';
 
-function firstUi(): string {
-  let chosen: string | undefined = saved.ui;
+/** What the person chose in the dictionary, on the same website. */
+function dictionaryChoices(): { ui?: string; first?: string; second?: string } {
   try {
-    chosen ??= (JSON.parse(localStorage.getItem('dictionary-preferences') ?? '{}') as { ui?: string }).ui;
+    return JSON.parse(localStorage.getItem('dictionary-preferences') ?? '{}');
   } catch {
-    // Not remembered.
+    return {};
   }
-  return [chosen, ...navigator.languages.map((l) => l.slice(0, 2))].find((l) => l && l in UI_LANGS) ?? 'fr';
+}
+
+function firstUi(): string {
+  return [saved.ui ?? dictionaryChoices().ui, ...deviceLanguages()].find((l) => l && l in UI_LANGS) ?? 'fr';
+}
+
+/** The languages this person probably speaks, the most certain first. */
+function likely(ui: string, langs: ReviewLang[]): ReviewLang[] {
+  const { first, second } = dictionaryChoices();
+  const played = langs.map((l) => l.lang).filter(tilesIn).sort((a, b) => tilesIn(b) - tilesIn(a));
+  const device = deviceLanguages();
+  // Many devices offer Persian but not Dari.
+  if (device.includes('fa')) device.push('prs');
+  const all = new Set([ui, ...played, second, first, ...device]);
+  return [...all].flatMap((l) => langs.find((x) => x.lang === l) ?? []).slice(0, 2);
 }
 
 type Screen = { name: 'home' } | { name: 'play' | 'propose'; lang: string };
@@ -89,14 +104,20 @@ export function Game() {
           ) : !langs ? (
             <p role="status" className="m-auto">{say('loading')}</p>
           ) : screen.name === 'home' || !known ? (
-            <Home langs={langs} say={say} nameOf={nameOf} number={(n) => n.toLocaleString(UI_LANGS[ui]!.locale)} />
+            <Home langs={langs} mine={likely(ui, langs)} say={say} nameOf={nameOf} number={(n) => n.toLocaleString(UI_LANGS[ui]!.locale)} />
           ) : screen.name === 'play' ? (
             <Play key={screen.lang} lang={screen.lang} name={nameOf(screen.lang)} say={say} t={t} rtl={dirOf(ui) === 'rtl'} />
           ) : (
             <Propose key={screen.lang} lang={screen.lang} name={nameOf(screen.lang)} say={say} />
           )}
         </main>
-        {!API && <footer className="mt-6 text-center text-sm text-muted">{say('trial')}</footer>}
+        <footer className="mt-6 text-center text-sm text-muted">
+          {!API && <p>{say('trial')}</p>}
+          <p>
+            {t('exam.version', { version: __VERSION__ })}
+            {isTrial(ui) && ` · ${t('ui.unreviewed')}`}
+          </p>
+        </footer>
       </div>
     </MotionConfig>
   );
@@ -111,9 +132,33 @@ export function Failure({ say, retry }: { say: Say; retry: () => void }) {
   );
 }
 
-function Home({ langs, say, nameOf, number }: { langs: ReviewLang[]; say: Say; nameOf: (l: string) => string; number: (n: number) => string }) {
+function Home({ langs, mine, say, nameOf, number }: { langs: ReviewLang[]; mine: ReviewLang[]; say: Say; nameOf: (l: string) => string; number: (n: number) => string }) {
   const [progress, setProgress] = useState<Record<string, Progress>>({});
   useEffect(() => void totals('statistiques').then((csv) => setProgress(readProgress(csv))), []);
+  const card = ({ lang, words }: ReviewLang, big: boolean) => {
+    const tiles = tilesIn(lang);
+    const level = Math.floor(tiles / TILES);
+    return (
+      <li key={lang}>
+        <a href={`#${lang}`} className={`flex h-full flex-wrap items-center gap-4 rounded-3xl bg-surface text-ink transition-transform duration-200 hover:-translate-y-1 hover:rotate-[0.4deg] ${big ? 'border-4 border-accent p-3 sm:p-5' : 'p-4'}`}>
+          <Mosaic lang={lang} level={level} count={tiles % TILES || (tiles ? 0 : 12)} className={`${big ? 'size-20 sm:size-28' : 'size-20'} shrink-0 ${tiles ? '' : 'opacity-70'}`} />
+          <span className="min-w-0">
+            <span className={`block font-bold ${big ? 'text-2xl sm:text-4xl' : 'text-2xl'}`}><Word lang={lang}>{ownName(lang)}</Word></span>
+            <span className="block text-muted">{nameOf(lang)}</span>
+            <span className="block text-sm text-muted">{tiles ? say('checked', { n: number(tiles) }) : say('words', { n: number(words) })}</span>
+          </span>
+          {!!progress[lang]?.seen && <Together progress={progress[lang]} words={words} text={say('together', { seen: number(progress[lang].seen), ok: number(progress[lang].approved) })} />}
+        </a>
+        {level > 0 && (
+          <div className="mt-2 flex flex-wrap gap-2 px-2">
+            {Array.from({ length: Math.min(level, 8) }, (_, i) => level - 1 - i).map((l) => (
+              <Mosaic key={l} lang={lang} level={l} count={TILES} className="size-10" label={say('mosaicNumber', { n: l + 1 })} />
+            ))}
+          </div>
+        )}
+      </li>
+    );
+  };
   return (
     <>
       <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 py-6 sm:grid-cols-[1fr_auto] sm:py-10">
@@ -123,33 +168,14 @@ function Home({ langs, say, nameOf, number }: { langs: ReviewLang[]; say: Say; n
         </div>
         <Mosaic lang="accueil" level={2} count={TILES} party className="hidden size-64 rotate-6 sm:block lg:size-80" />
       </div>
-      <h2 className="mb-3 text-xl font-bold">{say('choose')}</h2>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-3">
-        {langs.map(({ lang, words }) => {
-          const tiles = tilesIn(lang);
-          const level = Math.floor(tiles / TILES);
-          return (
-            <li key={lang}>
-              <a href={`#${lang}`} className="flex h-full flex-wrap items-center gap-4 rounded-3xl bg-surface p-4 text-ink transition-transform duration-200 hover:-translate-y-1 hover:rotate-[0.4deg]">
-                <Mosaic lang={lang} level={level} count={tiles % TILES || (tiles ? 0 : 12)} className={`size-20 shrink-0 ${tiles ? '' : 'opacity-70'}`} />
-                <span className="min-w-0">
-                  <span className="block text-2xl font-bold"><Word lang={lang}>{ownName(lang)}</Word></span>
-                  <span className="block text-muted">{nameOf(lang)}</span>
-                  <span className="block text-sm text-muted">{tiles ? say('checked', { n: number(tiles) }) : say('words', { n: number(words) })}</span>
-                </span>
-                {!!progress[lang]?.seen && <Together progress={progress[lang]} words={words} text={say('together', { seen: number(progress[lang].seen), ok: number(progress[lang].approved) })} />}
-              </a>
-              {level > 0 && (
-                <div className="mt-2 flex flex-wrap gap-2 px-2">
-                  {Array.from({ length: Math.min(level, 8) }, (_, i) => level - 1 - i).map((l) => (
-                    <Mosaic key={l} lang={lang} level={l} count={TILES} className="size-10" label={say('mosaicNumber', { n: l + 1 })} />
-                  ))}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      {mine.length > 0 && (
+        <>
+          <h2 className="mb-3 text-2xl font-bold text-accent">{say('foryou')}</h2>
+          <ul className="mb-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap-3">{mine.map((l) => card(l, true))}</ul>
+        </>
+      )}
+      <h2 className="mb-3 text-xl font-bold">{say(mine.length ? 'others' : 'choose')}</h2>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-3">{langs.filter((l) => !mine.includes(l)).map((l) => card(l, false))}</ul>
       <p className="mt-8 max-w-3xl text-sm text-muted">{say('privacy')}</p>
       <p className="mt-2"><a className="inline-flex min-h-11 items-center underline" href="../">{say('dictionary')}</a></p>
     </>

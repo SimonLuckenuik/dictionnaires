@@ -96,4 +96,4 @@ Until this is done, do not publish the language. Exam use depends on trustworthy
 
 ## Adding an interface language
 
-This is separate and optional. Copy `src/i18n/en.json`, translate it, and register it in `TEXTS` and `UI_LANGS` in `src/i18n/index.ts`.
+Every dictionary language also has an interface; a unit test checks it. Copy `src/i18n/en.json`, translate it, and register it in `src/i18n/trial.ts`. Do the same for the game in `src/review/texts-trial.json`. Once a fluent speaker has reviewed it, move it from `trial.ts` to `TEXTS` and `UI_LANGS` in `src/i18n/index.ts`.

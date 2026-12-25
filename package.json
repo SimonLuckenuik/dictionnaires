@@ -35,7 +35,7 @@
   "scripts": {
     "dev": "vite",
     "data": "node tools/download.ts && node tools/extract.ts && node tools/build.ts && node tools/validate.ts",
-    "build": "tsc && vite build && vite build --mode valider && node tools/package.ts",
+    "build": "tsc && vite build && vite build --mode valider && vite build --mode examen && node tools/package.ts",
     "test": "vitest run && playwright test",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",

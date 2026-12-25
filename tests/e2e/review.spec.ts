@@ -27,7 +27,8 @@ async function answer(page: Page, act: () => Promise<void>) {
 async function check(page: Page) {
   await expect(page.locator('[data-card]')).toHaveCount(await page.locator('[data-card]').count() ? 1 : 0);
   await page.waitForTimeout(600);
-  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  // The marks of a moving card fade in and out; the buttons below say the same.
+  const { violations } = await new AxeBuilder({ page }).exclude('[data-stamp]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${n.failureSummary}`).join(', ')}`)).toEqual([]);
 }
 
@@ -178,10 +179,10 @@ test('a missing word can be proposed, and existing ones are pointed out', async 
   expect(queue).toEqual([{ kind: 'new', lang: 'prs', fr: 'raton laveur roux', tr: 'ایکس', note: '' }]);
 });
 
-for (const [width, height, size] of [[320, 640, 200], [375, 667, 100], [1280, 720, 100]] as const)
-  test(`nothing is cut off at ${width} px, text at ${size}%`, async ({ page }) => {
+for (const [width, height, size, uis] of [[320, 640, 200, ['fr', 'ar', 'pt', 'ru', 'uk']], [320, 640, 200, ['zh', 'vi', 'fa', 'prs', 'ro']], [375, 667, 100, ['fr', 'ar', 'ru', 'vi', 'prs']], [1280, 720, 100, ['fr', 'ar']]] as const)
+  test(`nothing is cut off at ${width} px, text at ${size}% (${uis.join(' ')})`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const ui of ['fr', 'ar'])
+    for (const ui of uis)
       for (const hash of ['', '#prs', '#prs/mot']) {
         await page.goto('about:blank');
         await page.addInitScript((u) => localStorage.setItem('word-mosaic', JSON.stringify({ ui: u })), ui);
@@ -191,9 +192,50 @@ for (const [width, height, size] of [[320, 640, 200], [375, 667, 100], [1280, 72
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${ui} ${hash}`).toBeLessThanOrEqual(0);
         const cut = await page.locator('button, a, h1, [data-card] p').evaluateAll((all) => all.filter((e) => !e.closest('.sr-only') && !e.classList.contains('sr-only') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent));
         expect(cut, `${ui} ${hash}`).toEqual([]);
-        if (size === 100 && hash === '#prs') await expect(page.locator('main button').nth(1)).toBeInViewport({ ratio: 1 });
       }
   });
+
+test.describe('on a device in Persian', () => {
+  test.use({ locale: 'fa-IR' });
+  test('the page is in Persian, and Persian and Dari come first', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByRole('heading', { name: 'برای تو' })).toBeVisible();
+    expect(await page.locator('main ul').first().locator('a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['#fa', '#prs']);
+    await expect(page.locator('footer')).toContainText('ترجمهٔ برنامه بررسی نشده است');
+    await check(page);
+  });
+});
+
+test('the languages played or used in the dictionary come first', async ({ page }) => {
+  const first = () => page.locator('main ul').first().locator('a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+  await open(page);
+  await expect(page.getByRole('heading', { name: 'Choisis une langue' })).toBeVisible();
+  await expect(page.locator('footer')).not.toContainText('non révisée');
+  await page.evaluate(() => localStorage.setItem('dictionary-preferences', JSON.stringify({ first: 'fr', second: 'ro' })));
+  await open(page, '#uk');
+  await page.reload();
+  await expect(card(page)).toBeVisible();
+  await answer(page, () => press(page, 'Juste'));
+  await page.getByRole('link', { name: 'Accueil' }).click();
+  await expect(page.getByRole('heading', { name: 'Pour toi' })).toBeVisible();
+  expect(await first()).toEqual(['#uk', '#ro']);
+});
+
+test('on a small phone, the answers stay on the screen with the longest definitions', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  const all = JSON.parse(readFileSync('dist/pwa/valider/data/vi.json', 'utf8')) as { gloss: string; tr: string }[];
+  const longest = all.sort((a, b) => b.gloss.length - a.gloss.length || b.tr.length - a.tr.length)[0];
+  await page.route('**/valider/data/vi.json', (route) => route.fulfill({ json: [longest] }));
+  for (const ui of ['fr', 'ru', 'vi', 'ar']) {
+    await page.goto('about:blank');
+    await page.addInitScript((u) => localStorage.setItem('word-mosaic', JSON.stringify({ ui: u })), ui);
+    await open(page, '#vi');
+    await expect(card(page)).toBeVisible();
+    // Some room is left for devices with wider letters.
+    expect(await page.locator('.choices button').nth(1).evaluate((e) => e.getBoundingClientRect().bottom), ui).toBeLessThan(645);
+  }
+});
 
 test('Arabic page: directions are mirrored', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('word-mosaic', JSON.stringify({ ui: 'ar' })));

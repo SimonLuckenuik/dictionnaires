@@ -101,5 +101,6 @@
   "practice.bilingual": "Entraînement à l’examen : bilingue, sans définition.",
   "practice.french": "Entraînement à l’examen : français seulement, sans traduction.",
   "practice.help": "Pour une vraie épreuve, il faut utiliser l’édition examen.",
-  "practice.stop": "Revenir au mode normal"
+  "practice.stop": "Revenir au mode normal",
+  "ui.unreviewed": "Traduction de l’interface non révisée"
 }

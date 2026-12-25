@@ -3,9 +3,10 @@ import ar from './ar.json';
 import en from './en.json';
 import es from './es.json';
 import fr from './fr.json';
+import { TRIAL_LANGS, TRIAL_TEXTS } from './trial.ts';
 
 export type Key = keyof typeof fr;
-const TEXTS: Record<string, Record<Key, string>> = { fr, en, es, ar };
+const TEXTS: Record<string, Record<Key, string>> = { fr, en, es, ar, ...TRIAL_TEXTS };
 
 /** Name of each language in that language, so that its speakers recognize it. */
 const OWN_NAMES: Record<string, string> = {
@@ -31,7 +32,9 @@ export const UI_LANGS: Record<string, { locale: string }> = {
   en: { locale: 'en-US' },
   es: { locale: 'es-ES' },
   ar: { locale: 'ar-AE' },
+  ...TRIAL_LANGS,
 };
+export const isTrial = (ui: string) => ui in TRIAL_LANGS;
 
 export type Translate = (key: Key, vars?: Record<string, string | number>) => string;
 

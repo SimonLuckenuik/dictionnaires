@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { deviceLanguages } from './i18n/device.ts';
 import { UI_LANGS } from './i18n/index.ts';
 
 export type Theme = 'light' | 'dark' | 'contrast';
@@ -7,6 +8,8 @@ export interface Preferences {
   ui: string;
   first: string;
   second: string;
+  /** The user chose the dictionaries: they no longer follow the interface language. */
+  picked: boolean;
   /** 'system' until the user chooses a theme. */
   theme: 'system' | Theme;
   size: number;
@@ -20,10 +23,19 @@ export interface Preferences {
 const KEY = 'dictionary-preferences';
 
 function initial(): Preferences {
-  const ui = navigator.languages.map((l) => l.slice(0, 2)).find((l) => l in UI_LANGS) ?? 'fr';
-  const defaults: Preferences = { ui, first: 'fr', second: 'en', theme: 'system', size: 100, font: 'default', spacing: false, simple: false, mode: 'normal' };
+  const device = deviceLanguages().filter((l) => l in UI_LANGS);
+  const ui = device[0] ?? 'fr';
+  const second = device.find((l) => l !== 'fr') ?? 'en';
+  const defaults: Preferences = { ui, first: 'fr', second, picked: false, theme: 'system', size: 100, font: 'default', spacing: false, simple: false, mode: 'normal' };
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Preferences>;
+    // Before `picked` existed, only a choice could give something other than French and English.
+    const picked = saved.picked ?? !!(saved.second && (saved.second !== 'en' || (saved.first ?? 'fr') !== 'fr'));
+    const prefs = { ...defaults, ...saved, picked };
+    // Files opened from a folder share their storage, and the exam editions have fewer languages.
+    if (!(prefs.ui in UI_LANGS)) prefs.ui = ui;
+    if (!(prefs.first in UI_LANGS) || !(prefs.second in UI_LANGS)) Object.assign(prefs, { first: 'fr', second });
+    return prefs;
   } catch {
     return defaults;
   }

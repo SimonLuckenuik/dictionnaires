@@ -91,7 +91,7 @@ src/
   core/          search, text normalization, pack format; no React or DOM
   data-source/   loads packs; the only code that detects the edition
   components/    React components
-  i18n/          interface translations, one file per language
+  i18n/          interface translations, one file per language; trial.ts lists those no speaker has reviewed
   review/        validation game (`valider/`): own bundle, own texts, never imported by the dictionary
 docs/            guides and ministry reference documents
 worker/          server code of the validation game (Cloudflare Worker and D1 database)
@@ -107,7 +107,7 @@ tests/           end-to-end tests and search-quality test sets
 - **The validation game is the exception** to the two rules about the network and interface text below: it works online only, sends answers to `worker/` when `valider/config.json` says so, and keeps its texts in `src/review/texts.ts` so that no other edition contains them.
 - **No runtime network dependency.** No CDN, web fonts or remote APIs. The network is only for hosting, pack downloads and update checks.
 - **Right-to-left:** use logical CSS (`ms-*`, `pe-*`, `text-start`), never left/right. Set `lang` and `dir` on every dictionary word.
-- **No hard-coded interface text:** put it in every `src/i18n` file.
+- **No hard-coded interface text:** put it in every `src/i18n` file, and that of the game in `src/review/texts.ts` and `texts-trial.json`. Unreviewed translations (`src/i18n/trial.ts`) say so in the footer and are not in the bundle of the exam editions (`vite build --mode examen`).
 - **Search indexes are built in `tools/`,** using the same normalization code from `core` as the app.
 - **Browser storage may be unavailable** on `file://`; the app must still work.
 

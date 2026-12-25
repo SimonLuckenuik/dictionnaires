@@ -26,13 +26,13 @@ const devPacks: Plugin = {
 };
 
 // One classic script (no modules), so that pages also work from file://. tools/package.ts makes the editions.
-// `--mode valider` builds the validation game, a separate page of the website.
+// `--mode valider` builds the validation game, a separate page of the website, and `--mode examen` the exam editions.
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss(), devPacks],
-  define: { __VERSION__: JSON.stringify(version) },
+  define: { __VERSION__: JSON.stringify(version), __EXAM__: String(mode === 'examen') },
   publicDir: false,
   build: {
-    outDir: mode === 'valider' ? 'dist/bundle-valider' : 'dist/bundle',
+    outDir: mode === 'valider' || mode === 'examen' ? `dist/bundle-${mode}` : 'dist/bundle',
     target: ['chrome111', 'safari16.4', 'firefox128'],
     modulePreload: false,
     cssCodeSplit: false,

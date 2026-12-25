@@ -52,7 +52,7 @@ export function SearchPanel({ query, onQuery, matches, onChoose, selected, colla
         </Text>
         <div className="flex gap-2">
           <Input ref={focusInPlace} id="search" dir="auto" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="control h-14 w-full min-w-0 border-2 text-2xl [&::-webkit-search-cancel-button]:hidden" />
-          {query && <Button className="action h-14">{t('search.clear')}</Button>}
+          {query && <Button aria-label={t('search.clear')} className="action h-14">{t('search.clear')}</Button>}
         </div>
       </SearchField>
       <div className="my-2 flex flex-wrap items-center justify-between gap-x-3">

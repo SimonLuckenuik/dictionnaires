@@ -101,5 +101,6 @@
   "practice.bilingual": "Exam practice: bilingual, no definitions.",
   "practice.french": "Exam practice: French only, no translation.",
   "practice.help": "For a real exam, the exam edition must be used.",
-  "practice.stop": "Return to normal mode"
+  "practice.stop": "Return to normal mode",
+  "ui.unreviewed": "Interface translation not reviewed"
 }

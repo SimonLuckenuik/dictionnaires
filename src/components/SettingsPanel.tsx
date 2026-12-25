@@ -17,11 +17,12 @@ interface Props {
   prefs: Preferences;
   theme: Theme;
   onChange: (change: Partial<Preferences>) => void;
+  onUi: (ui: string) => void;
   onMode: (mode: Preferences['mode']) => void;
 }
 
 /** All settings behind one quiet icon: looking up a word comes first. */
-export function SettingsPanel({ prefs, theme, onChange, onMode }: Props) {
+export function SettingsPanel({ prefs, theme, onChange, onUi, onMode }: Props) {
   const t = useText();
   const at = Math.max(0, SIZES.indexOf(prefs.size));
   return (
@@ -29,7 +30,7 @@ export function SettingsPanel({ prefs, theme, onChange, onMode }: Props) {
         <SelectField
           label={t('ui.language')}
           value={prefs.ui}
-          onChange={(ui) => onChange({ ui })}
+          onChange={onUi}
           options={Object.keys(UI_LANGS).map((l) => [l, languageName(t, l)])}
         />
         <div role="group" aria-label={t('settings.size')} className="flex flex-col gap-1">

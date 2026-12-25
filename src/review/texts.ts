@@ -1,4 +1,6 @@
-/** Texts of the validation game. Kept out of src/i18n so that the dictionary and exam editions do not carry them. */
+import trial from './texts-trial.json';
+
+/** Texts of the validation game. Those that no speaker has reviewed are in texts-trial.json. Kept out of src/i18n so that the dictionary and exam editions do not carry them. */
 const fr = {
   title: 'La mosaïque des mots',
   intro: 'Tu parles une de ces langues ? Aide-nous à vérifier son dictionnaire. Chaque mot vérifié pose une tuile.',
@@ -44,6 +46,8 @@ const fr = {
   exists: 'Déjà dans le dictionnaire, avec :',
   thanks: 'Merci ! « {word} » est noté. Un autre ?',
   dictionary: 'Ouvrir le dictionnaire',
+  foryou: 'Pour toi',
+  others: 'Autres langues',
 };
 export type GameKey = keyof typeof fr;
 const en: Record<GameKey, string> = {
@@ -91,6 +95,8 @@ const en: Record<GameKey, string> = {
   exists: 'Already in the dictionary, with:',
   thanks: 'Thank you! “{word}” is noted. Another one?',
   dictionary: 'Open the dictionary',
+  foryou: 'For you',
+  others: 'Other languages',
 };
 const es: Record<GameKey, string> = {
   title: 'El mosaico de palabras',
@@ -137,6 +143,8 @@ const es: Record<GameKey, string> = {
   exists: 'Ya está en el diccionario, con:',
   thanks: '¡Gracias! «{word}» queda anotada. ¿Otra?',
   dictionary: 'Abrir el diccionario',
+  foryou: 'Para ti',
+  others: 'Otros idiomas',
 };
 const ar: Record<GameKey, string> = {
   title: 'فسيفساء الكلمات',
@@ -183,8 +191,10 @@ const ar: Record<GameKey, string> = {
   exists: 'موجودة في القاموس مع:',
   thanks: 'شكرًا! سُجّلت «{word}». هل من كلمة أخرى؟',
   dictionary: 'افتح القاموس',
+  foryou: 'لك',
+  others: 'لغات أخرى',
 };
-export const GAME_TEXTS: Record<string, Record<GameKey, string>> = { fr, en, es, ar };
+export const GAME_TEXTS: Record<string, Record<GameKey, string>> = { fr, en, es, ar, ...trial };
 export type Say = (key: GameKey, vars?: Record<string, string | number>) => string;
 /** Spaces before French punctuation must not start a new line. */
 export const sayIn = (ui: string): Say => (key, vars) => (GAME_TEXTS[ui] ?? fr)[key].replace(/ (?=[!?:»])|(?<=«) /g, '\u00a0').replace(/\{(\w+)\}/g, (_, name: string) => String(vars?.[name] ?? ''));

@@ -13,7 +13,7 @@ import { searchAll, type Match } from './core/search.ts';
 import { edition, loadDictionary, loadForms, loadIndex, PackError } from './data-source/loader.ts';
 import { prepareOffline, type OfflineState } from './data-source/offline.ts';
 import { keepUpdated } from './data-source/updates.ts';
-import { dirOf, languageName, TextContext, translator, UI_LANGS } from './i18n/index.ts';
+import { dirOf, isTrial, languageName, TextContext, translator, UI_LANGS } from './i18n/index.ts';
 import { builtInExam, ExamContext } from './exam.ts';
 import { useTrail, type Place } from './history.ts';
 import { usePreferences, type Preferences } from './preferences.ts';
@@ -136,7 +136,14 @@ export function App() {
   const position = open ? matches.findIndex((m) => m.word === open.word && m.lang === open.lang) : -1;
   const setPair = (a: string, b: string) => {
     trail.visit({ first: a, second: b, query });
-    setPrefs({ first: a, second: b });
+    setPrefs({ first: a, second: b, picked: true });
+    setOpen(undefined);
+  };
+  /** The dictionaries follow the interface language, until the user chooses them. */
+  const setUi = (lang: string) => {
+    if (prefs.picked || lang === 'fr' || (first === 'fr' && second === lang)) return setPrefs({ ui: lang });
+    trail.visit({ first: 'fr', second: lang, query });
+    setPrefs({ ui: lang, first: 'fr', second: lang });
     setOpen(undefined);
   };
   const setMode = (mode: Preferences['mode']) => {
@@ -166,7 +173,7 @@ export function App() {
               {t('app.title')}
             </h1>
             <div className="flex min-w-0 flex-wrap items-center gap-1">
-              <SettingsPanel prefs={prefs} theme={theme} onChange={setPrefs} onMode={setMode} />
+              <SettingsPanel prefs={prefs} theme={theme} onChange={setPrefs} onUi={setUi} onMode={setMode} />
             </div>
             </div>
           </header>
@@ -229,6 +236,7 @@ export function App() {
               <>
                 <p className="font-semibold">
                   {t('app.title')} · {t('exam.version', { version: `${__VERSION__}-${index.build}` })}
+                  {isTrial(ui) && ` · ${t('ui.unreviewed')}`}
                 </p>
                 <p>{t('about', { source: 'Wiktionnaire, Wiktionary / Kaikki.org', date: index.sourceDate, licence: 'CC BY-SA 4.0' })}</p>
               </>
