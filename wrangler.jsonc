@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   // Runs only for addresses that are not files: it receives the answers of the validation game.
   "main": "./worker/index.ts",
-  "assets": { "directory": "./dist/pwa", "binding": "ASSETS" }
-  // To connect the database, see docs/validation/README.md:
-  // , "d1_databases": [{ "binding": "DB", "database_name": "dictionnaires-validation", "database_id": "…" }]
+  "assets": { "directory": "./dist/pwa", "binding": "ASSETS" },
+  // Answers of the validation game, see docs/validation/README.md. The number is not a secret.
+  "d1_databases": [{ "binding": "DB", "database_name": "dictionnaires-validation", "database_id": "014099f0-783f-4e24-9af1-17a3c7eabd4e" }]
 }

@@ -2,18 +2,19 @@
 
 Le jeu (`/valider/`) envoie les réponses à [worker/index.ts](../../worker/index.ts), qui les range dans une base Cloudflare D1. Le forfait gratuit suffit.
 
-Tant que la base n'est pas branchée, le jeu fonctionne en mode essai : il le dit, et les réponses restent sur l'appareil.
+La base `dictionnaires-validation` est créée et branchée dans [wrangler.jsonc](../../wrangler.jsonc). Les tables se créent toutes seules.
 
-## Brancher la base (une seule fois)
+## Avant la première publication
 
-1. Dans le dossier du projet, connecte-toi à Cloudflare : `npx wrangler login`
-2. Crée la base : `npx wrangler d1 create dictionnaires-validation`. Si la commande propose de modifier la configuration, réponds non. Elle affiche un `database_id`.
-3. Dans [wrangler.jsonc](../../wrangler.jsonc), enlève le `//` devant la ligne `d1_databases` et colle le `database_id`. Ce numéro n'est pas un secret.
-4. Dans Cloudflare, ouvre **My Profile > API Tokens**, modifie le jeton utilisé par les publications du projet et ajoute la permission **Account > D1 > Edit**. Il ne l'a pas par défaut, et la publication du site pourrait échouer.
-5. Dans [valider/config.json](../../valider/config.json), mets `"api": "reponses"`.
-6. Publie une nouvelle version du dictionnaire.
+Dans Cloudflare, ouvre **My Profile > API Tokens**, modifie le jeton utilisé par les publications du projet et ajoute la permission **Account > D1 > Edit**. Il ne l'a pas par défaut, et la publication du site pourrait échouer.
 
-Les tables se créent toutes seules à la première réponse.
+## Utiliser une autre base
+
+1. Installe l'outil de Cloudflare et connecte-toi : `npm install -g cf`, puis `cf auth login`
+2. Crée la base : `cf d1 create --name dictionnaires-validation --primary-location-hint enam`
+3. Copie le `uuid` affiché à `database_id`, dans `wrangler.jsonc`. Ce numéro n'est pas un secret.
+
+Pour débrancher le jeu, vide `api` dans [valider/config.json](../../valider/config.json) : il passe en mode essai, le dit, et les réponses restent sur l'appareil.
 
 ## Lire les résultats
 
@@ -45,4 +46,4 @@ Une « personne » est en fait un appareil, et n'importe qui peut envoyer des r�
 
 ## Essayer sur son ordinateur
 
-Après `npm run build`, décommente la ligne `d1_databases` (n'importe quel `database_id` convient), puis lance `npx wrangler dev`. La base d'essai reste dans `.wrangler/`.
+Après `npm run build`, lance `npx wrangler dev`. La base d'essai reste dans `.wrangler/`, et la vraie n'est pas touchée.

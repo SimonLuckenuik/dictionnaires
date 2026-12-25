@@ -7,6 +7,11 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Added
+
+- The validation game now collects the answers. Words that other people have started come first, so that they are settled sooner (VAL-6, VAL-9)
+- The game shows how many words everyone has checked in each dictionary, and the results are public in `/valider/bilan.csv` (VAL-7, VAL-10)
+
 ## [0.6.0] - 2026-12-24
 
 ### Added

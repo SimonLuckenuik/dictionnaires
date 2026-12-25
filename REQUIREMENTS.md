@@ -152,13 +152,13 @@ A separate page at `/valider/`, for speakers of the languages that no one has re
 - [x] **VAL-4** Each answer adds a tile to a mosaic, unique to each language and level, with small animations and a celebration when it is complete. "I don't know" adds nothing and costs nothing.
 - [x] **VAL-5** Speakers can propose a missing word and its translation; the page says when the word already exists.
 - [ ] **VAL-6** Answers go to a Cloudflare D1 database and wait on the device while there is no connection. The game never shows other people's answers.
-  - *Status:* tested locally; the real database is not connected yet (`docs/validation/README.md`).
+  - *Status:* tested with the real database; not online yet.
 - [ ] **VAL-7** A public, read-only CSV file (`/valider/bilan.csv`, or `bilan-vi.csv` for one language) gives, for each word, how many people approved it, found an error or suggested something. Texts typed by players are not in it, because anyone can write anything; `npm run validation` shows them. The file is made once a day. Nothing enters the dictionaries without a person's decision.
-  - *Status:* tested locally, not online yet.
+  - *Status:* tested with the real database; not online yet.
 - [ ] **VAL-9** Words that other people have started to review come first, those closest to a decision before the others, so that they are settled quickly. Words that are approved, or that have 5 answers, are no longer shown. The game never says why a word is shown. Without the daily totals, it works in the order of VAL-3.
-  - *Status:* tested locally; needs the database of VAL-6.
+  - *Status:* tested locally, not online yet.
 - [ ] **VAL-10** The home page shows, for each dictionary, how many words were seen and approved by everyone. The same figures are in a public file, `/valider/statistiques.csv`.
-  - *Status:* tested locally; needs the database of VAL-6.
+  - *Status:* tested locally, not online yet.
 - [x] **VAL-8** Works by touch, mouse and keyboard, on phones and computers, in the four interface languages, and respects reduced motion.
 
 ## Privacy (PRIV)
