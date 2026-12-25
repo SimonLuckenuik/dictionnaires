@@ -13,6 +13,8 @@ interface Props {
   /** On narrow screens, hides the list behind a button. */
   collapsed: boolean;
   onExpand: () => void;
+  /** The dictionary is not ready: there are no results yet, which does not mean that the word is missing. */
+  loading: boolean;
 }
 
 /**
@@ -32,17 +34,19 @@ export function goToSearch() {
 
 export const matchId = (m: { lang: string; word: string }) => `${m.lang}:${m.word}`;
 
-export function SearchPanel({ query, onQuery, matches, onChoose, selected, collapsed, onExpand }: Props) {
+export function SearchPanel({ loading, query, onQuery, matches, onChoose, selected, collapsed, onExpand }: Props) {
   const t = useText();
   const exam = useExam();
   const first = matches[0];
   const status = !query.trim()
     ? ''
-    : !first
-      ? t('results.none')
-      : first.kind === 'close'
-        ? t('results.close', { n: matches.length, word: first.word })
-        : t('results.count', { n: matches.length });
+    : loading
+      ? t('loading')
+      : !first
+        ? t('results.none')
+        : first.kind === 'close'
+          ? t('results.close', { n: matches.length, word: first.word })
+          : t('results.count', { n: matches.length });
   return (
     <Autocomplete inputValue={query} onInputChange={onQuery}>
       <SearchField className="flex flex-col gap-1">

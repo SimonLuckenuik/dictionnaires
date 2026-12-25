@@ -7,6 +7,11 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+### Fixed
+
+- The loading message is now at the bottom of the page, so the search box no longer moves (UI-15)
+- Typing before the dictionary has finished loading no longer says that no word was found (UI-15)
+
 ## [0.7.1] - 2026-12-25
 
 ### Fixed

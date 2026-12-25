@@ -208,13 +208,7 @@ export function App() {
                 </div>
               ) : (
                 <>
-                  {!dictionary && (
-                    <div className="mb-3 flex items-center gap-3">
-                      <p role="status">{t('loading')}</p>
-                      <progress aria-label={t('loading')} className="h-3 w-32 accent-accent" />
-                    </div>
-                  )}
-                  <SearchPanel query={query} onQuery={(q) => {
+                  <SearchPanel loading={!dictionary} query={query} onQuery={(q) => {
                       setQuery(q);
                       setListOpen(true);
                     }} collapsed={open !== undefined && !listOpen} onExpand={() => setListOpen(true)} matches={matches} selected={open && matchId(open)} onChoose={(m) => choose(m.word, m.lang)} />
@@ -231,7 +225,7 @@ export function App() {
             </div>
           </main>
           <footer className="mt-10 flex flex-col items-center gap-2 text-center text-sm text-muted">
-            <OfflineStatus state={offline} />
+            <OfflineStatus loading={!dictionary && !error} state={offline} />
             {index && (
               <>
                 <p className="font-semibold">
