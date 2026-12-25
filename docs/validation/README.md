@@ -4,10 +4,6 @@ Le jeu (`/valider/`) envoie les réponses à [worker/index.ts](../../worker/inde
 
 La base `dictionnaires-validation` est créée et branchée dans [wrangler.jsonc](../../wrangler.jsonc). Les tables se créent toutes seules.
 
-## Avant la première publication
-
-Dans Cloudflare, ouvre **My Profile > API Tokens**, modifie le jeton utilisé par les publications du projet et ajoute la permission **Account > D1 > Edit**. Il ne l'a pas par défaut, et la publication du site pourrait échouer.
-
 ## Utiliser une autre base
 
 1. Installe l'outil de Cloudflare et connecte-toi : `npm install -g cf`, puis `cf auth login`
