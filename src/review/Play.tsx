@@ -123,7 +123,7 @@ export function Play({ lang, name, say, t, rtl }: Props) {
   if (party) return <Party lang={lang} level={level} total={tiles} name={name} say={say} next={() => setParty(false)} />;
 
   return (
-    <div className="my-auto grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+    <div className="my-auto grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-2 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
       <section ref={wall} className="flex flex-wrap items-center gap-4 md:order-2 md:flex-col md:items-stretch">
         <Mosaic lang={lang} level={level} count={count} animate className="size-14 shrink-0 md:size-auto" label={say('tiles', { n: count, total: TILES })} />
         <div className="min-w-0 md:text-center">
@@ -136,7 +136,7 @@ export function Play({ lang, name, say, t, rtl }: Props) {
       <section className="min-w-0 md:order-1">
         {now ? (
           <>
-            <h1 className="mb-3 text-center text-xl font-bold text-balance sm:text-2xl">{say('question', { lang: name })}</h1>
+            <h1 className="mb-2 text-center text-lg font-bold text-balance sm:mb-3 sm:text-2xl">{say('question', { lang: name })}</h1>
             <div ref={stage} className="relative mx-auto grid max-w-xl">
               {next && <div aria-hidden="true" className="paper absolute inset-0 translate-y-5 scale-[0.92] rounded-[2rem] opacity-50" />}
               <AnimatePresence initial={false} custom={{ exit, rtl }}>
@@ -222,7 +222,7 @@ function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
     demo.current?.stop();
     x.set(0);
   }, [still]);
-  const size = word.tr.length > 24 ? 'text-[min(1.9rem,9vw)] sm:text-4xl' : 'text-[min(3rem,13vw)] sm:text-6xl';
+  const size = word.tr.length > 24 ? 'text-[min(1.6rem,8vw)] sm:text-4xl' : word.tr.length > 8 ? 'text-[min(2.1rem,10vw)] sm:text-6xl' : 'text-[min(3rem,13vw)] sm:text-6xl';
   return (
     <motion.article
       data-card
@@ -247,7 +247,7 @@ function Card({ word, lang, say, t, rtl, exit, still, onAnswer }: CardProps) {
       }}
     >
       <p className="text-2xl font-semibold wrap-anywhere sm:text-3xl"><Word lang="fr">{word.fr}</Word></p>
-      <p className="text-muted">
+      <p className="text-muted max-sm:text-[0.9375rem] max-sm:leading-snug">
         {optional(t, `pos.${word.pos}`)}
         {word.gloss ? <> · <Word lang="fr">{word.gloss}</Word></> : <> · {say('nogloss')}</>}
       </p>

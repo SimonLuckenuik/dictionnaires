@@ -60,6 +60,8 @@
     --font: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
   }
   body {
+    /* Long words, such as Russian ones, break instead of leaving a narrow screen. */
+    overflow-wrap: anywhere;
     background: var(--canvas);
     color: var(--ink);
     font-family: var(--font);
@@ -72,6 +74,7 @@
   }
   /* Arabic letters are joined: spacing would break words apart. */
   :lang(ar),
+  :lang(fa),
   :lang(prs) {
     letter-spacing: 0;
   }

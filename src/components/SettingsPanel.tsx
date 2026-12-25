@@ -35,7 +35,7 @@ export function SettingsPanel({ prefs, theme, onChange, onUi, onMode }: Props) {
         />
         <div role="group" aria-label={t('settings.size')} className="flex flex-col gap-1">
           <span className="font-semibold">{t('settings.size')}</span>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <button type="button" className="action text-base" disabled={at === 0} onClick={() => onChange({ size: SIZES[at - 1]! })}>
               <span aria-hidden="true">A−</span>
               <span className="sr-only">{t('size.smaller')}</span>

@@ -6,6 +6,9 @@ import { pathToFileURL } from 'node:url';
 
 export const file = (path: string) => pathToFileURL(resolve('dist', path)).href;
 
+/** Wide letters, as on some phones and on the test computers of GitHub. */
+export const WIDE = '*{font-family:Verdana,"DejaVu Sans",sans-serif!important}';
+
 export const search = (page: Page) => page.locator('#search');
 export const options = (page: Page) => page.locator('[role=listbox] [role=option]');
 

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { file, find } from './helpers.ts';
+import { file, find, WIDE } from './helpers.ts';
 
 const SINGLE = file('single/dictionnaire-simple.html');
 const selected = (page: Page) => page.locator('main select').evaluateAll((all) => all.map((s) => (s as HTMLSelectElement).value));
@@ -72,6 +72,7 @@ for (const [width, size] of [[320, 200], [375, 100]] as const)
       await page.goto('about:blank');
       await page.addInitScript((p) => localStorage.setItem('dictionary-preferences', JSON.stringify(p)), { ui, size, first: 'fr', second: ui, picked: true });
       await page.goto(SINGLE);
+      await page.addStyleTag({ content: WIDE });
       await find(page, 'maison', 'maison');
       await page.getByRole('button', { name: texts(ui)['settings'], exact: true }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
