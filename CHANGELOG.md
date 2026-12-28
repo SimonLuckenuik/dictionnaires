@@ -7,6 +7,8 @@ Group entries under Added, Changed, Fixed, Removed or Dictionaries, and cite req
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-28
+
 ### Fixed
 
 - The loading message is now at the bottom of the page, so the search box no longer moves (UI-15)
